@@ -244,23 +244,18 @@ function nmPresent(){const R=S.noelRead;
   const l=["guimauve"];if(!R[1])l.push("grelot");if(!R[8])l.push("ramure");if(R[13]&&!R[18])l.push("bouleneige");if(!R[20])l.push("barbeneige");return l}
 // place de chacun devant le chalet (x sur la carte), Guimauve toujours à gauche
 const NM_SPOT={guimauve:40,barbeneige:360,ramure:300,grelot:100,bouleneige:150,paillette:250};
+// 10 échanges en tout (Joffray : « 16 c'est beaucoup trop, 10 c'est bien »)
 const NM_CHAT=[
   [["guimauve","Tu as encore mangé la guimauve de mon chocolat ?"],["grelot","Gling… non ?"]],
   [["grelot","Ramure, tu me portes sur ton dos ?"],["ramure","Si tu arrêtes de faire gling-gling dans mes oreilles."]],
   [["barbeneige","Il reste du vin chaud ?"],["guimauve","Pour vous, chef, toujours."]],
-  [["barbeneige","On s'entraîne à décoller, Ramure ?"],["ramure","…On peut attendre qu'il gèle moins ?"]],
-  [["ramure","J'ai glissé sur le perron."],["guimauve","Encore ?!"]],
   [["barbeneige","Grelot, la liste des cadeaux ?"],["grelot","Elle fait trois mètres, chef !"]],
-  [["grelot","Guimauve, tu sens le feu de bois."],["guimauve","C'est mon parfum. Guimauve grillée."]],
   [["bouleneige","Tu crois que je peux goûter le chocolat chaud ?"],["guimauve","Toi ? Tu vas fondre !"],["bouleneige","Jamais, promis."]],
   [["bouleneige","Chef, je peux rouler une boule plus grosse que le chalet ?"],["barbeneige","Pas avant la tournée !"]],
-  [["bouleneige","Guimauve, tu veux faire une bataille de boules de neige ?"],["guimauve","Pas avec mon tablier propre !"]],
   [["paillette","Tu as encore glissé, Ramure ?"],["ramure","Un tout petit peu."]],
-  [["grelot","Paillette, tu brilles encore plus qu'avant !"],["paillette","C'est le chocolat chaud."]],
   [["barbeneige","Guimauve, tu as tenu le chalet toute seule…"],["guimauve",()=>`Pas seule : avec ${ME()}.`]],
   [["paillette","Je peux monter tout en haut du sapin ?"],["barbeneige","C'est ta place, Paillette."]],
-  [["ramure","Le traîneau a une bosse."],["barbeneige","Ce n'est pas une bosse. C'est du caractère."]],
-  [["bouleneige","Grelot, ton sapin a poussé ?"],["grelot","Il est plus grand que toi maintenant !"],["bouleneige","Impossible."]]];
+  [["ramure","Le traîneau a une bosse."],["barbeneige","Ce n'est pas une bosse. C'est du caractère."]]];
 // quand quelqu'un est seul devant le chalet
 const NM_SOLO={guimauve:[()=>`Plus que ${Math.max(0,25-xmasDay())} nuits avant Noël !`,"Je garde une tasse au chaud pour chacun.","C'est calme sans eux…","Un peu de cannelle, et hop !"],
   barbeneige:["Oh oh oh !","Ma barbe a encore gelé."],grelot:["Gling-gling !","Il me faut une graine de sapin…"],ramure:["Doucement, la glace…"],
