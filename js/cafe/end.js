@@ -58,6 +58,9 @@ function endDay(){
   // les nouvelles étoiles donnent aussi des clochettes, la monnaie rare des deux jeux (bourse.js) : une par étoile, deux de plus à ★★★
   const bl=st>prev?st-prev+(st===3?2:0):0;if(bl)addBells(bl);
   if(st&&d===S.day)S.day++;
+  // le jour 1 réussi, Petit Pois invite à découvrir la Clairière (01/12/2026, retour d'un testeur : d'abord le Café, ensuite le refuge)
+  const inv=st&&d===1&&!S.clInv;if(inv)S.clInv=1;
+  if(inv)news.unshift(itRow(foxSVG(FOX.petitpois,{pose:"happy"}),"Ton refuge t'attend","Les pièces du Café servent aussi à la Clairière.","background:#e3f2d6")+`<button class="btn big wide" data-act="refuge" type="button">Aller au refuge</button>`);
   const rk=Object.keys(REC).find(k=>REC[k].day===d);
   if(st&&rk&&!S.own[rk]){S.own[rk]=1;news.push(itRow(icon(rk),`Nouvelle recette : ${REC[rk].name}`,`Elle arrive sur ta carte dès la prochaine journée. ${REC[rk].desc}`,"background:#e3f2d6"))}
   const ok=Object.keys(OPTS).find(o=>OPTS[o].day===d);
@@ -79,9 +82,14 @@ function endDay(){
   ${questHTML(qShow)}
   <div class="col">${canNext?`<button class="btn big wide" data-day="${d+1}" type="button">Jour ${d+1}</button>`:""}<button class="btn ${canNext?"ghost":"big"} wide" data-play="${d}" type="button">${st?"Rejouer":"Réessayer"} le jour ${d}</button>${tip?`<button class="btn ghost wide" data-upgo="${tip.id}" type="button">Améliorer le café</button>`:""}<button class="btn ghost wide" data-act="map" type="button">Voir la carte</button></div>`;
   // la scène du Concours de la vallée (saisons.js), jouée avant les résultats, puis le conseil du compagnon
-  const dd=d;setTimeout(()=>seaScenes(dd,()=>{endFx(st);if(tip&&tip.lines)itTalk(tip.lines,()=>openSheet(sheet,true));else openSheet(sheet,true)}),0);
+  const dd=d;setTimeout(()=>seaScenes(dd,()=>{endFx(st);const res=()=>{if(tip&&tip.lines)itTalk(tip.lines,()=>openSheet(sheet,true));else openSheet(sheet,true)};if(inv)itTalk(CL_INV(),res);else res()}),0);
   G=null;$("closed").hidden=false;$("hint").textContent="";renderDecor();dirty=true;
 }
+// l'invitation au refuge, après le premier jour réussi
+const CL_INV=()=>[["petitpois","joy",`Bravo ${ME()} ! Ton premier service est réussi !`],
+  ["petitpois","open","Le soir, quand le café ferme, je rentre au refuge, dans la clairière. Certains clients nous y suivent…"],
+  ["petitpois","joy","Et les pièces que tu gagnes ici servent aussi là-bas. Viens voir quand tu veux !"]];
+function goRefuge(){closeSheet();try{if(parent!==window&&parent.switchGame){parent.switchGame("clairiere.html");return}}catch(e){}location.href="clairiere.html"}
 function endNight(){
   const n=G.night,g=G.cfg.goal,e=G.earned,st=e>=g*1.7?3:e>=g*1.35?2:e>=g?1:0,prev=S.hwStars[n]||0;
   G.run=0;

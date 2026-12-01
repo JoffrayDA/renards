@@ -146,7 +146,8 @@ const INTRO=[
   ["petitpois","joy",`${ME()} ! Te voilà ! J'ai gardé la maison toute la journée.`],
   ["petitpois","shy","Enfin… j'ai surtout dormi sous le porche."],
   ["petitpois","open","Tu sais, d'autres renards vont venir vivre ici. Chacun a son histoire, tu verras."],
-  ["petitpois","surprise","Et dans la forêt, il y a des renards sauvages ! Ils sentent la nourriture de très loin. Essaie de remplir la gamelle."]
+  ["petitpois","surprise","Et dans la forêt, il y a des renards sauvages ! Ils sentent la nourriture de très loin. Essaie de remplir la gamelle."],
+  ["petitpois","joy","Les pièces que tu gagnes au Café servent ici aussi : objets, déco… Le Café, c'est le travail ; ici, on souffle."]
 ];
 const arrLines=id=>[[id,"joy",`Bonsoir ${ME()} ! Ton café m'a tellement plu que j'ai suivi ta trace jusqu'ici. Je peux rester ?`],
   ["petitpois","joy",`Bienvenue au refuge, ${nameOf(id)} ! Il y a de la place pour tout le monde.`]];
