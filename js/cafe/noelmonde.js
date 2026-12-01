@@ -202,7 +202,8 @@ function renderNoelMap(){
     h+=`<button class="node ${cls}${n===NOEL_NIGHTS.length?" nbig":""}" style="left:${(p.x/NM_W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(3)}%" data-noelnight="${n}" type="button" aria-label="${NOEL_NAMES[i]}, ${st} étoile${st>1?"s":""}${op?"":", verrouillée"}"><b>${n}</b>${NOEL_SCENES[n]&&!S.noelRead[n]&&op?(xmasDay()>=NOEL_SCENES[n].d?`<span class="nb nscene">!</span>`:`<span class="nsoon">suite le ${noelDate(NOEL_SCENES[n].d)}</span>`):""}<span class="nst">${[0,1,2].map(k=>`<i${k<st?' class="on"':""}>★</i>`).join("")}</span></button>`});
   const pc=noelNightOpen(cur)?nmPt(cur):{x:200,y:H-130};
   h+=`<div class="mfox" style="left:${(pc.x/NM_W*100).toFixed(2)}%;top:${(pc.y/H*100).toFixed(3)}%">${foxSVG({...FOX.roussette,acc:styleOf("acc").id||undefined},{pose:"happy"})}</div>`;
-  h+=`<button class="nmguim" style="left:${(40/NM_W*100).toFixed(2)}%;top:${((H-10)/H*100).toFixed(3)}%" data-act="noelcarnet" type="button" aria-label="Guimauve : le carnet de Noël">${foxSVG(FOX.guimauve,{pose:"happy"})}</button>`;
+  // ceux qui sont au chalet à ce moment de l'histoire ; Guimauve ouvre le carnet, les autres bavardent (nmChat)
+  h+=nmPresent().map(id=>`<button class="nmguim" style="left:${(NM_SPOT[id]/NM_W*100).toFixed(2)}%;top:${((H-10)/H*100).toFixed(3)}%" data-nmf="${id}"${id==="guimauve"?' data-act="noelcarnet"':""} type="button" aria-label="${FOX[id].name}">${foxSVG(FOX[id],{pose:"happy"})}</button>`).join("");
   const w=m.querySelector(".mwrap");w.style.aspectRatio=`${NM_W}/${H}`;w.innerHTML=h;
   m.querySelector(".nm-st").textContent=`★ ${tot}`;m.querySelector(".nm-su").textContent=sucresN();
   m.querySelector(".mtt span").textContent=`${Object.values(S.noelStars).filter(x=>x).length} / ${NOEL_NIGHTS.length} nuits · jusqu'au 6 janvier`;
@@ -216,7 +217,7 @@ function openNoelMap(){
       <div class="mscroll"><div class="mwrap"></div></div>
       <div class="mbar"><button class="btn ghost" data-act="noelcarnet" type="button">Carnet de Noël</button><button class="btn ghost" data-act="shop" type="button">Boutique</button><button class="btn ghost" data-act="quests" type="button">Quêtes</button></div>`;
     document.body.insertBefore(m,$("sheet"));
-    m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.noelnight){bip("tap");noelNightSheet(+b.dataset.noelnight)}else if(b.dataset.act)onAct(b.dataset.act)});
+    m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.noelnight){bip("tap");noelNightSheet(+b.dataset.noelnight)}else if(b.dataset.act)onAct(b.dataset.act);else if(b.dataset.nmf){bip("pop");nmChat(b.dataset.nmf)}});
     if(MUSIC.paint)MUSIC.paint()}
   m.hidden=false;document.body.style.overflow="hidden";MUSIC.want("noel");
   if(!G||!G.run){SEA="hiver";renderDecor();dirty=true}
@@ -234,6 +235,50 @@ function noelCarnet(){const tot=Object.values(S.noelStars).reduce((a,b)=>a+b,0),
   <p class="sub" style="margin:10px 0 6px"><b>Les invités de Noël</b></p><div class="fgrid" style="grid-template-columns:repeat(3,1fr);max-width:380px;margin:0 auto 12px">${NOELF.map(f=>noelMet(f.id)?`<div class="fc hwc">${foxSVG(f,{pose:"happy"})}${f.name}</div>`:`<div class="fc hwc">${foxSVG(f,{pose:"sit",sil:true})}???</div>`).join("")}</div>
   <div class="col"><button class="btn ghost wide" data-act="noelintro" type="button">Revoir l'animation</button><button class="btn wide" data-act="noelmap" type="button">Retour à la carte</button></div>`)}
 $("sheet").addEventListener("click",e=>{const b=e.target.closest("[data-nsc]");if(!b)return;const n=+b.dataset.nsc;itTalk(n?NOEL_SCENES[n].l():NOEL_HELLO(),noelCarnet)});
+
+/* ---------- les petites conversations devant le chalet (01/12/2026, Joffray : « une micro interaction de temps en temps entre les
+   différents personnages ») : ceux qui sont au chalet à ce moment de l'histoire (nmPresent) se tiennent devant la porte ; de temps en
+   temps, deux d'entre eux échangent une ou deux phrases dans de petites bulles (NM_CHAT) ; toucher l'un d'eux en lance une. ---------- */
+function nmPresent(){const R=S.noelRead;
+  if(R[NOEL_NIGHTS.length])return ["guimauve","barbeneige","grelot","ramure","paillette","bouleneige"];
+  const l=["guimauve"];if(!R[1])l.push("grelot");if(!R[8])l.push("ramure");if(R[13]&&!R[18])l.push("bouleneige");if(!R[20])l.push("barbeneige");return l}
+// place de chacun devant le chalet (x sur la carte), Guimauve toujours à gauche
+const NM_SPOT={guimauve:40,barbeneige:360,ramure:300,grelot:100,bouleneige:150,paillette:250};
+const NM_CHAT=[
+  [["guimauve","Tu as encore mangé la guimauve de mon chocolat ?"],["grelot","Gling… non ?"]],
+  [["grelot","Ramure, tu me portes sur ton dos ?"],["ramure","Si tu arrêtes de faire gling-gling dans mes oreilles."]],
+  [["barbeneige","Il reste du vin chaud ?"],["guimauve","Pour vous, chef, toujours."]],
+  [["barbeneige","On s'entraîne à décoller, Ramure ?"],["ramure","…On peut attendre qu'il gèle moins ?"]],
+  [["ramure","J'ai glissé sur le perron."],["guimauve","Encore ?!"]],
+  [["barbeneige","Grelot, la liste des cadeaux ?"],["grelot","Elle fait trois mètres, chef !"]],
+  [["grelot","Guimauve, tu sens le feu de bois."],["guimauve","C'est mon parfum. Guimauve grillée."]],
+  [["bouleneige","Tu crois que je peux goûter le chocolat chaud ?"],["guimauve","Toi ? Tu vas fondre !"],["bouleneige","Jamais, promis."]],
+  [["bouleneige","Chef, je peux rouler une boule plus grosse que le chalet ?"],["barbeneige","Pas avant la tournée !"]],
+  [["bouleneige","Guimauve, tu veux faire une bataille de boules de neige ?"],["guimauve","Pas avec mon tablier propre !"]],
+  [["paillette","Tu as encore glissé, Ramure ?"],["ramure","Un tout petit peu."]],
+  [["grelot","Paillette, tu brilles encore plus qu'avant !"],["paillette","C'est le chocolat chaud."]],
+  [["barbeneige","Guimauve, tu as tenu le chalet toute seule…"],["guimauve",()=>`Pas seule : avec ${ME()}.`]],
+  [["paillette","Je peux monter tout en haut du sapin ?"],["barbeneige","C'est ta place, Paillette."]],
+  [["ramure","Le traîneau a une bosse."],["barbeneige","Ce n'est pas une bosse. C'est du caractère."]],
+  [["bouleneige","Grelot, ton sapin a poussé ?"],["grelot","Il est plus grand que toi maintenant !"],["bouleneige","Impossible."]]];
+// quand quelqu'un est seul devant le chalet
+const NM_SOLO={guimauve:[()=>`Plus que ${Math.max(0,25-xmasDay())} nuits avant Noël !`,"Je garde une tasse au chaud pour chacun.","C'est calme sans eux…","Un peu de cannelle, et hop !"],
+  barbeneige:["Oh oh oh !","Ma barbe a encore gelé."],grelot:["Gling-gling !","Il me faut une graine de sapin…"],ramure:["Doucement, la glace…"],
+  bouleneige:["Je fonds jamais, promis."],paillette:["Je brille, je brille !"]};
+let nmChatOn=false;
+function nmSay(id,txt,ms){const el=document.querySelector(`#nmap [data-nmf="${id}"]`);if(!el)return;const old=el.querySelector(".nmb");if(old)old.remove();
+  const b=document.createElement("span");b.className="nmb"+(NM_SPOT[id]<90?" l":NM_SPOT[id]>310?" r":"");b.textContent=typeof txt==="function"?txt():txt;el.appendChild(b);
+  setTimeout(()=>b.remove(),ms)}
+function nmChat(who){
+  const m=$("nmap");if(!m||m.hidden||nmChatOn||!$("sheet").hidden||document.querySelector(".vn")||$("noelintro"))return;
+  const P=nmPresent(),ok=NM_CHAT.filter(c=>c.every(([id])=>P.includes(id))&&(!who||c.some(([id])=>id===who)));
+  let lines;
+  if(ok.length)lines=ok[Math.floor(Math.random()*ok.length)];
+  else{const id=who||P[Math.floor(Math.random()*P.length)],L=NM_SOLO[id]||[];if(!L.length)return;lines=[[id,L[Math.floor(Math.random()*L.length)]]]}
+  nmChatOn=true;lines.forEach(([id,t],i)=>setTimeout(()=>{nmSay(id,t,2600);if(i===lines.length-1)setTimeout(()=>nmChatOn=false,2600)},i*2000));
+}
+// une conversation toutes les 20 à 35 s environ, tant que la carte de Noël est ouverte
+setInterval(()=>{if(Math.random()<.4)nmChat()},9000);
 
 /* ---------- le monde sur l'écran des mondes ---------- */
 function mondeArtNoel(){
