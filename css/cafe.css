@@ -406,28 +406,53 @@ button.ts.arm{border-color:var(--bad);background:#ffe9e6;animation:fidget .4s in
 /* animation d'ouverture des Nuits de Noël (js/cafe/noelintro.js) : reprend les pièces de celle d'Halloween (classes hi-) */
 #noelintro{position:fixed;inset:0;z-index:40;overflow:hidden;background:#121a44;cursor:pointer;animation:hi-in .5s ease-out}
 #noelintro.hi-out{opacity:0;transition:opacity .35s}
-.ni-aurora{opacity:0;animation:hi-show 2s ease-out .4s forwards,ni-aur 7s ease-in-out 2.4s infinite alternate;transform-origin:50% 30%}
-.ni-sleigh{position:absolute;left:0;top:0;width:min(58vmin,320px);z-index:2;opacity:0;animation:ni-fly 2.4s cubic-bezier(.4,.1,.6,.9) 2s forwards}
+/* animation des Nuits de Noël, refaite le 01/12/2026 (noelintro.js) */
+.ni-aursvg{position:absolute;left:0;top:10vh;width:100%;height:48vh;overflow:visible}
+.ni-aurora{opacity:0;animation:hi-show 2s ease-out .3s forwards,ni-aur 6s ease-in-out 2.3s infinite alternate;transform-origin:50% 30%}
+#noelintro .hi-stars path{opacity:0;animation:hi-twinkle 2.4s ease-in-out infinite}
+.ni-moon{z-index:1}
+.ni-sleigh{position:absolute;left:0;top:0;width:min(56vmin,330px);z-index:2;opacity:0;animation:ni-fly 3s cubic-bezier(.35,.1,.6,.9) 2s forwards}
 .ni-sl-in{position:relative;display:flex;align-items:flex-end}
-.ni-sl-in svg{display:block;width:100%}
-.ni-ram{width:36%;margin-right:-6%;animation:hi-bounce .3s ease-in-out infinite alternate}
-.ni-sl-body{width:62%}
-.ni-bn{position:absolute;right:14%;bottom:34%;width:30%}
-.ni-trail{position:absolute;left:96%;top:62%;width:70%;height:6px;border-radius:6px;background:linear-gradient(90deg,#fff6c0,rgba(255,246,192,0));box-shadow:0 0 10px 3px rgba(255,240,170,.5)}
-.ni-title b{color:#fffaf2;text-shadow:0 3px 0 #8f2f38,0 0 22px rgba(255,120,120,.7)}
-.ni-ground{background:linear-gradient(transparent 50%,#fffaf2 50%)}
-.ni-cafe{opacity:0;animation:hi-show .8s ease-out .9s forwards}
-.ni-win{animation-delay:1.5s}
-.ni-tree{opacity:0;animation:hi-show .8s ease-out 1.2s forwards}
+.ni-sl-in svg{display:block;width:100%;overflow:visible}
+.ni-ram{flex:none;width:32%;margin-right:4%;transform:scaleX(-1)}
+.ni-ram svg{animation:hi-bounce .28s ease-in-out infinite alternate}
+.ni-sl-body{flex:none;width:64%}
+.ni-bn{position:absolute;right:16%;bottom:36%;width:33%}
+.ni-trail{position:absolute;left:94%;top:66%;width:80%;height:5px;border-radius:6px;background:linear-gradient(90deg,#fff6c0,rgba(255,246,192,0));box-shadow:0 0 10px 3px rgba(255,240,170,.45)}
+.ni-spark{position:absolute;width:6px;height:6px;margin:-3px;background:#fff7c4;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:ni-spk .7s ease-in-out infinite alternate}
+.ni-title{top:calc(3% + min(26vmin,170px) + 6px)}
+.ni-title b{color:#fffaf2;text-shadow:0 4px 0 #a8303a,0 0 24px rgba(255,200,140,.75)}
+.ni-holly{display:block;width:62px;margin:6px auto -2px}
+.ni-ground{position:absolute;left:0;right:0;bottom:0;height:min(62vh,90vw);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ni-ground>svg{display:block;width:100%;height:100%}
+@media (min-aspect-ratio:1/1){.ni-ground{height:46vh}.ni-aursvg{top:4vh;height:44vh}}
+.ni-far{opacity:0;animation:hi-show 1.2s ease-out .5s forwards}
+.ni-forest,.ni-near{opacity:0;animation:hi-show 1s ease-out .9s forwards}
+.ni-vl{opacity:0;animation:hi-show .4s ease-out forwards}
+.ni-cafe{opacity:0;animation:hi-show .9s ease-out 1.1s forwards}
+.ni-win{opacity:.25;animation:hi-win .5s ease-out 1.6s forwards}
+.ni-wglow{opacity:0;animation:ni-glow 2.6s ease-in-out 1.8s infinite alternate}
+.ni-lglow{opacity:0;animation:ni-glow 2s ease-in-out 1.4s infinite alternate}
+.ni-smoke{opacity:0;transform-box:fill-box;transform-origin:center;animation:ni-smoke 2.7s ease-out infinite}
+.ni-tree{opacity:0;animation:hi-show .9s ease-out 1.3s forwards}
 .ni-lt{opacity:0;transform-box:fill-box;transform-origin:center;animation:hi-light .4s cubic-bezier(.3,1.6,.5,1) forwards,hi-flicker 1.2s ease-in-out infinite}
-.ni-star{opacity:0;transform-box:fill-box;transform-origin:center;animation:hi-light .7s cubic-bezier(.3,1.8,.5,1) 4.5s forwards,ni-spin 6s linear 5.2s infinite}
-.ni-crew{top:44%}
+.ni-star{opacity:0;transform-box:fill-box;transform-origin:center;animation:hi-light .7s cubic-bezier(.3,1.8,.5,1) 4.5s forwards,ni-spin 5s ease-in-out 5.2s infinite}
+.ni-halo{opacity:0;transform-box:fill-box;transform-origin:center;animation:ni-halo 2s ease-in-out 4.6s infinite alternate}
+.ni-burst{opacity:0;transform-box:fill-box;transform-origin:center;animation:ni-burst 1.1s ease-out 4.6s forwards}
+.ni-gl{opacity:0;animation:hi-twinkle 2.2s ease-in-out infinite}
+.ni-crew{top:auto;bottom:3%;width:min(500px,96%)}
+.ni-crew .hi-fox{max-width:96px}
 .ni-snow{position:absolute;inset:0;pointer-events:none;z-index:3}
-.ni-flake{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.9;animation:ni-fall linear infinite}
-@keyframes ni-fly{0%{opacity:1;transform:translate(105vw,24vh) rotate(-4deg)}100%{opacity:1;transform:translate(-70vw,2vh) rotate(-10deg)}}
-@keyframes ni-aur{from{transform:skewX(-6deg) translateX(-4%)}to{transform:skewX(6deg) translateX(4%)}}
-@keyframes ni-spin{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
+.ni-flake{position:absolute;top:-10px;border-radius:50%;background:radial-gradient(circle,#fff 40%,rgba(255,255,255,0) 72%);animation:ni-fall linear infinite}
+@keyframes ni-fly{0%{opacity:1;transform:translate(105vw,30vh) rotate(-8deg)}35%{transform:translate(52vw,9vh) rotate(-4deg)}70%{transform:translate(8vw,6vh) rotate(0deg)}100%{opacity:1;transform:translate(-75vw,14vh) rotate(5deg)}}
+@keyframes ni-aur{from{transform:skewX(-5deg) translateX(-4%);opacity:.75}to{transform:skewX(5deg) translateX(4%);opacity:1}}
+@keyframes ni-spin{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.14)}}
 @keyframes ni-fall{to{transform:translate(var(--dx),110vh)}}
+@keyframes ni-spk{from{opacity:.2;transform:scale(.6)}to{opacity:1;transform:scale(1.3)}}
+@keyframes ni-glow{from{opacity:.5}to{opacity:1}}
+@keyframes ni-smoke{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.8}100%{opacity:0;transform:translate(14px,-46px) scale(1.8)}}
+@keyframes ni-halo{from{opacity:.6;transform:scale(.9)}to{opacity:1;transform:scale(1.3)}}
+@keyframes ni-burst{0%{opacity:0;transform:scale(.4)}30%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
 @media (prefers-reduced-motion:reduce){#noelintro *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 
 /* les scènes de dialogue des quartiers (itTalk dans italie.js) : le renard en grand, sa bulle en bas, le décor visible derrière un voile */
