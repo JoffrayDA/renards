@@ -12,14 +12,41 @@ const MONDES=[
     stars:()=>Object.values(S.ky.stars).reduce((a,b)=>a+b,0),day:()=>Math.min(S.ky.day,KY_DAYS.length),last:()=>KY_DAYS.length,open:()=>kyOpen(),art:()=>mondeArtKy()}
 ];
 const mSky=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-// les quatre saisons côte à côte, chacune avec son arbre, et le petit café au milieu
+// les quatre saisons côte à côte, dans la DA de la véranda (01/12/2026, Joffray : « c'est l'ancienne DA ») : chaque bande est
+// un morceau du vrai paysage de sa saison (outsideSVG), et le Café Frimousse au premier plan, avec sa terrasse
 function mondeArt1(){
-  const S4=["automne","hiver","printemps","ete"];let s=`<rect width="320" height="150" fill="url(#mw1)"/>`;
-  S4.forEach((k,i)=>{const x=i*80;s+=`<path d="M${x} 150 V96 Q${x+40} ${84+i%2*8} ${x+80} 96 V150Z" fill="${LAND[k].bg}" ${BO}/>`});
-  s+=DECO.automne[0](40,124,.8)+DECO.hiver[0](104,128,.7)+DECO.printemps[0](232,128,.75)+DECO.ete[0](288,124,.8);
-  const cx=168,cy=128;
-  s+=shadow(cx,cy,48)+`<rect x="${cx-36}" y="${cy-40}" width="72" height="40" rx="6" fill="#fff5e8" ${BO}/><path d="M${cx-46} ${cy-38} L${cx} ${cy-72} L${cx+46} ${cy-38}Z" fill="#f59a8b" ${BO}/><rect x="${cx-9}" y="${cy-22}" width="18" height="22" rx="4" fill="#c8946a" ${BO}/><rect x="${cx-30}" y="${cy-30}" width="15" height="13" rx="3" fill="#bfe0f2" ${BO}/><rect x="${cx+15}" y="${cy-30}" width="15" height="13" rx="3" fill="#bfe0f2" ${BO}/>`;
-  return `<defs>${mSky("mw1","#cfe8f6","#fdf3e6")}</defs>`+s;
+  const S4=["automne","hiver","printemps","ete"],CX=[150,300,170,420];let s="",defs="";
+  S4.forEach((k,i)=>{const o=outsideSVG(k),p="m1s"+i+"-",vb=`${CX[i]-60} 30 120 170`;
+    s+=`<svg x="${i*80}" y="0" width="80" height="150" viewBox="${vb}" preserveAspectRatio="xMidYMax slice">${wScope(`<defs>${o.defs}</defs>${o.st}${o.an}`,p)}</svg>`});
+  // fondu entre deux saisons
+  for(let i=1;i<4;i++)s+=`<rect x="${i*80-6}" y="0" width="12" height="150" fill="url(#m1fade)"/>`;
+  defs+=`<linearGradient id="m1fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="m1grd" x1="0" x2="1"><stop offset="0" stop-color="#e8c38e"/><stop offset=".3" stop-color="#eef3fa"/><stop offset=".62" stop-color="#cfe6b0"/><stop offset="1" stop-color="#bfe2a0"/></linearGradient>
+    <linearGradient id="m1roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a99c"/><stop offset="1" stop-color="#e8806f"/></linearGradient>
+    <radialGradient id="m1glow"><stop offset="0" stop-color="#ffd66b" stop-opacity=".75"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient>`;
+  // le sol devant le café, qui passe d'une saison à l'autre, et le chemin
+  s+=`<path d="M-4 136 Q80 126 160 132 Q240 126 324 134 V154 H-4Z" fill="url(#m1grd)" ${BO}/><path d="M146 150 Q152 140 160 137 Q168 140 174 150Z" fill="#f2e2c4"/>`;
+  // le café : maison à colombages, toit rose en tuiles, cheminée qui fume, store rayé, fenêtres chaudes, jardinières, enseigne
+  const cx=160,by=136,L=`stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
+  s+=`<ellipse cx="${cx}" cy="${by+1}" rx="62" ry="5" fill="#5b4250" opacity=".14"/>
+    <circle cx="${cx+30}" cy="${by-74}" r="5" fill="#fff" opacity=".7"/><circle cx="${cx+36}" cy="${by-84}" r="6.5" fill="#fff" opacity=".55"/><circle cx="${cx+44}" cy="${by-95}" r="8" fill="#fff" opacity=".4"/>
+    <rect x="${cx+22}" y="${by-76}" width="12" height="22" fill="#c98f6a" ${L}/><rect x="${cx+20}" y="${by-79}" width="16" height="5" rx="2" fill="#a8705a" ${L}/>
+    <rect x="${cx-46}" y="${by-44}" width="92" height="44" fill="#fff5e8" ${L}/>
+    <path d="M${cx-46} ${by-30} H${cx+46} M${cx-24} ${by-44} V${by} M${cx+24} ${by-44} V${by}" stroke="#c8946a" stroke-width="2.6"/>
+    <path d="M${cx-56} ${by-40} L${cx} ${by-82} L${cx+56} ${by-40}Z" fill="url(#m1roof)" ${L}/>
+    ${[0,1,2,3].map(j=>`<path d="M${cx-48+j*6} ${by-46-j*6} Q${cx} ${by-50-j*7.6} ${cx+48-j*6} ${by-46-j*6}" fill="none" stroke="#d9705f" stroke-width="1.4"/>`).join("")}
+    <circle cx="${cx}" cy="${by-60}" r="7" fill="#ffe3a0" ${L}/><path d="M${cx} ${by-67} V${by-53} M${cx-7} ${by-60} H${cx+7}" stroke="#c8946a" stroke-width="1.6"/>
+    ${[-35,35].map(d=>`<circle cx="${cx+d}" cy="${by-20}" r="16" fill="url(#m1glow)"/><rect x="${cx+d-9}" y="${by-28}" width="18" height="15" rx="2" fill="#ffe3a0" ${L}/><path d="M${cx+d} ${by-28} V${by-13} M${cx+d-9} ${by-20.5} H${cx+d+9}" stroke="#c8946a" stroke-width="1.6"/>
+      <rect x="${cx+d-11}" y="${by-13}" width="22" height="5" rx="1.5" fill="#a8705a" ${L}/>${[-7,-2,3,8].map((e,j)=>`<circle cx="${cx+d+e}" cy="${by-14.5}" r="2.2" fill="${["#f6a5c0","#e2546e","#f7d77a","#f6a5c0"][j]}"/>`).join("")}`).join("")}
+    <path d="M${cx-14} ${by} V${by-24} Q${cx} ${by-36} ${cx+14} ${by-24} V${by}Z" fill="#c8946a" ${L}/><circle cx="${cx+8}" cy="${by-12}" r="1.4" fill="${INK}"/>
+    <path d="M${cx-20} ${by-30} H${cx+20} L${cx+23} ${by-25} H${cx-23}Z" fill="#fff" ${L}/>${[0,1,2,3,4,5,6,7].map(j=>`<path d="M${cx-20+j*5} ${by-30} h2.6 l1 5 h-2.8Z" fill="#f59a8b"/>`).join("")}
+    <path d="M${cx-23} ${by-25} ${[0,1,2,3,4,5,6,7,8].map(j=>`q2.55 3.4 5.1 0`).join(" ")}" fill="#f59a8b" ${L}/>
+    <rect x="${cx-15}" y="${by-43}" width="30" height="11" rx="3" fill="#fffaf2" ${L}/><text x="${cx}" y="${by-34.6}" text-anchor="middle" font-family="'Mochiy Pop One',sans-serif" font-size="7.4" fill="#e8806f">Café</text>`;
+  // la terrasse : petite table ronde et deux chaises, une tasse qui fume
+  s+=`<g ${L}><path d="M${cx-78} ${by} V${by-14}" /><ellipse cx="${cx-78}" cy="${by-15}" rx="10" ry="3" fill="#fffaf2"/><path d="M${cx-84} ${by} h12" />
+    <path d="M${cx-96} ${by} V${by-16} M${cx-96} ${by-9} h8 V${by}" fill="none" stroke="#c8946a" stroke-width="2.6"/><path d="M${cx-60} ${by} V${by-16} M${cx-60} ${by-9} h-8 V${by}" fill="none" stroke="#c8946a" stroke-width="2.6"/>
+    <rect x="${cx-81}" y="${by-22}" width="6" height="5" rx="1.5" fill="#fff"/></g><path d="M${cx-79} ${by-24} q-1.4 -2 0 -4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>`;
+  return `<defs>${defs}</defs>`+s;
 }
 // la tour penchée, les cyprès et le Caffè au coucher du soleil
 function mondeArtIt(){

@@ -104,7 +104,8 @@ def own_it(day):
     return own
 
 
-NOEL_BASES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 33, 36, 39]
+# 01/12/2026 (Joffray : « la nuit 1 est beaucoup trop simple », « j'ai toutes les améliorations direct ») : départ au jour 5, et aucune amélioration
+NOEL_BASES = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 26, 28, 30, 32, 34, 37, 40]
 CALIB = "--calibrer" in sys.argv
 STARS = "--etoiles" in sys.argv
 ECO = "--economie" in sys.argv
@@ -234,11 +235,12 @@ with sync_playwright() as p:
         # Nuits de Noël : 24 nuits sur le rythme de jours de référence de plus en plus loin (graines 60 à 79), même règle que --nuits
         out = []
         for n, base in enumerate(NOEL_BASES, 1):
-            ref = page.evaluate(BOT, [base, own_for(base), PERFECT, None])[0]
+            noel_own = {k: 1 for k, d in RECIPES.items() if d < base}  # les recettes seulement, sans équipement
+            ref = page.evaluate(BOT, [base, noel_own, PERFECT, None])[0]
             best = None
             for k in range(60, 80):
-                e = page.evaluate(BOT, [base, own_for(base), PERFECT, k])[0]
-                g = page.evaluate(BOT, [base, own_for(base), GOOD, k])[0]
+                e = page.evaluate(BOT, [base, noel_own, PERFECT, k])[0]
+                g = page.evaluate(BOT, [base, noel_own, GOOD, k])[0]
                 score = abs(e - ref) + 4 * max(0, e / STAR3 - g / PASS)
                 if best is None or score < best[0]:
                     best = (score, k, e, g)

@@ -5,7 +5,8 @@
    thé de Noël, pain d'épice, sucre d'orge, chocolat cannelle, lait de poule, bûche ; la clé, le prix et la cuisson ne changent pas.
    Les VIP sont les invités de Noël (NOELF), qui donnent un sucre d'orge ; les nouvelles étoiles paient en sucres d'orge.
    Réussir la dernière garde Guimauve au café toute l'année (S.noelKeep). Étoiles dans S.noelStars. */
-const NOEL_NIGHTS=[{base:2,seed:79,goal:59},{base:3,seed:66,goal:73},{base:4,seed:76,goal:91},{base:5,seed:75,goal:103},{base:6,seed:62,goal:123},{base:7,seed:76,goal:138},{base:8,seed:68,goal:157},{base:9,seed:67,goal:162},{base:10,seed:68,goal:182},{base:11,seed:66,goal:194},{base:12,seed:70,goal:212},{base:13,seed:69,goal:214},{base:14,seed:62,goal:232},{base:16,seed:66,goal:266},{base:18,seed:70,goal:290},{base:20,seed:61,goal:319},{base:22,seed:68,goal:324},{base:24,seed:78,goal:338},{base:26,seed:69,goal:343},{base:28,seed:60,goal:352},{base:30,seed:71,goal:382},{base:33,seed:64,goal:401},{base:36,seed:65,goal:438},{base:39,seed:64,goal:469}];
+// recalculées le 01/12/2026 sans aucune amélioration, départ au jour 5 (python tools/balance-bot.py --noel)
+const NOEL_NIGHTS=[{base:5,seed:68,goal:103},{base:6,seed:71,goal:94},{base:7,seed:71,goal:139},{base:8,seed:60,goal:127},{base:9,seed:65,goal:154},{base:10,seed:68,goal:171},{base:11,seed:62,goal:179},{base:12,seed:63,goal:176},{base:13,seed:78,goal:161},{base:14,seed:79,goal:180},{base:15,seed:66,goal:195},{base:16,seed:78,goal:186},{base:17,seed:60,goal:258},{base:18,seed:64,goal:217},{base:20,seed:79,goal:229},{base:22,seed:75,goal:231},{base:24,seed:66,goal:217},{base:26,seed:75,goal:222},{base:28,seed:72,goal:278},{base:30,seed:78,goal:270},{base:32,seed:75,goal:254},{base:34,seed:62,goal:279},{base:37,seed:69,goal:306},{base:40,seed:70,goal:308}];
 const NOEL_NAMES=["Nuit des premiers flocons","Nuit des guirlandes","Nuit des bougies","Nuit du pain d'épice","Nuit des lutins","Nuit des clochettes","Nuit des marrons chauds","Nuit des étoiles filantes",
   "Nuit du chocolat chaud","Nuit des bonhommes de neige","Nuit des aurores","Nuit des cadeaux","Nuit du gui","Nuit des lanternes de glace","Nuit des chants","Nuit du traîneau",
   "Nuit des rennes","Nuit du grand froid","Nuit des biscuits","Nuit des souhaits","Nuit des sucres d'orge","Nuit de la bûche","Nuit des lumières","Grande nuit de Noël"];
@@ -13,7 +14,8 @@ const NOELF=FOXES.filter(f=>f.event==="noel");
 S.noelStars=S.noelStars||{};
 // ouvert à tous (01/12/2026, choix de Joffray) : plus besoin d'avoir réussi le jour de référence, seulement la nuit précédente
 const noelNightOpen=n=>xmasDay()>0&&(n===1||(S.noelStars[n-1]||0)>0);
-const noelGoal=n=>{const N=NOEL_NIGHTS[n-1];return Math.round(N.goal*(1+equipBonus(N.base,!(S.noelStars[n]>0),.12)))};
+// pas d'équipement dans le monde de Noël : l'objectif ne bouge plus
+const noelGoal=n=>NOEL_NIGHTS[n-1].goal;
 function addSucres(n){const b=bourse();b.sucres=(b.sucres||0)+n;putBourse(b)}
 
 /* ---------- la carte de Noël ---------- */
@@ -29,7 +31,7 @@ Object.assign(ICON,{
   "gateau@noel":ICON["gateau@hiver"]});
 
 /* ---------- jouer une nuit ---------- */
-function newNoel(n){const N=NOEL_NIGHTS[n-1];newDay(N.base);G.rng=rng(N.base*7919+N.seed+1);G.noel=n;G.cfg={...G.cfg,goal:noelGoal(n)};G.replay=(S.noelStars[n]||0)>0;
+function newNoel(n){const N=NOEL_NIGHTS[n-1];noelLv=1;try{newDay(N.base)}finally{noelLv=0}G.rng=rng(N.base*7919+N.seed+1);G.noel=n;G.cfg={...G.cfg,goal:noelGoal(n)};G.replay=(S.noelStars[n]||0)>0;
   SEA="hiver";renderDecor();dirty=true;MUSIC.want("noel")} // le dehors est sous la neige, quelle que soit la saison du jour de référence
 function endNoel(){
   const n=G.noel,g=G.cfg.goal,e=G.earned,st=e>=g*1.7?3:e>=g*1.35?2:e>=g?1:0,prev=S.noelStars[n]||0;

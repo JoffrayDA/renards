@@ -10,7 +10,13 @@ const bip=(k,n)=>{try{MUSIC.sfx(k,n)}catch(e){}},endFx=st=>bip(st?"win":"lose");
 let WORLD="";
 const WORLDS={};
 const WD=()=>WORLDS[WORLD];
-const OWN=()=>WORLD?WD().sv().own:S.own;
+// le monde de Noël se joue sans aucune amélioration, avec toutes les recettes (01/12/2026, Joffray : « j'ai toutes les améliorations
+// direct », monde ouvert à tous) : noelLv vaut 1 pendant la préparation d'une nuit (newNoel), puis G.noel prend le relais
+let noelLv=0;
+const noelNow=()=>!!(noelLv||(typeof G!=="undefined"&&G&&G.noel&&!WORLD));
+let noelOwnC=null;
+const noelOwn=()=>noelOwnC||(noelOwnC=Object.fromEntries([...Object.keys(REC),...Object.keys(OPTS)].map(k=>[k,1])));
+const OWN=()=>noelNow()?noelOwn():WORLD?WD().sv().own:S.own;
 // journée où une recette ou une option se gagne, dans le monde affiché (0 = dès le départ)
 const IT_DAY={the:2,cookie:5,choco:8,smoothie:13,chantilly:16,gateau:18,lait:0};
 // un quartier peut avoir sa propre table (WD().recDays : Kyoto, 09/11/2026)
@@ -190,7 +196,7 @@ const WQUESTS=[{k:"orders",t:"Complète {n} commandes"},{k:"green",t:"Sers {n} c
 const QV=2; // version des quêtes : une quête plus ancienne est retirée
 const qText=q=>q.k==="serve"?`Sers ${q.n} ${vName(q.r,q.sea)[1]}`:q.t;
 // pendant une Nuit de Noël (G.noel), toutes les recettes du premier café jusqu'au jour de référence : le monde de Noël est ouvert à tous
-const has=k=>{const r=REC[k];if(r&&r.w&&r.w!==WORLD)return false;return !recDay(k)||!!OWN()[k]||!!(typeof G!=="undefined"&&G&&G.noel&&!WORLD)};
+const has=k=>{const r=REC[k];if(r&&r.w&&r.w!==WORLD)return false;return !recDay(k)||!!OWN()[k]};
 // au menu d'une journée : les recettes gagnées avant elle seulement, même quand on rejoue une ancienne journée
 const onMenu=(k,d=G&&G.run?G.day:curDay())=>has(k)&&!(recDay(k)>=d);
 const optOn=(o,d=G&&G.run?G.day:curDay())=>has(o)&&recDay(o)<d;
