@@ -29,24 +29,20 @@ const NOEL_HELLO=()=>[
 // (01/12/2026, Joffray : « on voit déjà Ramure au deuxième jour », il arrive le 8 à la Clairière). Grelot le 1er, Ramure le 8,
 // Paillette le 15, la bande le 19, Barbe-Neige le 24 : chacun part du chalet quelques jours avant d'arriver chez le joueur.
 // Une nuit réussie avant la date garde sa scène pour plus tard (noelPending, jouée à l'entrée de la carte).
+// 10 scènes en tout (01/12/2026, Joffray : « 16 c'est presque une histoire par niveau, 10 c'est bien »)
 const NOEL_SCENES={
   1:{d:1,l:()=>[["grelot","open","Il nous faut une graine de sapin magique. J'en ai senti une, au sud, du côté d'une clairière."],
     ["guimauve","sad","Grelot, il neige fort… Tu reviens avant la nuit ?"],["grelot","joy","Promis ! Gling-gling !"]]},
-  2:{d:2,l:()=>[["guimauve","sad","Grelot n'est pas rentré. Son bonnet n'est plus au clou, sa tasse est encore pleine…"],
-    ["guimauve","open","Il est têtu, ce lutin. Quand il a une idée en tête… Il reviendra, j'en suis sûre."]]},
-  4:{d:3,l:()=>[["guimauve","surprise","Une chouette est passée. Elle a vu un petit lutin planter une graine devant une maison en rondins."],
-    ["guimauve","joy",`Une maison en rondins dans une clairière… c'est chez toi, ${ME()} ! Grelot y est peut-être.`]]},
-  6:{d:4,l:()=>[["guimauve","joy",`Une lettre de Grelot ! « Je suis chez ${ME()}, la graine a germé. Je reste veiller sur le petit sapin. »`],
+  4:{d:3,l:()=>[["guimauve","surprise","Une chouette a vu un petit lutin planter une graine devant une maison en rondins…"],
+    ["guimauve","joy",`Et voilà une lettre de Grelot ! « Je suis chez ${ME()}, la graine a germé. Je reste veiller sur le petit sapin. »`],
     ["guimauve","sad","Veiller sur un sapin… Et la tournée, alors ? Barbe-Neige a besoin de lui ici."]]},
   8:{d:6,l:()=>[["ramure","open","Je vais chercher Grelot et le ramener. Je connais la forêt mieux que personne."],
     ["guimauve","surprise","Ramure, la mare est gelée par là-bas. Toi et la glace…"],["ramure","shy","Je… marcherai doucement."]]},
   10:{d:8,l:()=>[["guimauve","surprise",`Des traces de sabots jusqu'à une mare gelée… Ramure a glissé, c'est sûr. Encore du côté de ta clairière, ${ME()}.`]]},
   12:{d:13,l:()=>[["paillette","joy","Bonsoir ! Je suis Paillette. Je suis tombée d'un sapin il y a très longtemps… depuis, je roule."],
     ["paillette","open","Moi, je brille : on me verra de très loin. Je vais retrouver Ramure !"],
-    ["guimauve","sad","Ne roule pas trop vite dans les descentes…"]]},
-  13:{d:14,l:()=>[["guimauve","sad","Paillette ne revient pas non plus. Je tiens le chalet toute seule…"],
-    ["bouleneige","joy","Pas toute seule ! Je suis Boule-de-Neige. Je reste avec toi. Et je fonds jamais, promis."],
-    ["guimauve","joy",`Merci… Avec ${ME()} au service, on va y arriver.`]]},
+    ["guimauve","sad","Et me voilà toute seule au chalet…"],
+    ["bouleneige","joy","Pas toute seule ! Je suis Boule-de-Neige. Je reste avec toi. Et je fonds jamais, promis."]]},
   14:{d:15,l:()=>[["bouleneige","surprise","Quelqu'un a allumé des lanternes dans la forêt. Paillette adore les lumières : elle a dû les suivre."]]},
   16:{d:16,l:()=>[["balafre","open","C'est ici, le goûter ? Les biscuits, c'est pour nous. C'est le tribut."],
     ["filou","joy","Ouais ouais, bien vu chef !"],["radar","shy","Et… le chocolat chaud aussi ?"],
@@ -57,9 +53,8 @@ const NOEL_SCENES={
   20:{d:22,l:()=>[["barbeneige","open","Plus de lutin, plus de renne, plus de boule… La tournée, c'est dans deux nuits !"],
     ["barbeneige","joy","Je pars les chercher moi-même. En traîneau !"],
     ["guimauve","surprise","Sans Ramure pour le tirer ? Chef…"],["barbeneige","joy","Tout est calculé !"]]},
-  22:{d:24,l:()=>[["guimauve","surprise",`Tu as entendu ce BOUM ? Du côté de ta clairière, ${ME()}…`],["guimauve","sad","Barbe-Neige… Pourvu qu'il aille bien."]]},
-  23:{d:24,l:()=>[["guimauve","joy",`Une lettre de Grelot ! « Tout le monde est chez ${ME()}. Le chef a réparé son traîneau. On rentre pour la Grande nuit ! »`]]},
-  24:{d:25,l:()=>[["barbeneige","joy","Oh oh oh ! On est rentrés, Guimauve !"],
+  24:{d:25,l:()=>[["guimauve","surprise",`Hier soir, un grand BOUM du côté de ta clairière, ${ME()}… et ce matin, des grelots !`],
+    ["barbeneige","joy","Oh oh oh ! On est rentrés, Guimauve !"],
     ["grelot","joy","Le sapin a poussé, Ramure a retrouvé ses sabots, et Paillette brille sur la plus haute branche !"],
     ["ramure","shy","J'ai… un peu glissé."],["paillette","joy","On a vu le chalet de loin, tout illuminé !"],
     ["balafre","shy","On… rapporte le panier. Il manque quelques biscuits."],["radar","joy","Mais on a gardé du chocolat chaud pour toi !"],
@@ -241,7 +236,7 @@ $("sheet").addEventListener("click",e=>{const b=e.target.closest("[data-nsc]");i
    temps, deux d'entre eux échangent une ou deux phrases dans de petites bulles (NM_CHAT) ; toucher l'un d'eux en lance une. ---------- */
 function nmPresent(){const R=S.noelRead;
   if(R[NOEL_NIGHTS.length])return ["guimauve","barbeneige","grelot","ramure","paillette","bouleneige"];
-  const l=["guimauve"];if(!R[1])l.push("grelot");if(!R[8])l.push("ramure");if(R[13]&&!R[18])l.push("bouleneige");if(!R[20])l.push("barbeneige");return l}
+  const l=["guimauve"];if(!R[1])l.push("grelot");if(!R[8])l.push("ramure");if(R[12]&&!R[18])l.push("bouleneige");if(!R[20])l.push("barbeneige");return l}
 // place de chacun devant le chalet (x sur la carte), Guimauve toujours à gauche
 const NM_SPOT={guimauve:40,barbeneige:360,ramure:300,grelot:100,bouleneige:150,paillette:250};
 // 10 échanges en tout (Joffray : « 16 c'est beaucoup trop, 10 c'est bien »)
