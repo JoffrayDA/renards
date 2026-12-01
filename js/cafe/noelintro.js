@@ -1,7 +1,7 @@
 /* Café Frimousse : animation d'ouverture des Nuits de Noël (9 s environ, demande de Joffray : « comme pour Halloween »), montrée une
    fois par an avant la feuille des nuits de Noël, et à revoir depuis cette feuille. On touche pour passer.
    Refaite le 01/12/2026 (Joffray : « pas terrible niveau graphisme ») : ciel de nuit et aurore, la lune se lève, montagnes et forêt
-   sous la neige, le chalet du Café en rondins (neige sur le toit, fumée, fenêtres qui s'allument, guirlande du toit), le grand sapin
+   sous la neige, le grand chalet de Barbe-Neige (nmLodge), le grand sapin
    qui s'illumine guirlande après guirlande jusqu'à l'étoile, le traîneau de Barbe-Neige tiré par Ramure qui passe devant la lune,
    les invités de Noël qui sautent dans la neige, puis le titre et une pluie de cadeaux et de sucres d'orge.
    Le décor du bas est un seul SVG large (-300 à 700) coupé au centre : sur téléphone on voit le milieu (0 à 400), sur un écran large
@@ -76,31 +76,8 @@ function noelIntro(done){
   const presents=[[52,292,"#e0505a","#f2c45a",16,12],[70,296,"#7fb06a","#fffaf2",14,10],[118,293,"#9ec3ef","#e0505a",15,11],[134,297,"#c9a8ec","#f2c45a",11,8]]
     .map(([x,y,c,b,w,h])=>`<g stroke="${I}" stroke-width="2" stroke-linejoin="round"><rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="1.5" fill="${c}"/><path d="M${x} ${y-h} V${y}" stroke="${b}" stroke-width="3"/><path d="M${x} ${y-h} q-6 -6 -7 -1 q2 2 7 1 q6 -6 7 -1 q-2 2 -7 1Z" fill="${b}" stroke-width="1.4"/></g>`).join("");
 
-  // le chalet du Café : rondins, pignon, toit enneigé, cheminée qui fume, fenêtres chaudes, couronne sur la porte, guirlande du toit
-  let logs="";for(let y=214;y<284;y+=10)logs+=`<path d="M230 ${y} H370" stroke="#8f5f3a" stroke-width="1.6"/>`;
-  let ends="";for(let y=212;y<286;y+=10)ends+=`<circle cx="228" cy="${y}" r="4.4"/><circle cx="372" cy="${y}" r="4.4"/>`;
-  let gab="";for(let y=166;y<206;y+=9){const hw=(y-150)*72/56;gab+=`<path d="M${f2(300-hw+3)} ${y} H${f2(300+hw-3)}" stroke="#8f5f3a" stroke-width="1.4"/>`}
-  const roofPts=[];for(let i=0;i<=16;i++){const t=i/16,x=208+t*184,y=t<.5?214-(t*2)*76:138+((t-.5)*2)*76;roofPts.push([x,y+5+Math.sin(t*Math.PI*8)*1.2])}
-  const eave=roofPts.map(([x,y],i)=>`<circle class="ni-lt" cx="${f2(x)}" cy="${f2(y)}" r="3" fill="${["#ffe08a","#ff9aae","#a8e2ff","#b8f0a0"][i%4]}" stroke="${I}" stroke-width="1.2" style="animation-delay:${f2(1.7+i*.05)}s,${f2(2.6+i*.05)}s"/>`).join("");
-  let drips="";for(let i=1;i<16;i++){const t=i/16,x=206+t*188,y=(t<.5?212-(t*2)*82:130+((t-.5)*2)*82)+5;if(i!==8)drips+=`<path d="M${f2(x-2.4)} ${f2(y-2)} Q${f2(x)} ${f2(y+5+(i%3)*2)} ${f2(x+2.4)} ${f2(y-2)}Z"/>`}
-  const smoke=[0,1,2].map(i=>`<circle class="ni-smoke" cx="345" cy="128" r="${8+i*2}" fill="url(#ni-smk)" style="animation-delay:${f2(1.2+i*.9)}s"/>`).join("");
-  const win=x=>`<circle cx="${x}" cy="238" r="24" fill="#ffd27a" opacity=".18" class="ni-wglow"/><rect class="ni-win" x="${x-13}" y="226" width="26" height="24" rx="3" fill="#ffd27a" stroke="${I}" stroke-width="2.6"/>
-    <path d="M${x} 227 V249 M${x-12} 238 H${x+12}" stroke="#8a5a3a" stroke-width="2.4"/><rect x="${x-16}" y="248" width="32" height="5" rx="2.5" fill="#f8fbff" stroke="${I}" stroke-width="2"/>`;
-  const cafe=`<g class="ni-cafe">
-    <ellipse cx="300" cy="296" rx="96" ry="9" fill="#ffd27a" opacity=".28"/>
-    ${smoke}<g stroke="${I}" stroke-width="2.6"><rect x="337" y="138" width="16" height="40" fill="#a04a3a"/><path d="M337 150 H353 M337 162 H353 M345 138 V150 M341 150 V162 M349 162 V174" stroke="#7a3028" stroke-width="1.2"/><rect x="333" y="132" width="24" height="8" rx="4" fill="#f8fbff"/></g>
-    <g stroke="${I}" stroke-width="3" stroke-linejoin="round"><path d="M228 206 L300 150 L372 206Z" fill="#b9814f"/><rect x="228" y="204" width="144" height="84" fill="#b9814f"/></g>
-    ${gab}${logs}<g fill="#d8a46c" stroke="${I}" stroke-width="1.6">${ends}</g>
-    <circle cx="300" cy="182" r="11" fill="#ffd27a" stroke="${I}" stroke-width="2.4" class="ni-win"/><path d="M300 171 V193 M289 182 H311" stroke="#8a5a3a" stroke-width="2"/>
-    ${win(254)}${win(346)}
-    <rect x="273" y="208" width="54" height="16" rx="3" fill="#efcf9c" stroke="${I}" stroke-width="2.2"/><text x="300" y="220.5" text-anchor="middle" font-family="'Mochiy Pop One',sans-serif" font-size="10" fill="#8a3a3a">Café</text>
-    <path d="M286 290 V252 Q300 234 314 252 V290Z" fill="#c0453f" stroke="${I}" stroke-width="2.6"/><path d="M300 240 V290" stroke="#9a3530" stroke-width="1.4"/><circle cx="309" cy="272" r="1.8" fill="#f2c45a"/>
-    <circle cx="300" cy="256" r="7" fill="none" stroke="${I}" stroke-width="6"/><circle cx="300" cy="256" r="7" fill="none" stroke="#4f8a5a" stroke-width="3.6"/><path d="M300 262 l-4 4 M300 262 l4 4" stroke="#e0505a" stroke-width="2.4" stroke-linecap="round"/><circle cx="300" cy="262" r="2.2" fill="#e0505a"/>
-    <path d="M206 216 L300 136 L394 216" fill="none" stroke="${I}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 216 L300 136 L394 216" fill="none" stroke="#7a3a3a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M202 210 L300 127 L398 210" fill="none" stroke="${I}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 210 L300 127 L398 210" fill="none" stroke="#f8fbff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-    <g fill="#f8fbff" stroke="${I}" stroke-width="1.4">${drips}</g>
-    <path d="M${roofPts.map(([x,y])=>f2(x)+" "+f2(y)).join(" L")}" fill="none" stroke="#2f4030" stroke-width="1"/>${eave}
-    <g transform="translate(328 270)" stroke="${I}" stroke-width="1.6"><path d="M0 -14 V-20" /><rect x="-5" y="-14" width="10" height="13" rx="2" fill="#ffe08a" class="ni-win"/><path d="M-6 -14 H6 L4 -17 H-4Z" fill="#5b4250"/></g></g>`;
+  // le grand chalet de Barbe-Neige (nmLodge, noelmonde.js), le même que sur la carte du monde de Noël (01/12/2026, Joffray)
+  const cafe=`<g class="ni-cafe">${nmLodge(286,300,.68)}</g>`;
   // réverbère entre le sapin et le café
   const lamp=x=>`<g transform="translate(${x} 296)"><circle cy="-62" r="16" fill="#ffe08a" opacity=".22" class="ni-lglow"/><g stroke="${I}" stroke-width="2.4" stroke-linejoin="round"><path d="M0 0 V-52" stroke-width="5"/><path d="M0 0 V-52" stroke="#3d4560" stroke-width="2.4"/><rect x="-7" y="-70" width="14" height="16" rx="2" fill="#ffe08a"/><path d="M-9 -70 H9 L5 -76 H-5Z" fill="#3d4560"/></g><ellipse cx="0" cy="-77" rx="7" ry="2.6" fill="#f8fbff"/></g>`;
   const snowman=(x,y)=>`<g transform="translate(${x} ${y})" stroke="${I}" stroke-width="2.4"><circle cy="-14" r="15" fill="#f8fbff"/><circle cy="-38" r="11" fill="#f8fbff"/><circle cx="-4" cy="-40" r="1.4" fill="${I}" stroke="none"/><circle cx="4" cy="-40" r="1.4" fill="${I}" stroke="none"/><path d="M0 -36 l9 2 -9 2Z" fill="#f0903a" stroke-width="1.2"/><path d="M-10 -29 Q0 -25 10 -29" stroke="#e0505a" stroke-width="5" fill="none"/><path d="M-9 -47 H9 M-6 -47 V-56 H6 V-47" fill="#3d3550" stroke-width="2"/></g>`;
@@ -118,10 +95,10 @@ function noelIntro(done){
     <path d="M-320 236 Q-100 226 100 234 Q300 224 720 236 V360 H-320Z" fill="#dde5f6"/>
     ${cabin}
     <g class="ni-near">${fir(-250,300,1.3,"#2d6a4c","#f4f8ff",1)}${fir(-130,296,1.05,"#2f7050","#f4f8ff",1)}${fir(440,298,1.15,"#2f7050","#f4f8ff",1)}${fir(600,300,1.4,"#2d6a4c","#f4f8ff",1)}${fir(530,292,.8,"#356f54","#f4f8ff",1)}${fir(-30,290,.7,"#356f54","#f4f8ff",1)}</g>
-    ${tree}${cafe}${lamp(186)}${lamp(-90)}${lamp(500)}
+    ${tree}${cafe}${lamp(-90)}${lamp(500)}
     <path d="M-320 290 Q-150 278 0 290 Q130 300 220 290 Q330 280 430 292 Q560 302 720 288 V360 H-320Z" fill="url(#ni-snw)"/>
     <path d="M120 312 q6 -3 12 0 M150 322 q6 -3 12 0 M180 332 q6 -3 12 0 M210 342 q6 -3 12 0" stroke="#c6d2ea" stroke-width="3" stroke-linecap="round" fill="none"/>
-    ${presents}${snowman(400,302)}${sled}${sparkle}</svg>`;
+    ${presents}${snowman(436,304)}${sled}${sparkle}</svg>`;
 
   // les invités de Noël (Barbe-Neige et Ramure sont dans le traîneau)
   const crew=["grelot","paillette","guimauve","bouleneige"].map((id,i)=>`<div class="hi-fox" style="animation-delay:${f2(4.8+[.2,0,0,.2][i])}s"><div style="animation-delay:-${f2(i*.37)}s">${foxSVG(FOX[id],{pose:"happy"})}</div></div>`).join("");
