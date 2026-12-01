@@ -34,16 +34,16 @@ p{margin:0 0 12px}.sub{opacity:.75}
 const base=id=>FOXES.find(f=>f.id===id);
 const G=base("guimauve"),P=base("paillette");
 const SETS=[
-  {h:"Guimauve",items:[
-    {k:"Actuelle",now:1,f:G,t:"Renarde rose avec une tasse de chocolat chaud."},
-    {k:"A",n:"La guimauve grillée",f:{...G,acc:"guimauvea",c:{b:"#fffaf6",ch:"#ffffff",e:"#e3a865",s:"#e3a865",t:"#f6c9d6"}},t:"Toute blanche et moelleuse, le haut de la tête doré comme passée au feu de bois, sa guimauve sur un bâton."},
-    {k:"B",n:"Dans sa tasse",f:{...G,acc:"guimauveb"},t:"Elle trempe dans une grande tasse de chocolat chaud, entourée de petites guimauves qui flottent."},
+  {h:"Guimauve : nouvelles versions plus Noël",items:[
+    {k:"A Noël",n:"La guimauve grillée de Noël",f:{...G,acc:"guimauved",c:{b:"#fffaf6",ch:"#ffffff",e:"#e3a865",s:"#e3a865",t:"#f6c9d6"}},t:"La A, avec un brin de houx sur la tête, un bâton en sucre d'orge et un gros nœud rouge à grelot."},
+    {k:"C Noël",n:"La guimauve sucre d'orge",f:{...G,acc:"guimauvee",c:{b:"#fffaf6",ch:"#ffffff",e:"#f6a5c0",s:"#f6a5c0",t:"#ffffff"}},t:"La C en rouge et blanc : torsade comme un sucre d'orge, brin de houx en haut de la pile de guimauves."},
+    {k:"D",n:"En pyjama de Noël",f:{...G,acc:"guimauvef"},t:"Ta piste du pantalon : pyjama rayé rouge et blanc, sa tasse de chocolat aux guimauves dans la patte."}]},
+  {h:"Guimauve : les premières versions",items:[
+    {k:"A",n:"La guimauve grillée",f:{...G,acc:"guimauvea",c:{b:"#fffaf6",ch:"#ffffff",e:"#e3a865",s:"#e3a865",t:"#f6c9d6"}},t:"Toute blanche et moelleuse, le haut de la tête doré, sa guimauve sur un bâton."},
+    {k:"B",n:"Dans sa tasse",f:{...G,acc:"guimauveb"},t:"Elle trempe dans une grande tasse de chocolat chaud."},
     {k:"C",n:"Guimauve torsadée",f:{...G,acc:"guimauvec",c:{b:"#fde4ee",ch:"#ffffff",e:"#f6a5c0",s:"#f6a5c0",t:"#ffffff"}},t:"Écharpe en guimauve torsadée rose et blanche, trois guimauves en chapeau."}]},
-  {h:"Paillette",items:[
-    {k:"Actuelle",now:1,f:P,t:"Renarde gris givre avec une guirlande en écharpe."},
-    {k:"A",n:"La fée des étoiles",f:{...P,acc:"paillettea",c:{b:"#e9eefa",ch:"#ffffff",e:"#9ec3ef",s:"#9ec3ef",t:"#ffffff"}},t:"Ailes de givre, diadème à étoile et baguette : c'est elle qui accroche l'étoile en haut du sapin."},
-    {k:"B",n:"La boule de Noël",f:{...P,acc:"pailletteb",round:2,bauble:1,c:{b:"#d9485a",ch:"#ffe7ea",e:"#a8304a",s:"#a8304a",t:"#ffe7ea"}},t:"Une boule de Noël vivante, ronde comme Boule-de-Neige, avec son attache dorée et sa bande en zigzag."},
-    {k:"C",n:"La guirlande lumineuse",f:{...P,acc:"paillettec"},t:"Enroulée dans une vraie guirlande d'ampoules qui brillent, une étoile allumée sur la tête."}]}
+  {h:"Paillette : choisie",items:[
+    {k:"B",n:"La boule de Noël",f:P,t:"Choisie le 01/12 : une boule de Noël vivante, avec son attache dorée."}]}
 ];
 const card=it=>`<div class="card${it.now?" now":""}"><span class="tag">${it.k}</span><b>${it.n||it.f.name}</b><small>${it.t}</small>
   <div class="row snow"><figure>${foxArt(it.f,{pose:"sit"})}</figure><figure>${foxArt(it.f,{pose:"happy"})}</figure><figure class="pt">${foxArt(it.f,{portrait:1,expr:"joy"})}</figure></div></div>`;
