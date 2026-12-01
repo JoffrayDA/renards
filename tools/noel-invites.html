@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invités de Noël : propositions</title>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:16px;background:#f6ece4;color:#5b4250;font:15px "Zen Maru Gothic",system-ui,sans-serif}
+h1,h2{font-family:"Mochiy Pop One",sans-serif;font-weight:400;margin:0 0 4px}h1{font-size:22px}h2{font-size:19px;color:#b8443e;margin-top:18px}
+p{margin:0 0 12px}.sub{opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.card{background:#fffaf5;border:2px solid #ead9cf;border-radius:18px;padding:10px;text-align:center}
+.card.now{background:#f1e6dd;border-style:dashed}
+.card b{display:block;font-size:16px}.card .tag{display:inline-block;font-weight:900;color:#fff;background:#d9584e;border-radius:99px;padding:1px 10px;font-size:13px;margin-bottom:4px}
+.card.now .tag{background:#9a8a90}
+.card small{display:block;opacity:.75;font-size:13px;min-height:2.6em}
+.row{display:flex;justify-content:center;align-items:flex-end;gap:2px}
+.row figure{margin:0;width:31%}.row svg{display:block;width:100%}
+.row figure.pt svg{background:#f3e6dc;border-radius:12px}
+.snow{background:linear-gradient(#dbe8f4,#f4f8fc);border-radius:12px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+</svg>
+<h1>Les invités de Noël : propositions</h1>
+<p class="sub">Pour qu'on les reconnaisse d'un coup d'œil, comme les invités d'Halloween. Assis, content, et en portrait de dialogue. Choisis une lettre par personnage (ou « garder l'actuel »).</p>
+<div id="out"></div>
+<script src="../js/cafe/foxes.js"></script>
+<script src="../js/foxart.js"></script>
+<script>
+const base=id=>FOXES.find(f=>f.id===id);
+const G=base("guimauve"),P=base("paillette");
+const SETS=[
+  {h:"Guimauve",items:[
+    {k:"Actuelle",now:1,f:G,t:"Renarde rose avec une tasse de chocolat chaud."},
+    {k:"A",n:"La guimauve grillée",f:{...G,acc:"guimauvea",c:{b:"#fffaf6",ch:"#ffffff",e:"#e3a865",s:"#e3a865",t:"#f6c9d6"}},t:"Toute blanche et moelleuse, le haut de la tête doré comme passée au feu de bois, sa guimauve sur un bâton."},
+    {k:"B",n:"Dans sa tasse",f:{...G,acc:"guimauveb"},t:"Elle trempe dans une grande tasse de chocolat chaud, entourée de petites guimauves qui flottent."},
+    {k:"C",n:"Guimauve torsadée",f:{...G,acc:"guimauvec",c:{b:"#fde4ee",ch:"#ffffff",e:"#f6a5c0",s:"#f6a5c0",t:"#ffffff"}},t:"Écharpe en guimauve torsadée rose et blanche, trois guimauves en chapeau."}]},
+  {h:"Paillette",items:[
+    {k:"Actuelle",now:1,f:P,t:"Renarde gris givre avec une guirlande en écharpe."},
+    {k:"A",n:"La fée des étoiles",f:{...P,acc:"paillettea",c:{b:"#e9eefa",ch:"#ffffff",e:"#9ec3ef",s:"#9ec3ef",t:"#ffffff"}},t:"Ailes de givre, diadème à étoile et baguette : c'est elle qui accroche l'étoile en haut du sapin."},
+    {k:"B",n:"La boule de Noël",f:{...P,acc:"pailletteb",round:2,bauble:1,c:{b:"#d9485a",ch:"#ffe7ea",e:"#a8304a",s:"#a8304a",t:"#ffe7ea"}},t:"Une boule de Noël vivante, ronde comme Boule-de-Neige, avec son attache dorée et sa bande en zigzag."},
+    {k:"C",n:"La guirlande lumineuse",f:{...P,acc:"paillettec"},t:"Enroulée dans une vraie guirlande d'ampoules qui brillent, une étoile allumée sur la tête."}]}
+];
+const card=it=>`<div class="card${it.now?" now":""}"><span class="tag">${it.k}</span><b>${it.n||it.f.name}</b><small>${it.t}</small>
+  <div class="row snow"><figure>${foxArt(it.f,{pose:"sit"})}</figure><figure>${foxArt(it.f,{pose:"happy"})}</figure><figure class="pt">${foxArt(it.f,{portrait:1,expr:"joy"})}</figure></div></div>`;
+document.getElementById("out").innerHTML=SETS.map(s=>`<h2>${s.h}</h2><div class="grid">${s.items.map(card).join("")}</div>`).join("")
+  +`<h2>Les autres</h2><p class="sub">Grelot (le lutin), Barbe-Neige, Ramure et Boule-de-Neige se lisent déjà bien : je les garde, sauf avis contraire.</p><div class="grid">${["grelot","barbeneige","ramure","bouleneige"].map(id=>card({k:"Actuel",now:1,f:base(id),t:base(id).bio})).join("")}</div>`;
+</script>
+</body>
+</html>

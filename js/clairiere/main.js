@@ -36,6 +36,8 @@ renderHud();
 $("b-bowl").innerHTML=acornSVG()+"Gamelle";
 $("b-bowl").onclick=()=>ppTip("gamelle",bowlSheet);$("goal").onclick=()=>{if(!cur()&&envieGoal())return;journal()};$("b-carnet").onclick=()=>ppTip("carnet",carnet);$("b-photos").onclick=()=>ppTip("photos",photos);$("b-obj").onclick=()=>ppTip("boutique",()=>shopSheet("jour"));
 // au tout premier passage, Petit Pois accueille Roussette ; ensuite, les nouvelles depuis la dernière visite
+// longueur des histoires de Noël, lue par l'accueil pour savoir si un chapitre attend (noelWait dans index.html)
+{const L={};for(const k of NOEL_ORDER)if(STORIES[k])L[k]=beats(k).length;if(JSON.stringify(R.noelLen)!==JSON.stringify(L)){R.noelLen=L;save()}}
 if(!R.intro)talk(INTRO,()=>{R.intro=1;save();showNews()});else showNews();
 renderStory();envieTick();drawBell();pushSync(pushPlan());
 if(togGot.length)toast(togGot.map(([id,n])=>`${FOX[id].name} a passé ${n} journée${n>1?"s":""} avec toi au Café : +${n} cœur${n>1?"s":""}.`).join(" "));
