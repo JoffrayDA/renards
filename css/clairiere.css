@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{background:var(--bg);color:var(--ink);overscroll-behavior:none;-webkit-tap-highlight-color:transparent} /* pas de carrés bleus au toucher sur Android */
-body{font-family:var(--body);font-weight:500;font-size:15px;line-height:1.55;background-image:radial-gradient(var(--dot) 2px,transparent 2.6px);background-size:26px 26px}
+body{font-family:var(--body);font-weight:500;font-size:16px;line-height:1.55;background-image:radial-gradient(var(--dot) 2px,transparent 2.6px);background-size:26px 26px}
 .app{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px;display:flex;flex-direction:column;gap:12px}
 header{display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
@@ -92,7 +92,7 @@ h1 span{color:var(--coral-d)}
 .talk .tw.in{animation:vnpop .3s cubic-bezier(.3,1.5,.5,1)}
 .talk .tw.r.in{animation:vnpopr .3s cubic-bezier(.3,1.5,.5,1)}
 .talk .tbox{position:relative;background:#fff6e8;border:3.5px solid #9a6440;border-radius:20px;padding:20px 14px 9px;box-shadow:0 4px 0 #6e4a2f,0 10px 22px rgba(61,42,53,.22)}
-.talk .tbox p{margin:0;font-size:15px;line-height:1.42;font-weight:700}
+.talk .tbox p{margin:0;font-size:16px;line-height:1.42;font-weight:700}
 .talk .tbox small{display:block;text-align:right;margin-top:6px;font-size:11px;color:#b08a6e}
 .talk .tbox small span{display:inline-block;animation:vnnext 1s ease-in-out infinite}
 .talk .tnm{position:absolute;top:-16px;left:16px;font-family:"Mochiy Pop One",system-ui;font-size:13.5px;background:#f08a6c;color:#fff;border:2.5px solid #6e4a2f;border-radius:999px;padding:2px 13px;box-shadow:0 2px 0 #6e4a2f}
@@ -125,7 +125,7 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .sheet-in{background:var(--card);width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-height:82vh;overflow:auto;animation:up .3s cubic-bezier(.3,1.4,.5,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .sheet h2{font-family:var(--display);font-weight:400;margin:0 0 4px;font-size:19px}
-.sheet .sub{margin:0 0 12px;color:var(--ink-soft);font-size:13.5px}
+.sheet .sub{margin:0 0 12px;color:var(--ink-soft);font-size:14.5px}
 .sheet .close{margin-top:10px;width:100%;padding:9px}
 .sheet .sheetback{position:sticky;top:-18px;z-index:2;display:block;margin:-6px 0 10px;padding:6px 14px;font-size:14px;box-shadow:0 3px 0 var(--line),0 6px 10px rgba(255,250,242,.9)}
 .opt{display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;background:var(--card-2);margin-bottom:8px}
@@ -139,7 +139,7 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .pic.discret{background:var(--peach)}.pic.rare{background:var(--lav)}.pic.legend{background:#fbecc0}
 .card .pic svg{width:92%}
 .card h3{font-family:var(--display);font-weight:400;font-size:14px;margin:2px 0 0;line-height:1.25}
-.card p{margin:0;font-size:12px;line-height:1.35;color:var(--ink-soft)}
+.card p{margin:0;font-size:13px;line-height:1.35;color:var(--ink-soft)}
 .card.unseen h3{color:#b3a3a8}
 .hs5{color:var(--coral);font-size:13px;letter-spacing:1px}.hs5 i{font-style:normal;color:#e6d6cf}
 .progress{height:10px;background:var(--card-2);border-radius:99px;overflow:hidden;margin:0 0 12px;border:2px solid var(--line)}

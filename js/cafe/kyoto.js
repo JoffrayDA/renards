@@ -380,7 +380,7 @@ function yuzuIntro(){
     ["yuzu","open","Ici, on dit omotenashi : chaque client est reçu comme un invité d'honneur. On le sert vite, avec le sourire, et on ne le fait jamais attendre."],
     ["yuzu","shy","Et les gens du quartier adorent manger chaud et salé : onigiri, tempura, sushis… Alors mon salon de thé est devenu un shokudō, une petite cantine."],
     ["yuzu","joy","On commence avec deux boissons, le matcha et la ramune, et deux plats : l'onigiri et la tempura de crevettes. Le reste viendra vite !"],
-    ["yuzu","open","Et dans vingt-cinq jours, c'est le Matsuri, le grand festival d'été…"]],
+    ["yuzu","open","Et dans trente jours, c'est le Matsuri, le grand festival d'été…"]],
     ()=>{if(!S.ky.intro){S.ky.intro=1;save();dailyBonus()}});
 }
 function kyScenes(done){
