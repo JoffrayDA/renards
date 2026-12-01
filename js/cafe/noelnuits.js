@@ -11,7 +11,8 @@ const NOEL_NAMES=["Nuit des premiers flocons","Nuit des guirlandes","Nuit des bo
   "Nuit des rennes","Nuit du grand froid","Nuit des biscuits","Nuit des souhaits","Nuit des sucres d'orge","Nuit de la bûche","Nuit des lumières","Grande nuit de Noël"];
 const NOELF=FOXES.filter(f=>f.event==="noel");
 S.noelStars=S.noelStars||{};
-const noelNightOpen=n=>{const N=NOEL_NIGHTS[n-1];return xmasDay()>0&&S.day>N.base&&(n===1||(S.noelStars[n-1]||0)>0)};
+// ouvert à tous (01/12/2026, choix de Joffray) : plus besoin d'avoir réussi le jour de référence, seulement la nuit précédente
+const noelNightOpen=n=>xmasDay()>0&&(n===1||(S.noelStars[n-1]||0)>0);
 const noelGoal=n=>{const N=NOEL_NIGHTS[n-1];return Math.round(N.goal*(1+equipBonus(N.base,!(S.noelStars[n]>0),.12)))};
 function addSucres(n){const b=bourse();b.sucres=(b.sucres||0)+n;putBourse(b)}
 
@@ -45,12 +46,16 @@ function endNoel(){
   fillQuests();save();
   const nxt=st<3?(e<g?`Il manquait ${g-e} points pour réussir.`:`Plus que ${Math.ceil(g*(st===1?1.35:1.7))-e} points pour ${st===1?"★★":"★★★"} !`):"Nuit parfaite !";
   const canNext=st&&!last&&noelNightOpen(n+1);
-  endFx(st);openSheet(`<h2>${st?"Nuit réussie !":"Objectif manqué"}</h2><div class="stars">${"★".repeat(st)}<em>${"★".repeat(3-st)}</em></div><p class="sub" style="text-align:center"><b>${NOEL_NAMES[n-1]}</b><br>${nxt}</p>
+  // l'écran de fin est écrit tout de suite : la partie (G) est effacée avant la scène de l'histoire
+  const html=`<h2>${st?"Nuit réussie !":"Objectif manqué"}</h2><div class="stars">${"★".repeat(st)}<em>${"★".repeat(3-st)}</em></div><p class="sub" style="text-align:center"><b>${NOEL_NAMES[n-1]}</b><br>${nxt}</p>
   ${endStats({e,g,c2:1.35,c3:1.7,coins:G.gain,sucres:su+(G.sucres||0),replay:G.replay})}
   ${news.join("")}${bRow}
   ${questHTML(qShow)}
-  <div class="col">${canNext?`<button class="btn big wide" data-nnplay="${n+1}" type="button">Nuit ${n+1}</button>`:""}<button class="btn ${canNext?"ghost":"big"} wide" data-nnplay="${n}" type="button">${st?"Rejouer":"Réessayer"} la nuit ${n}</button><button class="btn ghost wide" data-act="noel" type="button">Les nuits de Noël</button></div>`);
+  <div class="col">${canNext?`<button class="btn big wide" data-nnplay="${n+1}" type="button">Nuit ${n+1}</button>`:""}<button class="btn ${canNext?"ghost":"big"} wide" data-nnplay="${n}" type="button">${st?"Rejouer":"Réessayer"} la nuit ${n}</button><button class="btn ghost wide" data-act="noelmap" type="button">Retour à la carte de Noël</button></div>`;
+  const fin=()=>{endFx(st);openSheet(html)};
   G=null;$("closed").hidden=false;$("hint").textContent="";renderDecor();dirty=true;
+  // la scène de l'histoire (noelmonde.js) passe avant les résultats
+  if(st)noelScene(n,fin);else fin();
 }
 
 /* ---------- les feuilles ---------- */
@@ -65,8 +70,8 @@ function noelSheet(){const tot=Object.values(S.noelStars).reduce((a,b)=>a+b,0),d
   <div class="col"><button class="btn ghost wide" data-act="noelintro" type="button">Revoir l'animation</button></div>`);
 }
 function noelNightSheet(n){
-  if(!noelNightOpen(n)){const N=NOEL_NIGHTS[n-1];toast(!xmasDay()?"Les nuits de Noël sont finies pour cette année.":S.day<=N.base?`Réussis d'abord le jour ${N.base}.`:"Réussis d'abord la nuit précédente.");return}
-  const N=NOEL_NIGHTS[n-1],c=cfgOf(N.base),g=noelGoal(n),st=S.noelStars[n]||0,menu=Object.keys(REC).filter(k=>has(k)&&!(REC[k].day>=N.base));
+  if(!noelNightOpen(n)){const N=NOEL_NIGHTS[n-1];toast(!xmasDay()?"Les nuits de Noël sont finies pour cette année.":"Réussis d'abord la nuit précédente.");return}
+  const N=NOEL_NIGHTS[n-1],c=cfgOf(N.base),g=noelGoal(n),st=S.noelStars[n]||0,menu=Object.keys(REC).filter(k=>!REC[k].w&&!(REC[k].day>=N.base));
   openSheet(`<h2>${NOEL_NAMES[n-1]}</h2><div class="stars" style="font-size:30px">${"★".repeat(st)}<em>${"★".repeat(3-st)}</em></div>
   <p class="sub">Nuit ${n} sur ${NOEL_NIGHTS.length}. ${c.c} clients${c.max>1?`, jusqu'à ${c.max} articles par commande`:""}. Les VIP sont les invités de Noël.</p>
   <p class="sub" style="margin-bottom:6px">À la carte : ${menu.map(k=>VAR.noel[k][0]).join(", ")}.</p>
@@ -75,5 +80,5 @@ function noelNightSheet(n){
   ${n===NOEL_NIGHTS.length&&!S.noelKeep?itRow(foxSVG(FOX.guimauve,{pose:"happy"}),"Récompense : Guimauve","Réussis cette nuit et elle restera au café toute l'année.","background:#fde8ea"):""}
   ${st?itRow(icon("coeur"),"Nuit déjà réussie","La rejouer ne rapporte qu'un quart des pièces."):""}
   ${boostHTML(()=>noelNightSheet(n))}
-  <div class="col" style="margin-top:6px"><button class="btn big wide" data-nnplay="${n}" type="button">Commencer la nuit</button><button class="btn ghost wide" data-act="noel" type="button">Retour</button></div>`);
+  <div class="col" style="margin-top:6px"><button class="btn big wide" data-nnplay="${n}" type="button">Commencer la nuit</button><button class="btn ghost wide" data-act="noelmap" type="button">Retour</button></div>`);
 }

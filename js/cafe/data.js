@@ -189,7 +189,8 @@ const WQUESTS=[{k:"orders",t:"Complète {n} commandes"},{k:"green",t:"Sers {n} c
   {k:"vip",t:"Sers {n} clients VIP"},{k:"combo3",t:"Fais {n} combos ×3"},{k:"big",t:"Complète {n} commandes de 3 articles"}];
 const QV=2; // version des quêtes : une quête plus ancienne est retirée
 const qText=q=>q.k==="serve"?`Sers ${q.n} ${vName(q.r,q.sea)[1]}`:q.t;
-const has=k=>{const r=REC[k];if(r&&r.w&&r.w!==WORLD)return false;return !recDay(k)||!!OWN()[k]};
+// pendant une Nuit de Noël (G.noel), toutes les recettes du premier café jusqu'au jour de référence : le monde de Noël est ouvert à tous
+const has=k=>{const r=REC[k];if(r&&r.w&&r.w!==WORLD)return false;return !recDay(k)||!!OWN()[k]||!!(typeof G!=="undefined"&&G&&G.noel&&!WORLD)};
 // au menu d'une journée : les recettes gagnées avant elle seulement, même quand on rejoue une ancienne journée
 const onMenu=(k,d=G&&G.run?G.day:curDay())=>has(k)&&!(recDay(k)>=d);
 const optOn=(o,d=G&&G.run?G.day:curDay())=>has(o)&&recDay(o)<d;

@@ -299,7 +299,7 @@ function openMapIt(){
 // changer de monde : depuis le panneau en haut d'une carte, ou l'arche en bas d'un quartier
 function goWorld(w){
   if(w&&!WORLDS[w].isOpen()){toast(WORLDS[w].lockMsg);return}
-  WORLD=w;S.world=w;fillQuests();save();SEA=seaNow();renderDecor();dirty=true;openMap();
+  inNoel=false;WORLD=w;S.world=w;fillQuests();save();SEA=seaNow();renderDecor();dirty=true;openMap();
 }
 
 /* ---------- Lorenzo accueille Roussette ---------- */

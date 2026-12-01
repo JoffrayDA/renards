@@ -49,7 +49,7 @@ $("open-menu").onclick=openMap;
 // ouvre la boutique sur le coin de l'amélioration conseillée, qui clignote
 function upGo(id){shopTab="equip";upSide=upSideOf(id);upFocus=id;shop()}
 function onAct(a){
-  if(a==="shop")shop();else if(a==="carnet")carnet();else if(a==="hw")hwSheet();else if(a==="noel"){const yr=new Date().getFullYear();if(S.noelIntro!==yr){S.noelIntro=yr;save();noelIntro(noelSheet)}else noelSheet()}else if(a==="noelintro"){closeSheet();noelIntro(noelSheet)}else if(a==="costumes")costumesSheet();else if(a==="hwintro"){closeSheet();hwIntro(hwSheet)}else if(a==="quests")questsSheet();
+  if(a==="shop")shop();else if(a==="carnet")carnet();else if(a==="hw")hwSheet();else if(a==="noel")openNoelWorld();else if(a==="noelmap")openNoelMap();else if(a==="noelcarnet")noelCarnet();else if(a==="noelintro"){closeSheet();noelIntro(openNoelMap)}else if(a==="costumes")costumesSheet();else if(a==="hwintro"){closeSheet();hwIntro(hwSheet)}else if(a==="quests")questsSheet();
   else if(a==="map")openMap();else if(a==="worlds")openWorlds();
   else if(a==="rename")renameSheet();else if(a==="italie")goWorld("italie");else if(a==="paris")goWorld("paris");else if(a==="kyoto")goWorld("kyoto");else if(a==="yuzu")kyCarnet();else if(a==="yuzuintro")yuzuIntro();else if(a==="kyparade"){closeSheet();kyParade(kyCarnet)}else if(a==="kyreset")openSheet(`<h2>Recommencer Kyoto ?</h2><p class="sub">Tu repars du jour 1 du quartier : journées, étoiles, recettes, équipement du Shokudō et scènes. Tes pièces, tes clochettes et les autres mondes ne bougent pas.</p><div class="col"><button class="btn big wide" data-act="kyreset2" type="button">Oui, recommencer</button><button class="btn ghost wide" data-act="yuzu" type="button">Non, garder ma partie</button></div>`);else if(a==="kyreset2")kyReset();else if(a==="anatole")paCarnet();else if(a==="anatoleintro")anatoleIntro();else if(a==="finale")paFinaleSheet();else if(a==="monde1")goWorld("");else if(a==="lorenzo")itCarnet();else if(a==="lorenzointro")lorenzoIntro();else if(a==="nonno")nonnoSheet();
   else if(a==="resume"){closeSheet();G.paused=0}
@@ -105,14 +105,14 @@ pushSync(cafePlan());
    Tant qu'une fiche, une journée ou une carte est ouverte, on garde une entrée d'historique en réserve : le retour la consomme
    et recule d'un cran (fermer la fiche, mettre en pause, revenir à l'écran des mondes) au lieu de quitter le jeu. */
 let backGuard=false;
-const backDeep=()=>!$("sheet").hidden||!!(G&&G.run)||!$("map").hidden;
+const backDeep=()=>!$("sheet").hidden||!!(G&&G.run)||!$("map").hidden||!!($("nmap")&&!$("nmap").hidden);
 function armBack(){if(!backGuard&&backDeep()){try{history.pushState({kc:1},"")}catch(e){return}backGuard=true}}
 addEventListener("popstate",()=>{if(!backGuard)return;backGuard=false;
   // le jeu vient d'être refermé par le bouton maison de l'accueil : on laisse l'accueil reculer aussi
   try{if(window.frameElement&&window.frameElement.hidden){history.back();return}}catch(e){}
   if(!$("sheet").hidden){if(!$("sheet").dataset.lock)closeSheet();else if(G&&G.run&&G.paused&&!G.tuto){closeSheet();G.paused=0}} // en pause, le retour reprend la partie
   else if(G&&G.run){if(!G.paused)pauseMenu()}
-  else if(!$("map").hidden)openWorlds();
+  else if(!$("map").hidden||($("nmap")&&!$("nmap").hidden))openWorlds();
   setTimeout(armBack,50)});
 /* ---------- boucle ---------- */
 function loop(ts){

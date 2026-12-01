@@ -157,6 +157,7 @@ function mapLabel(){
   document.querySelector(".mtt b").textContent=b.c.name;$("mchap").textContent=`${chapStars(b.c)} / 30 ★ cette saison`;$("mstars").textContent=`★ ${starSum()}`;
 }
 function openMap(){
+  if(inNoel&&xmasDay())return openNoelMap(); // dans le monde de Noël (noelmonde.js), la carte, c'est la sienne
   if(WORLD)return openMapIt(); // la Petite Italie (italie.js)
   document.querySelector(".mtt b").textContent="Les saisons";
   MUSIC.want(HW?"fantomes":xmasDay()?"noel":"ukulele");
@@ -168,4 +169,4 @@ function openMap(){
   // présentation d'Halloween, une fois par an ; le bonus du jour attend la prochaine ouverture de la carte
   const yr=new Date().getFullYear();if(!S.named)welcome();else if(HW&&S.hwIntro!==yr){S.hwIntro=yr;save();hwIntro(hwSheet)}else dailyBonus();
 }
-function closeMap(){$("map").hidden=true;document.body.style.overflow=""}
+function closeMap(){$("map").hidden=true;document.body.style.overflow="";if(typeof closeNoelMap==="function")closeNoelMap()}

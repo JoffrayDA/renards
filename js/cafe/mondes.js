@@ -50,15 +50,18 @@ const wScope=(svg,p)=>svg.replace(/id="([^"]+)"/g,`id="${p}$1"`).replace(/url\(#
 function openWorlds(){
   closeSheet();closeMap();$("worlds").hidden=false;document.body.style.overflow="hidden";
   MUSIC.want(HW?"fantomes":xmasDay()?"noel":"ukulele");
-  $("wlist").innerHTML=MONDES.map(m=>{const ok=m.open(),f=FOX[m.host],st=m.stars(),mx=m.max();
+  inNoel=false;
+  // le monde de Noël (noelmonde.js) n'apparaît que du 1er décembre au 6 janvier
+  $("wlist").innerHTML=MONDES.filter(m=>!m.show||m.show()).map(m=>{const ok=m.open(),f=FOX[m.host],st=m.stars(),mx=m.max();
     const fox=foxSVG({...f,scale:1},ok?{pose:"sit"}:{pose:"sit",sil:true});
-    const info=ok?`<span class="wst">★ ${st} / ${mx}</span><span class="wbar"><i style="width:${Math.round(st/mx*100)}%"></i></span><span class="wday">${m.day()>=m.last()&&st>=mx?"Tout en ★★★ !":`Jour ${m.day()} / ${m.last()}`}</span>`
+    const info=ok?`<span class="wst">★ ${st} / ${mx}</span><span class="wbar"><i style="width:${Math.round(st/mx*100)}%"></i></span><span class="wday">${m.day()>=m.last()&&st>=mx?"Tout en ★★★ !":`${m.unit||"Jour"} ${m.day()} / ${m.last()}`}</span>`
       :`<span class="wlock">${WORLDS[m.id].lockMsg}</span>`;
-    return `<button class="wcard${ok?"":" locked"}${WORLD===m.id?" cur":""}" data-world="${m.id}" type="button"><span class="wart"><svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${wScope(m.art(),"w"+m.id+"-")}</svg><span class="wfox">${fox}</span></span>
+    return `<button class="wcard${ok?"":" locked"}${m.id==="noel"?" wnoel":WORLD===m.id?" cur":""}" data-world="${m.id}" type="button"><span class="wart"><svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${wScope(m.art(),"w"+m.id+"-")}</svg><span class="wfox">${fox}</span></span>
       <span class="wtxt"><b>${m.name}</b><small>${m.sub}</small>${info}</span></button>`}).join("")
     +`<div class="wcard soon"><b>Bientôt</b><small>D'autres quartiers arrivent…</small></div>`;
 }
 function closeWorlds(){$("worlds").hidden=true}
 $("wlist").addEventListener("click",e=>{const b=e.target.closest("[data-world]");if(!b)return;const id=b.dataset.world,m=MONDES.find(x=>x.id===id);
+  if(id==="noel"){bip("tap");openNoelWorld();return}
   if(!m.open()){toast(WORLDS[id].lockMsg);return}
   bip("tap");closeWorlds();goWorld(id)});
