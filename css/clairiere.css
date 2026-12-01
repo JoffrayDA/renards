@@ -9,7 +9,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent} /* pas de carrés bleus au toucher sur Android */
+html,body{background:var(--bg);color:var(--ink);overscroll-behavior:none;-webkit-tap-highlight-color:transparent} /* pas de carrés bleus au toucher sur Android */
 body{font-family:var(--body);font-weight:500;font-size:15px;line-height:1.55;background-image:radial-gradient(var(--dot) 2px,transparent 2.6px);background-size:26px 26px}
 .app{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px;display:flex;flex-direction:column;gap:12px}
 header{display:flex;align-items:center;gap:10px}
