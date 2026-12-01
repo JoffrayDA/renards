@@ -649,3 +649,4 @@ button.home{padding:0;cursor:pointer}
 .node.nbig.lock{background:#e9e0da}
 .wcard.wnoel{border-color:#c0453f;box-shadow:0 0 0 4px #f2c45a,0 5px 0 rgba(91,66,80,.22)}
 .wcard.wnoel .wtxt b{color:#c0453f}
+.nsoon{position:absolute;left:50%;top:calc(100% + 22px);z-index:2;transform:translateX(-50%);white-space:nowrap;background:#fffaf2;border:2px solid var(--ink);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:900;color:#a8303a;pointer-events:none}

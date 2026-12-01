@@ -7,7 +7,7 @@
    qui propose d'aller le retrouver ») suit les chapitres de Noël de la Clairière : Guimauve tient le chalet, Grelot part chercher une
    graine de sapin et ne revient pas, Ramure part le chercher, puis Paillette, la bande de Balafre pille le goûter, Boule-de-Neige file
    à son record, Barbe-Neige part sans renne et s'écrase… et tout le monde rentre pour la Grande nuit de Noël. Les indices renvoient
-   vers la clairière du joueur, sans rien bloquer. Scènes NOEL_SCENES jouées à la première réussite d'une nuit (S.noelRead). */
+   vers la clairière du joueur, sans rien bloquer. Scènes NOEL_SCENES jouées à la première réussite d'une nuit, pas avant leur date (S.noelRead). */
 // la bande de Balafre vit dans la Clairière (sauvages.js) : le Café n'en a que le dessin, pour les dialogues (jamais clients)
 if(!FOX.balafre)FOX.balafre={id:"balafre",name:"Balafre",mark:"balafre",eye:"#f2c94a",line:"#0d0b10",c:{b:"#2b2730",ch:"#57505d",e:"#15121a",s:"#15121a",t:"#4b4552"}};
 if(!FOX.filou)FOX.filou={id:"filou",name:"Filou",mark:"masque",c:{b:"#9a9aa6",ch:"#f1f1f4",e:"#3f3f4c",s:"#3f3f4c",t:"#f1f1f4"}};
@@ -25,43 +25,52 @@ const NOEL_HELLO=()=>[
   ["grelot","joy","Et moi, c'est Grelot, le lutin ! Gling-gling ! Je m'occupe du grand sapin."],
   ["grelot","surprise","Enfin… il n'y a pas encore de sapin. Mais j'ai un plan !"],
   ["guimauve","joy","Vingt-quatre nuits jusqu'à Noël. Suis le chemin dans la neige : chaque nuit réussie ouvre la suivante."]];
+// chaque scène a sa nuit et sa date (d = jour de décembre, xmasDay) : l'histoire du Café suit le calendrier de la Clairière
+// (01/12/2026, Joffray : « on voit déjà Ramure au deuxième jour », il arrive le 8 à la Clairière). Grelot le 1er, Ramure le 8,
+// Paillette le 15, la bande le 19, Barbe-Neige le 24 : chacun part du chalet quelques jours avant d'arriver chez le joueur.
+// Une nuit réussie avant la date garde sa scène pour plus tard (noelPending, jouée à l'entrée de la carte).
 const NOEL_SCENES={
-  1:()=>[["grelot","open","Il nous faut une graine de sapin magique. J'en ai senti une, au sud, du côté d'une clairière."],
-    ["guimauve","sad","Grelot, il neige fort… Tu reviens avant la nuit ?"],["grelot","joy","Promis ! Gling-gling !"]],
-  2:()=>[["guimauve","sad","Grelot n'est pas rentré. Son bonnet n'est plus au clou, sa tasse est encore pleine…"],
-    ["ramure","open","Je connais la forêt mieux que personne. Je vais le chercher."],
-    ["guimauve","surprise","Ramure, la mare est gelée par là-bas. Toi et la glace…"],["ramure","shy","Je… marcherai doucement."]],
-  4:()=>[["guimauve","surprise","Une chouette est passée. Elle a vu un petit lutin planter une graine devant une maison en rondins."],
-    ["guimauve","joy",`Une maison en rondins dans une clairière… c'est chez toi, ${ME()} ! Grelot y est peut-être.`]],
-  6:()=>[["guimauve","joy",`Une lettre de Grelot ! « Je suis chez ${ME()}, la graine a germé. Je reste veiller sur le petit sapin. »`],
-    ["guimauve","sad","Mais toujours pas de nouvelles de Ramure…"]],
-  7:()=>[["paillette","joy","Bonsoir ! Je suis Paillette. Je suis tombée d'un sapin il y a très longtemps… depuis, je roule."],
+  1:{d:1,l:()=>[["grelot","open","Il nous faut une graine de sapin magique. J'en ai senti une, au sud, du côté d'une clairière."],
+    ["guimauve","sad","Grelot, il neige fort… Tu reviens avant la nuit ?"],["grelot","joy","Promis ! Gling-gling !"]]},
+  2:{d:2,l:()=>[["guimauve","sad","Grelot n'est pas rentré. Son bonnet n'est plus au clou, sa tasse est encore pleine…"],
+    ["guimauve","open","Il est têtu, ce lutin. Quand il a une idée en tête… Il reviendra, j'en suis sûre."]]},
+  4:{d:3,l:()=>[["guimauve","surprise","Une chouette est passée. Elle a vu un petit lutin planter une graine devant une maison en rondins."],
+    ["guimauve","joy",`Une maison en rondins dans une clairière… c'est chez toi, ${ME()} ! Grelot y est peut-être.`]]},
+  6:{d:4,l:()=>[["guimauve","joy",`Une lettre de Grelot ! « Je suis chez ${ME()}, la graine a germé. Je reste veiller sur le petit sapin. »`],
+    ["guimauve","sad","Veiller sur un sapin… Et la tournée, alors ? Barbe-Neige a besoin de lui ici."]]},
+  8:{d:6,l:()=>[["ramure","open","Je vais chercher Grelot et le ramener. Je connais la forêt mieux que personne."],
+    ["guimauve","surprise","Ramure, la mare est gelée par là-bas. Toi et la glace…"],["ramure","shy","Je… marcherai doucement."]]},
+  10:{d:8,l:()=>[["guimauve","surprise",`Des traces de sabots jusqu'à une mare gelée… Ramure a glissé, c'est sûr. Encore du côté de ta clairière, ${ME()}.`]]},
+  12:{d:13,l:()=>[["paillette","joy","Bonsoir ! Je suis Paillette. Je suis tombée d'un sapin il y a très longtemps… depuis, je roule."],
     ["paillette","open","Moi, je brille : on me verra de très loin. Je vais retrouver Ramure !"],
-    ["guimauve","sad","Ne roule pas trop vite dans les descentes…"]],
-  9:()=>[["guimauve","surprise",`Des traces de sabots jusqu'à une mare gelée… Il a glissé, c'est sûr. Encore du côté de ta clairière, ${ME()}.`]],
-  11:()=>[["guimauve","sad","Paillette ne revient pas non plus. Je tiens le chalet toute seule…"],
+    ["guimauve","sad","Ne roule pas trop vite dans les descentes…"]]},
+  13:{d:14,l:()=>[["guimauve","sad","Paillette ne revient pas non plus. Je tiens le chalet toute seule…"],
     ["bouleneige","joy","Pas toute seule ! Je suis Boule-de-Neige. Je reste avec toi. Et je fonds jamais, promis."],
-    ["guimauve","joy",`Merci… Avec ${ME()} au service, on va y arriver.`]],
-  14:()=>[["bouleneige","surprise","Quelqu'un a allumé des lanternes dans la forêt. Paillette adore les lumières : elle a dû les suivre."]],
-  16:()=>[["balafre","open","C'est ici, le goûter ? Les biscuits, c'est pour nous. C'est le tribut."],
+    ["guimauve","joy",`Merci… Avec ${ME()} au service, on va y arriver.`]]},
+  14:{d:15,l:()=>[["bouleneige","surprise","Quelqu'un a allumé des lanternes dans la forêt. Paillette adore les lumières : elle a dû les suivre."]]},
+  16:{d:16,l:()=>[["balafre","open","C'est ici, le goûter ? Les biscuits, c'est pour nous. C'est le tribut."],
     ["filou","joy","Ouais ouais, bien vu chef !"],["radar","shy","Et… le chocolat chaud aussi ?"],
-    ["guimauve","surprise","Hé ! C'est pour la tournée !"],["bouleneige","sad","Trop tard, ils sont partis avec le panier…"]],
-  18:()=>[["bouleneige","open","Ils avaient surtout l'air d'avoir froid. Ils sont partis vers ta clairière."],
+    ["guimauve","surprise","Hé ! C'est pour la tournée !"],["bouleneige","sad","Trop tard, ils sont partis avec le panier…"]]},
+  18:{d:18,l:()=>[["bouleneige","open","Ils avaient surtout l'air d'avoir froid. Ils sont partis vers ta clairière."],
     ["bouleneige","joy","Et là-bas, on peut rouler une boule de neige géante… Un record du monde ! Il faut que j'y aille !"],
-    ["guimauve","sad","Toi aussi ?…"]],
-  20:()=>[["barbeneige","open","Plus de lutin, plus de renne, plus de boule… La tournée, c'est dans quatre nuits !"],
+    ["guimauve","sad","Toi aussi ?…"]]},
+  20:{d:22,l:()=>[["barbeneige","open","Plus de lutin, plus de renne, plus de boule… La tournée, c'est dans deux nuits !"],
     ["barbeneige","joy","Je pars les chercher moi-même. En traîneau !"],
-    ["guimauve","surprise","Sans Ramure pour le tirer ? Chef…"],["barbeneige","joy","Tout est calculé !"]],
-  22:()=>[["guimauve","surprise",`Tu as entendu ce BOUM ? Du côté de ta clairière, ${ME()}…`],["guimauve","sad","Barbe-Neige… Pourvu qu'il aille bien."]],
-  23:()=>[["guimauve","joy",`Une lettre de Grelot ! « Tout le monde est chez ${ME()}. Le chef a réparé son traîneau. On rentre pour la Grande nuit ! »`]],
-  24:()=>[["barbeneige","joy","Oh oh oh ! On est rentrés, Guimauve !"],
+    ["guimauve","surprise","Sans Ramure pour le tirer ? Chef…"],["barbeneige","joy","Tout est calculé !"]]},
+  22:{d:24,l:()=>[["guimauve","surprise",`Tu as entendu ce BOUM ? Du côté de ta clairière, ${ME()}…`],["guimauve","sad","Barbe-Neige… Pourvu qu'il aille bien."]]},
+  23:{d:24,l:()=>[["guimauve","joy",`Une lettre de Grelot ! « Tout le monde est chez ${ME()}. Le chef a réparé son traîneau. On rentre pour la Grande nuit ! »`]]},
+  24:{d:25,l:()=>[["barbeneige","joy","Oh oh oh ! On est rentrés, Guimauve !"],
     ["grelot","joy","Le sapin a poussé, Ramure a retrouvé ses sabots, et Paillette brille sur la plus haute branche !"],
     ["ramure","shy","J'ai… un peu glissé."],["paillette","joy","On a vu le chalet de loin, tout illuminé !"],
     ["balafre","shy","On… rapporte le panier. Il manque quelques biscuits."],["radar","joy","Mais on a gardé du chocolat chaud pour toi !"],
     ["guimauve","joy","Tout le monde est là… C'est le plus beau des Noëls."],
-    ["barbeneige","joy",`${ME()}, tu as tenu le chalet vingt-quatre nuits. Guimauve viendra au Café toute l'année !`]]};
-// la scène d'une nuit, à sa première réussite (appelée par endNoel avant les résultats)
-function noelScene(n,done){const sc=NOEL_SCENES[n];if(!sc||S.noelRead[n]){done();return}S.noelRead[n]=1;save();noelTalk(sc(),done)}
+    ["barbeneige","joy",`${ME()}, tu as tenu le chalet vingt-quatre nuits. Guimauve viendra au Café toute l'année !`]]}};
+const noelDate=d=>d>31?`${d-31} janvier`:`${d===1?"1er":d} décembre`;
+// une scène est prête quand sa nuit est réussie et que sa date est arrivée
+const noelReady=n=>{const sc=NOEL_SCENES[n];return !!sc&&!S.noelRead[n]&&(S.noelStars[n]||0)>0&&xmasDay()>=sc.d};
+function noelScene(n,done){if(!noelReady(n)){done();return}S.noelRead[n]=1;save();noelTalk(NOEL_SCENES[n].l(),done)}
+// les scènes en attente (nuit réussie avant leur date), jouées dans l'ordre en arrivant sur la carte
+function noelPending(){const n=Object.keys(NOEL_SCENES).map(Number).find(noelReady);if(n)noelScene(n,()=>{renderNoelMap();setTimeout(noelPending,250)})}
 
 /* ---------- entrer dans le monde ---------- */
 function openNoelWorld(){
@@ -69,7 +78,7 @@ function openNoelWorld(){
   inNoel=true;closeSheet();closeWorlds();closeMap();
   if(WORLD){WORLD="";fillQuests()} // les nuits reprennent les journées du premier café
   if(!G||!G.run){SEA="hiver";renderDecor();dirty=true}
-  noelIntro(()=>{openNoelMap();if(!S.noelHello){S.noelHello=1;save();setTimeout(()=>noelTalk(NOEL_HELLO()),300)}});
+  noelIntro(()=>{openNoelMap();if(!S.noelHello){S.noelHello=1;save();setTimeout(()=>noelTalk(NOEL_HELLO(),noelPending),300)}else setTimeout(noelPending,300)});
 }
 function closeNoelMap(){const m=$("nmap");if(m)m.hidden=true;document.body.style.overflow=""}
 const noelCur=()=>{for(let n=1;n<=NOEL_NIGHTS.length;n++)if(!(S.noelStars[n]>0))return n;return NOEL_NIGHTS.length};
@@ -169,7 +178,8 @@ function nmSVG(){const r=rng(1225),H=NM_H,P=[];for(let n=1;n<=NOEL_NIGHTS.length
   const dHTML=deco.map(o=>o.k<.72?nmFir(o.x.toFixed(1),o.y.toFixed(1),(.55+o.k*.5).toFixed(2),o.k<.36?"#2f7050":"#356f54"):o.k<.82?nmSnowman(o.x.toFixed(1),o.y.toFixed(1),.8):o.k<.92?nmGift(o.x.toFixed(1),o.y.toFixed(1),["#e0505a","#7fb06a","#9ec3ef","#c9a8ec"][Math.floor(o.k*40)%4],"#f2c45a"):`<ellipse cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" rx="20" ry="6" fill="#dbe4f5"/>`).join("");
   // des réverbères au bord du chemin, jamais dessus
   let lamps="";for(let n=2;n<=NOEL_NIGHTS.length;n+=3){const p=nmPt(n),x=p.x>200?p.x-62:p.x+62;lamps+=nmLamp(x.toFixed(1),(p.y+26).toFixed(1))}
-  const lit=(S.noelStars[NOEL_NIGHTS.length]||0)>0;
+  // tout le monde est rentré une fois la scène de la Grande nuit jouée (le 25 au plus tôt)
+  const lit=!!S.noelRead[NOEL_NIGHTS.length];
   // autour du grand sapin, les amis perdus : en silhouette tant que la Grande nuit n'est pas réussie
   const gang=[["grelot",-120,-6],["ramure",-74,14],["paillette",74,14],["barbeneige",120,-6]].map(([id,dx,dy])=>`<g transform="translate(${200+dx-26} ${NM_TOP-78+dy}) scale(.44)">${foxArt(FOX[id],lit?{pose:"happy"}:{pose:"sit",sil:true}).replace("<svg ",'<svg width="120" height="116" ')}</g>`).join("");
   return `<svg viewBox="0 0 ${NM_W} ${H}" aria-hidden="true"><defs><linearGradient id="nm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a4a"/><stop offset=".7" stop-color="#3d4a92"/><stop offset="1" stop-color="#8a8cc8"/></linearGradient>
@@ -189,7 +199,7 @@ function renderNoelMap(){
   let h=nmSVG();
   NOEL_NIGHTS.forEach((N,i)=>{const n=i+1,p=nmPt(n),op=noelNightOpen(n),st=S.noelStars[n]||0;
     const cls=!op?"lock":st===3?"gold":st?"done":n===cur?"cur":"";
-    h+=`<button class="node ${cls}${n===NOEL_NIGHTS.length?" nbig":""}" style="left:${(p.x/NM_W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(3)}%" data-noelnight="${n}" type="button" aria-label="${NOEL_NAMES[i]}, ${st} étoile${st>1?"s":""}${op?"":", verrouillée"}"><b>${n}</b>${NOEL_SCENES[n]&&!S.noelRead[n]&&op?`<span class="nb nscene">!</span>`:""}<span class="nst">${[0,1,2].map(k=>`<i${k<st?' class="on"':""}>★</i>`).join("")}</span></button>`});
+    h+=`<button class="node ${cls}${n===NOEL_NIGHTS.length?" nbig":""}" style="left:${(p.x/NM_W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(3)}%" data-noelnight="${n}" type="button" aria-label="${NOEL_NAMES[i]}, ${st} étoile${st>1?"s":""}${op?"":", verrouillée"}"><b>${n}</b>${NOEL_SCENES[n]&&!S.noelRead[n]&&op?(xmasDay()>=NOEL_SCENES[n].d?`<span class="nb nscene">!</span>`:`<span class="nsoon">suite le ${noelDate(NOEL_SCENES[n].d)}</span>`):""}<span class="nst">${[0,1,2].map(k=>`<i${k<st?' class="on"':""}>★</i>`).join("")}</span></button>`});
   const pc=noelNightOpen(cur)?nmPt(cur):{x:200,y:H-130};
   h+=`<div class="mfox" style="left:${(pc.x/NM_W*100).toFixed(2)}%;top:${(pc.y/H*100).toFixed(3)}%">${foxSVG({...FOX.roussette,acc:styleOf("acc").id||undefined},{pose:"happy"})}</div>`;
   h+=`<button class="nmguim" style="left:${(40/NM_W*100).toFixed(2)}%;top:${((H-10)/H*100).toFixed(3)}%" data-act="noelcarnet" type="button" aria-label="Guimauve : le carnet de Noël">${foxSVG(FOX.guimauve,{pose:"happy"})}</button>`;
@@ -223,7 +233,7 @@ function noelCarnet(){const tot=Object.values(S.noelStars).reduce((a,b)=>a+b,0),
   <div class="col">${S.noelHello?`<button class="btn ghost wide" data-nsc="0" type="button">L'arrivée au chalet</button>`:""}${seen.map(n=>`<button class="btn ghost wide" data-nsc="${n}" type="button">Après la nuit ${n} · ${NOEL_NAMES[n-1]}</button>`).join("")}${seen.length?"":`<p class="sub">Réussis des nuits pour connaître la suite.</p>`}</div>
   <p class="sub" style="margin:10px 0 6px"><b>Les invités de Noël</b></p><div class="fgrid" style="grid-template-columns:repeat(3,1fr);max-width:380px;margin:0 auto 12px">${NOELF.map(f=>noelMet(f.id)?`<div class="fc hwc">${foxSVG(f,{pose:"happy"})}${f.name}</div>`:`<div class="fc hwc">${foxSVG(f,{pose:"sit",sil:true})}???</div>`).join("")}</div>
   <div class="col"><button class="btn ghost wide" data-act="noelintro" type="button">Revoir l'animation</button><button class="btn wide" data-act="noelmap" type="button">Retour à la carte</button></div>`)}
-$("sheet").addEventListener("click",e=>{const b=e.target.closest("[data-nsc]");if(!b)return;const n=+b.dataset.nsc;itTalk(n?NOEL_SCENES[n]():NOEL_HELLO(),noelCarnet)});
+$("sheet").addEventListener("click",e=>{const b=e.target.closest("[data-nsc]");if(!b)return;const n=+b.dataset.nsc;itTalk(n?NOEL_SCENES[n].l():NOEL_HELLO(),noelCarnet)});
 
 /* ---------- le monde sur l'écran des mondes ---------- */
 function mondeArtNoel(){
