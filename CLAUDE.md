@@ -108,6 +108,8 @@ Halloween, la **Nuit des citrouilles** (branche `halloween`, octobre 2026) : act
 
 **La musique repart du début à chaque journée** (`MUSIC.again` dans `newDay`, 09/11/2026, Joffray : en enchaînant les niveaux, elle ne se relançait pas ; à Kyoto, l'intro des tambours rejoue).
 
+**Fermer une fiche ramène à la carte** (`closeUser` dans menus.js, 03/12/2026, Joffray : après une nuit de Noël, « Fermer » montrait le café fermé avec la carte de l'Hiver) : quand derrière il n'y a que le café fermé (pas de partie, ni carte ni écran des mondes ouverts), fermer à la main (bouton, fond, retour du téléphone) ouvre la carte du monde en cours, celle de Noël dans le monde de Noël.
+
 **Bouton Recommencer** dans la pause (`data-act="restart"`, la même journée, nuit ou leçon, avec les mêmes bonus, 09/11/2026). **Bouton retour du téléphone** (`armBack`, `popstate` dans main.js) : tant qu'une fiche, une journée ou une carte est ouverte, une entrée d'historique est gardée en réserve ; le retour ferme la fiche, met en pause (ou reprend depuis la pause), ramène de la carte à l'écran des mondes ; depuis l'écran des mondes, il quitte le jeu (Joffray revenait à l'accueil en voulant revenir à la carte).
 
 **Le nom du joueur** (`S.name`, lu par `ME()` dans les deux jeux, « Roussette » par défaut) : au premier lancement du Café, Petit Pois présente Roussette (« Ce petit renard, c'est toi ») et demande son nom (`welcome`). Les parties déjà commencées voient aussi cet écran une fois (`S.named`), avec « Roussette » prérempli. Dans les textes, écrire `${ME()}` plutôt que « Roussette » quand on s'adresse au joueur, et rester neutre en genre (le joueur choisit son nom).

@@ -2,6 +2,10 @@
 /* ---------- menus ---------- */
 function openSheet(h,lock){$("sheet-in").innerHTML=h+(lock?"":`<button class="btn ghost wide" data-close type="button" style="margin-top:10px">Fermer</button>`);$("sheet").hidden=false;$("sheet").dataset.lock=lock?1:"";$("sheet-in").scrollTop=0}
 function closeSheet(){$("sheet").hidden=true}
+// fermer une fiche à la main : si derrière il n'y a que le café fermé (fin d'une journée ou d'une nuit), on revient droit à la carte,
+// celle de Noël dans le monde de Noël (03/12/2026, Joffray : « Fermer » montrait le café fermé avec la carte de l'Hiver)
+function closeUser(){closeSheet();
+  if(!G&&!$("closed").hidden&&$("map").hidden&&$("worlds").hidden&&!(($("nmap")||{}).hidden===false))openMap()}
 /* ---------- accueil : la première fois, Petit Pois présente Roussette et demande son nom ---------- */
 function welcome(){
   const say=(expr,txt,extra="")=>`<div style="width:150px;margin:0 auto">${foxSVG(FOX.roussette,{pose:"happy"})}</div><div class="talk"><div class="pic">${foxArt(FOX.petitpois,{expr,portrait:1})}</div><div class="txt"><b>Petit Pois</b><span>${txt}</span>${extra||"<small>Touche pour continuer</small>"}</div></div>`;

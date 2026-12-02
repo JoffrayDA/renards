@@ -67,9 +67,9 @@ $("map").addEventListener("click",e=>{
 });
 $("mscroll").addEventListener("scroll",mapLabel,{passive:true});
 $("sheet").addEventListener("click",e=>{
-  if(e.target.id==="sheet"&&!$("sheet").dataset.lock){closeSheet();return}
+  if(e.target.id==="sheet"&&!$("sheet").dataset.lock){closeUser();return}
   const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.close!==undefined){closeSheet();return}
+  if(b.dataset.close!==undefined){closeUser();return}
   if(b.dataset.tab){shopTab=b.dataset.tab;shop();return}
   if(b.dataset.uside){upSide=b.dataset.uside;shop();return}
   if(b.dataset.nside){nupSide=b.dataset.nside;noelShop();return}
@@ -112,7 +112,7 @@ function armBack(){if(!backGuard&&backDeep()){try{history.pushState({kc:1},"")}c
 addEventListener("popstate",()=>{if(!backGuard)return;backGuard=false;
   // le jeu vient d'être refermé par le bouton maison de l'accueil : on laisse l'accueil reculer aussi
   try{if(window.frameElement&&window.frameElement.hidden){history.back();return}}catch(e){}
-  if(!$("sheet").hidden){if(!$("sheet").dataset.lock)closeSheet();else if(G&&G.run&&G.paused&&!G.tuto){closeSheet();G.paused=0}} // en pause, le retour reprend la partie
+  if(!$("sheet").hidden){if(!$("sheet").dataset.lock)closeUser();else if(G&&G.run&&G.paused&&!G.tuto){closeSheet();G.paused=0}} // en pause, le retour reprend la partie
   else if(G&&G.run){if(!G.paused)pauseMenu()}
   else if(!$("map").hidden||($("nmap")&&!$("nmap").hidden))openWorlds();
   setTimeout(armBack,50)});
