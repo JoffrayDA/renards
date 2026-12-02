@@ -126,9 +126,9 @@ function frIntro(done){
     s+=`</g>`;
     s+=Array.from({length:5},()=>`<circle cx="${f1(70+r()*260)}" cy="${f1(20+r()*60)}" r="1.6" fill="#fff" opacity=".8"/>`).join("");
     return `<svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`})();
-  const doorSVG=`<svg viewBox="0 0 80 112" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fd-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fbcaa"/><stop offset="1" stop-color="#5f9a88"/></linearGradient></defs>
-    <path d="M1 111 V40 A39 39 0 0 1 79 40 V111Z" fill="url(#fd-g)" ${L(2.4)}/><path d="M12 46 A28 28 0 0 1 68 46 V60 H12Z" fill="#fff0bd" ${L(2)}/><path d="M40 20 V60 M12 46 H68" stroke="#5f9a88" stroke-width="3"/>
-    <rect x="12" y="70" width="56" height="34" rx="4" fill="none" stroke="#4f8676" stroke-width="2.4"/><circle cx="66" cy="76" r="3.6" fill="#f2c45a" ${L(1.6)}/></svg>`;
+  const doorSVG=`<svg viewBox="0 0 80 152" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fd-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fbcaa"/><stop offset="1" stop-color="#5f9a88"/></linearGradient></defs>
+    <path d="M1 151 V40 A39 39 0 0 1 79 40 V151Z" fill="url(#fd-g)" ${L(2.4)}/><path d="M12 46 A28 28 0 0 1 68 46 V60 H12Z" fill="#fff0bd" ${L(2)}/><path d="M40 20 V60 M12 46 H68" stroke="#5f9a88" stroke-width="3"/>
+    <rect x="12" y="74" width="56" height="30" rx="4" fill="none" stroke="#4f8676" stroke-width="2.4"/><rect x="12" y="112" width="56" height="30" rx="4" fill="none" stroke="#4f8676" stroke-width="2.4"/><circle cx="68" cy="96" r="3.6" fill="#f2c45a" ${L(1.6)}/></svg>`;
   const ro=`<div class="fr-ro"><div class="fr-ro-w">${fox("roussette",{pose:"walk",frame:1})}</div><div class="fr-ro-h">${fox("roussette")}</div></div>`;
   const facade=`<div class="fr-card fr-front">${front}<div class="fr-door">${doorSVG}<div class="fr-dsign"><i></i><div class="fr-dsign-in"><b>Fermé</b><b class="o">Ouvert</b></div></div></div>${ro}
     <div class="fr-spark">${[0,1,2,3].map(i=>`<i style="left:${[42,58,50,66][i]}%;top:${[50,46,40,56][i]}%;animation-delay:${sec(3.3+i*.12)}">✦</i>`).join("")}</div></div>`;
