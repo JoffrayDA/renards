@@ -606,22 +606,34 @@ const MUSIC=(()=>{
       [59,60,61,62,63].forEach((m,i)=>I.pizz(m,t+1.9+i*.08,.18))}}
     ,
     // Nuits de Noël (js/cafe/noelintro.js) : grelots, la lune, le traîneau qui passe, les lumières du sapin, le refrain au titre
-    // l'intro du jeu (js/cafe/intro.js, 02/12/2026) : boîte à musique au café, ukulélé sur les cartes postales des quartiers,
-    // harpe le soir au refuge, et un final avec grelots sur le logo (16 s)
-    frintro:{len:16.5,play(t){
+    // l'intro du jeu (js/cafe/intro.js, 02/12/2026, allongée le même jour) : les temps suivent FR_T. Le matin devant le café
+    // (oiseaux, porte, pas, le panneau qui se retourne), boîte à musique dans la salle, ukulélé sur les cartes postales,
+    // thérémine et citrouilles puis grelots et Jingle Bells pour les fêtes, harpe le soir au refuge, final avec grelots (29 s)
+    frintro:{len:29,play(t){
       const B=60/112;
-      I.box(84,t+1,.14,1.2);I.box(91,t+1.15,.08,1);                                            // la pancarte « Ouvert »
-      melody((m,tt,d)=>I.box(m,tt,.15,Math.max(.9,d*1.2)),[[[72,1],[76,1],[79,1],[84,1],[83,2],[79,2],[77,1],[76,1],[74,1],[79,1],[76,3]]],0,t+.3,B);
-      I.pad([48,52,55,60],t+.3,5.6,.02);[0,4].forEach(x=>I.bass(36,t+.3+x*B,B*3.6,.1));
-      [2.5,2.9,3.3].forEach((x,i)=>{I.marimba([67,71,74][i],t+x,.14);I.wood(t+x+.15,.05)});     // les clients entrent
-      [4.8,5.2,5.6].forEach((x,i)=>{I.box(88+i*2,t+x,.09,.6);I.box(95+i*2,t+x+.06,.05,.4)});   // ils paient
-      const U=t+6.2,ch=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]];
+      [.2,.9,4.8].forEach(x=>I.bird(t+x,.035));I.pad([48,52,55,60],t+.2,6,.018);
+      melody((m,tt,d)=>I.box(m,tt,.13,Math.max(.9,d*1.2)),[[[72,1],[76,1],[79,1],[84,2],[83,1],[79,2]]],0,t+.3,B);
+      glide(55,59,t+.95,.45,.025);                                                                // la porte grince
+      for(let i=0;i<4;i++)I.wood(t+1.45+i*.2,.05);I.wood(t+2.8,.12);I.kick(t+2.8,.12);              // les pas, la porte se referme
+      I.box(84,t+3.15,.14,1.2);I.box(91,t+3.3,.08,1);                                             // « Ouvert »
+      [72,76,79,84].forEach((m,i)=>I.marimba(m+12,t+3.6+i*.08,.12));
+      const R1=t+6.2,B1=60/126;I.pad([48,52,55,60],R1,6,.02);[0,4,8].forEach(x=>I.bass(36,R1+x*B1,B1*3.6,.1));
+      melody((m,tt,d)=>I.box(m,tt,.14,Math.max(.9,d*1.2)),[[[72,1],[76,1],[79,1],[84,1],[83,2],[79,2],[77,1],[76,1],[74,1],[79,1],[76,1]]],0,R1+.2,B1);
+      I.marimba(67,R1+.75,.14);I.wood(R1+.9,.05);I.wood(R1+1.4,.05);I.wood(R1+1.9,.05);             // les clients entrent ensemble
+      [2.1,2.4,2.7].forEach((x,i)=>I.box(88+i*3,R1+x,.08,.6));                                     // ils commandent
+      [3.8,4.15,4.5].forEach((x,i)=>{I.box(88+i*2,R1+x,.09,.6);I.box(95+i*2,R1+x+.06,.05,.4)});   // ils paient
+      const U=t+12.6,ch=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]];
       for(let b=0;b<4;b++){const c=ch[b],tb=U+b*4*B*.5;I.bass(c[0]-12,tb,B*1.6,.16);[0,.5,1,1.5].forEach(x=>c.forEach((m,i)=>I.pluck(m+12,tb+x*B+i*.012,.04,.3,2800)));for(let i=0;i<4;i++)I.shaker(tb+i*B/2,.03)}
-      [6.3,7.2,8.1].forEach(x=>{for(let i=0;i<6;i++)I.shaker(t+x+i*.03,.03);I.box(96,t+x+.2,.05,.5)});    // les cartes postales
+      [.2,1,1.8].forEach(x=>{for(let i=0;i<6;i++)I.shaker(U+x+i*.03,.03);I.box(96,U+x+.2,.05,.5)});    // les cartes postales
       melody((m,tt)=>I.marimba(m+12,tt,.15),[[[64,.5],[67,.5],[72,1],[71,.5],[72,.5],[74,1],[72,.5],[69,.5],[67,1],[64,.5],[67,.5],[71,1],[74,1]]],0,U,B*.5);
-      const R=t+10.4;I.pad([53,57,60,64],R,3.2,.026);[65,69,72,76,77,81].forEach((m,i)=>I.harp(m,R+.2+i*.32,.07));I.bass(41,R,3,.1);
-      [12.1,12.3,12.5].forEach((x,i)=>I.box([79,84,88][i],t+x,.1,1));                             // les câlins
-      const E=t+13.5;I.kick(E,.3);I.stab([60,64,67,72],E,.045);I.bass(36,E,2.4,.2);I.pad([48,55,60,64],E,2.6,.03);
+      const H=t+17.4;I.pad([45,52,57,60],H,2,.03);wind(H,1.8,.04);glide(69,76,H+.5,1.1,.06);      // Halloween
+      for(let i=0;i<8;i++)I.pizz(84-(i%4)*2,H+.3+i*.1,.08);[.7,.85,1].forEach((x,i)=>I.marimba([64,67,71][i],H+x,.16));
+      const X=t+19.3,BX=.3;I.pad([48,52,55,60],X,3,.025);for(let i=0;i<10;i++)I.jb(X+i*BX,.018);    // Noël : grelots, Jingle Bells
+      melody((m,tt,d)=>I.box(m+12,tt,.15,Math.max(.6,d)),[[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2]]],0,X+.1,BX);
+      [0,2,4,6].forEach(x=>I.bass([48,48,48,43][x/2],X+.1+x*BX,BX*1.8,.14));
+      const R=t+22.4;I.pad([53,57,60,64],R,4.4,.026);[65,69,72,76,77,81].forEach((m,i)=>I.harp(m,R+.2+i*.4,.07));I.bass(41,R,4,.1);
+      [2.2,2.4,2.6].forEach((x,i)=>I.box([79,84,88][i],R+x,.1,1));                                // les câlins
+      const E=t+27;I.kick(E,.3);I.stab([60,64,67,72],E,.045);I.bass(36,E,2.4,.2);I.pad([48,55,60,64],E,2.6,.03);
       [72,76,79,84].forEach((m,i)=>I.box(m+12,E+.15+i*.12,.13,1.6));for(let i=0;i<10;i++)I.jb(E+.1+i*.11,.016)}},
     noelintro:{len:10,play(t){
       const B=60/118;

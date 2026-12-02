@@ -43,7 +43,8 @@ function outsideIt(){
     +`<path d="M176 74 L166 84 L176 83 L182 89 L188 82 L196 85Z M372 80 L362 90 L372 89 L378 95 L384 88 L392 91Z" fill="#fff" opacity=".8"/>`;
   st+=vwMist(94,40,.7,"vi-mist");
   // la colline lointaine et son village perché (à gauche) : rempart, maisons serrées, dôme et campanile, cyprès
-  st+=`<path d="M60 128 Q110 92 170 96 Q220 98 262 126 V150 H60Z" fill="url(#vi-h0)"/>`;
+  // colline large à sommet plat : le village est posé dessus, il ne flotte plus au-dessus des montagnes (02/12/2026, Joffray)
+  st+=`<path d="M24 138 C52 112 76 103 102 102 L186 103 C214 105 240 113 262 126 V150 H24Z" fill="url(#vi-h0)"/>`;
   st+=`<g transform="translate(0 10)">`;
   {const hs=[[112,98,12,10,"#f1d9b4"],[124,94,10,13,"#f4c9a0"],[136,92,12,11,"#fbe3bc"],[150,93,10,12,"#f0caa6"],[162,95,12,10,"#f6dcb6"],[174,98,10,9,"#efc7a0"],[118,103,12,8,"#f4d2ac"],[168,103,12,8,"#fbe0b8"]];
     st+=`<path d="M100 110 Q140 100 186 110 V116 H100Z" fill="#e2c9a0" ${l(1.2)}/>`;

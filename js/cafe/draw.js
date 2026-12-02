@@ -2,7 +2,9 @@
 /* ---------- dessins ---------- */
 const K=`stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
 // pendant une Nuit de Noël, pas de décor d'Halloween même si les deux fêtes se chevauchent (noelnuits.js)
-const XNV=()=>typeof G!=="undefined"&&!!G&&!!G.noel,HWV=()=>HW&&!XNV();
+// PLAIN : la salle sans fête (l'intro du jeu, js/cafe/intro.js : pas de sapin de Noël ni de citrouilles)
+let PLAIN=0;
+const XNV=()=>!PLAIN&&typeof G!=="undefined"&&!!G&&!!G.noel,HWV=()=>!PLAIN&&HW&&!XNV();
 const ICON={
   bin:`<path d="M9 12 H31 L28 35 H12Z" fill="#f59a8b" ${K}/><path d="M6 11 H34 M16 7 H24" fill="none" ${K}/><path d="M16 17 L17 30 M24 17 L23 30" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`,
   cafe:`<ellipse cx="18" cy="34" rx="14" ry="3" fill="#f7b7c3" ${K}/><path d="M28 16 Q36 16 35 22 Q34 28 27 27" fill="none" ${K}/><path d="M7 14 H29 V25 Q29 33 18 33 Q7 33 7 25Z" fill="#fff" ${K}/><ellipse cx="18" cy="14" rx="11" ry="2.8" fill="#8a5a3a" ${K}/><path d="M14 9 q-2 -3 0 -6 M21 9 q-2 -3 0 -6" fill="none" stroke="#cdbfc7" stroke-width="2" stroke-linecap="round"/><path d="M16 26 c-1.5-1.3-3-2.3-3-3.5 a1.5 1.5 0 0 1 3-.5 a1.5 1.5 0 0 1 3 .5 c0 1.2-1.5 2.2-3 3.5z" fill="#f6a5b4"/>`,
@@ -276,7 +278,7 @@ function roomSVG(night){
     for(let i=1;i<9;i++){const t=i/9,x=GX0+(GX1-GX0)*t,y=GY0+11+80*t*(1-t);s+=`<path d="M${x} ${y} q-5 -6 -12 -4 q3 3 2 6 q4 -2 5 2 q2 -2 5 -4 q3 2 5 4 q1 -4 5 -2 q-1 -3 2 -6 q-7 -2 -12 4Z" fill="${i%2?"#5f4f72":"#f2a35c"}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`}
   }
   // Nuit de Noël : guirlande de sapin à nœuds rouges et boules, petit sapin décoré près de la porte
-  if(XNV()||(xmasDay()&&!HW)){
+  if(XNV()||(!PLAIN&&xmasDay()&&!HW)){
     s+=`<path d="M${GX0} ${GY0+4} Q300 ${GY0+44} ${GX1} ${GY0+4}" fill="none" stroke="#3f6a4f" stroke-width="7" stroke-linecap="round"/><path d="M${GX0} ${GY0+4} Q300 ${GY0+44} ${GX1} ${GY0+4}" fill="none" stroke="#5f9468" stroke-width="3.4" stroke-dasharray="2 5" stroke-linecap="round"/>`;
     for(let i=1;i<9;i++){const t=i/9,x=GX0+(GX1-GX0)*t,y=GY0+6+80*t*(1-t);s+=i%2?`<path d="M${x} ${y} l-7 -5 v10Z M${x} ${y} l7 -5 v10Z" fill="#e0505a" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="2.6" fill="#c7454f" stroke="${INK}" stroke-width="1.4"/>`
       :`<path d="M${x} ${y} v6" stroke="${INK}" stroke-width="1.4"/><circle cx="${x}" cy="${y+11}" r="5.4" fill="${["#f2c45a","#9ec3ef","#f6a5b4","#c9a8ec"][i%4]}" stroke="${INK}" stroke-width="1.8"/><circle cx="${x-1.6}" cy="${y+9.4}" r="1.4" fill="#fff" opacity=".8"/>`}
