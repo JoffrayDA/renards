@@ -61,7 +61,14 @@ Object.assign(ICON,{
   "cookie@noel":`<path d="M24 35 V14 a6 6 0 0 0 -12 0" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M24 35 V14 a6 6 0 0 0 -12 0" fill="none" stroke="#fffaf2" stroke-width="5.4" stroke-linecap="round"/><path d="M24 35 V14 a6 6 0 0 0 -12 0" fill="none" stroke="#e0505a" stroke-width="5.4" stroke-dasharray="3.4 3.4" stroke-linecap="butt"/>`,
   "choco@noel":`<path d="M30 15 Q38 16 36 23 Q34 29 28 27" fill="none" ${K}/><path d="M6 12 L9 33 Q18 36 27 33 L30 12Z" fill="#fffaf2" ${K}/><path d="M7.6 18 L28.4 18 L27 32 Q18 35 9 32Z" fill="#8a5a3a"/><path d="M7 12 Q18 16 29 12" fill="none" ${K}/><rect x="22" y="2" width="4" height="16" rx="2" fill="#b8703e" stroke="${INK}" stroke-width="1.6" transform="rotate(14 24 10)"/><rect x="11" y="9" width="7" height="6" rx="2" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`,
   "smoothie@noel":glass("#fbe6a8",`<path d="M9 11 Q12 6 16 9 Q20 4 24 8 Q29 5 31 11Z" fill="#fffaf2" stroke="${INK}" stroke-width="1.6"/><circle cx="17" cy="9" r=".9" fill="#a8603a"/><circle cx="23" cy="8" r=".9" fill="#a8603a"/><circle cx="20" cy="10.4" r=".9" fill="#a8603a"/>`),
-  "gateau@noel":ICON["gateau@hiver"]});
+  // la bûche de Noël à elle (02/12/2026, Joffray : même nom que l'Hiver, mais son dessin) : glaçage de neige qui coule, houx,
+  // champignon en meringue et un petit lutin en sucre
+  "gateau@noel":`<ellipse cx="19" cy="35" rx="16" ry="2.4" fill="#f7b7c3" opacity=".7"/><rect x="2" y="17" width="30" height="16" rx="8" fill="#7a4a30" ${K}/><path d="M6 23 q7 3 14 0 M9 29 q7 2 13 0" fill="none" stroke="#5a3422" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="31" cy="25" rx="5" ry="8" fill="#b98258" ${K}/><path d="M31 21 a2.6 3.4 0 1 1 -.8 6 a1.4 1.8 0 1 1 .8 -3" fill="none" stroke="#7a4a30" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M3 22 Q3 16 10 16 H26 Q31 16 31 20 Q29 23 27 21 Q25 25 22 21 Q19 24 16 21 Q12 25 9 21 Q6 24 3 22Z" fill="#fffaf2" ${K}/>
+    <path d="M22 17 q-5 -6 0 -8 q2 4 0 8Z M24 17 q6 -5 9 -1 q-4 3 -9 1Z" fill="#5f9a54" stroke="${INK}" stroke-width="1.3"/><circle cx="23" cy="15.6" r="1.9" fill="#e2445e" stroke="${INK}" stroke-width="1"/><circle cx="25.6" cy="16.8" r="1.6" fill="#e2445e" stroke="${INK}" stroke-width="1"/>
+    <path d="M7 16 q0 -3 3 -3 q3 0 3 3Z" fill="#f6e6d6" stroke="${INK}" stroke-width="1.1"/><rect x="9" y="15.6" width="2" height="1.6" fill="#f6e6d6"/>
+    <g stroke="${INK}" stroke-width="1"><rect x="13.6" y="9" width="4.8" height="7" rx="2" fill="#8fca7a"/><circle cx="16" cy="7.6" r="2.6" fill="#ffd9c4"/><path d="M13.2 6.6 L16 0.6 L18.8 6.6Z" fill="#e0505a"/></g><circle cx="16" cy="0.8" r="1.1" fill="#fff" stroke="${INK}" stroke-width=".8"/><path d="M13.6 6.4 H18.4" stroke="#fff" stroke-width="1.2"/>`});
 
 /* ---------- jouer une nuit ---------- */
 function newNoel(n){const N=NOEL_NIGHTS[n-1];noelLv=1;try{newDay(N.base)}finally{noelLv=0}G.rng=rng(N.base*7919+N.seed+1);G.noel=n;G.cfg={...G.cfg,goal:noelGoal(n)};G.replay=(S.noelStars[n]||0)>0;
