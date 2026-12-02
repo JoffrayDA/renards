@@ -723,6 +723,8 @@ button.home{padding:0;cursor:pointer}
 .fr-ff>svg{display:block;width:100%;animation:hi-swing 1.6s ease-in-out infinite}
 @keyframes fr-pop{to{transform:translateX(-50%) scale(1)}}
 .fr-bat{animation:fr-bat 2.4s ease-in-out infinite alternate}
+.fr-fog{animation:fr-fog 7s ease-in-out infinite alternate}
+@keyframes fr-fog{to{transform:translateX(-30px)}}
 @keyframes fr-bat{to{transform:translate(-18px,8px)}}
 .fr-snow{animation:fr-snow 4s linear infinite}
 @keyframes fr-snow{to{transform:translateY(250px)}}

@@ -128,11 +128,13 @@ function renameSheet(){
     S.name=n;S.renamed=(S.renamed||0)+1;save();renderHud();toast(`Enchanté, ${n} !`);carnet()}}
 function carnet(){
   // Copeau et Sésame ne vivent qu'à la Clairière ; les gens d'un quartier une fois le quartier ouvert, rangés par monde (Kyoto ajouté le 09/11/2026)
-  const groups=[["Le café",FOXES.filter(f=>f.id!=="roussette"&&!f.refuge)],["Petite Italie",itOpen()?ITF:[]],["Paris",paOpen()?PAF:[]],["Kyoto",kyOpen()?KYF:[]]].filter(g=>g[1].length);
+  // les invités des fêtes ont leur rubrique (02/12/2026, Joffray ne retrouvait pas ceux d'Halloween) ; ceux d'Halloween sont
+  // montrés toute l'année, ceux de Noël restent en silhouette tant qu'on ne les a pas croisés (l'histoire les fait découvrir)
+  const groups=[["Le café",FOXES.filter(f=>f.id!=="roussette"&&!f.refuge&&!f.event)],["Halloween",HWF],["Noël",NOELF],["Petite Italie",itOpen()?ITF:[]],["Paris",paOpen()?PAF:[]],["Kyoto",kyOpen()?KYF:[]]].filter(g=>g[1].length);
   const list=groups.flatMap(g=>g[1]),WHERE={italie:"en Petite Italie",paris:"à Paris",kyoto:"à Kyoto"};
   const card=f=>{const n=S.seen[f.id]||0,c=CHAP.find(c=>c.guest===f.id),ok=!c||S.guest[f.id]||n;
-    const show=n||(f.event==="halloween"&&HW)||(c&&S.guest[f.id]); // invités d'Halloween pendant l'événement, invités d'honneur débloqués : montrés même pas encore venus
-    return `<div class="fc${c?" vipc":f.event?" hwc":""}">${foxSVG(f,{sil:!show})}${show||(c&&S.guest[f.id])?f.name:"???"}<em>${n?`${n} visite${n>1?"s":""}`:c?(ok?"Invité d'honneur : viendra bientôt en VIP":`★★★ au ${c.name}`):f.world?`Vit ${WHERE[f.world]||"en ville"}`:f.event==="noel"?"Vient à Noël":f.event&&!HW?"Vient à Halloween":WILD[f.id]?`Sauvage : une gamelle ${WILD_FOOD[WILD[f.id]]} au refuge l'attirera`:"Pas encore venu"}</em></div>`};
+    const show=n||f.event==="halloween"||(c&&S.guest[f.id]); // invités d'Halloween pendant l'événement, invités d'honneur débloqués : montrés même pas encore venus
+    return `<div class="fc${c?" vipc":f.event?" hwc":""}">${foxSVG(f,{sil:!show})}${show||(c&&S.guest[f.id])?f.name:"???"}<em>${n?`${n} visite${n>1?"s":""}`:c?(ok?"Invité d'honneur : viendra bientôt en VIP":`★★★ au ${c.name}`):f.world?`Vit ${WHERE[f.world]||"en ville"}`:f.event==="noel"?"Vient à Noël":f.event==="halloween"?(HW?"Pendant la Nuit des citrouilles":"Revient en octobre, pour Halloween"):WILD[f.id]?`Sauvage : une gamelle ${WILD_FOOD[WILD[f.id]]} au refuge l'attirera`:"Pas encore venu"}</em></div>`};
   const rows=groups.map(([t,fs])=>`${groups.length>1?`<h3 class="fgh">${t} <small>${fs.filter(f=>S.seen[f.id]).length} / ${fs.length}</small></h3>`:""}<div class="fgrid">${fs.map(card).join("")}</div>`).join("");
   openSheet(`<h2>Carnet des clients</h2><button class="btn ghost wide" data-act="rename" type="button" style="margin-bottom:10px">Ton nom : <b>${ME()}</b> · changer</button><p class="sub">${list.filter(f=>S.seen[f.id]).length} / ${list.length} clients rencontrés.</p>${rows}${Object.keys(S.costSeen).length||HW?`<div class="col" style="margin-top:10px"><button class="btn ghost wide" data-act="costumes" type="button">Clients déguisés (${Object.keys(S.costSeen).length} / ${REG.length*COSTUMES.length})</button></div>`:""}`);
 }

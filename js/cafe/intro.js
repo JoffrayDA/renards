@@ -80,10 +80,13 @@ function frIntro(done){
     // la petite terrasse à gauche de la porte (02/12/2026, Joffray : « ça fait un peu vide ») : table ronde à nappe festonnée,
     // deux chaises de bistrot, une tasse qui fume, une part de gâteau et une fleur
     s+=`<g transform="translate(102 472) scale(1.15) translate(-102 -472)">`;
-    {const tx=102,chair=(x,d)=>`<path d="M${x-9*d} 470 L${x-7*d} 448 M${x+9*d} 470 L${x+7*d} 448" stroke="#8a5a3a" stroke-width="3" stroke-linecap="round"/>
-        <path d="M${x+10*d} 447 Q${x+16*d} 428 ${x+12*d} 414 Q${x+4*d} 408 ${x-2*d} 416" fill="none" stroke="#8a5a3a" stroke-width="3.4" stroke-linecap="round"/><path d="M${x+11*d} 438 Q${x+5*d} 432 ${x+1*d} 434 M${x+13*d} 426 Q${x+7*d} 420 ${x+2*d} 423" fill="none" stroke="#b07a4e" stroke-width="2" stroke-linecap="round"/>
-        <ellipse cx="${x}" cy="447" rx="13" ry="4.6" fill="#f6a5b4" ${L(2)}/><ellipse cx="${x}" cy="445.6" rx="9" ry="2.4" fill="#ffd0da"/>`;
-      s+=`<ellipse cx="${tx}" cy="472" rx="50" ry="6" fill="#3d2a35" opacity=".12"/>`+chair(tx-34,-1)+chair(tx+34,1);
+    {const tx=102,chair=x=>`<path d="M${x-7} 448 L${x-9} 466 M${x+7} 448 L${x+9} 466" stroke="#6b4a3a" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M${x-11} 447 V421 Q${x-11} 403 ${x} 403 Q${x+11} 403 ${x+11} 421 V447" fill="#fff3e6" fill-opacity=".35" stroke="#8a5a3a" stroke-width="3.4" stroke-linejoin="round"/>
+        <path d="M${x-11} 431 H${x+11}" stroke="#8a5a3a" stroke-width="2.2"/><path d="M${x} 423 c-1.6 -3 -6 -2 -5 1.4 c.6 2 3.2 3.6 5 4.8 c1.8 -1.2 4.4 -2.8 5 -4.8 c1 -3.4 -3.4 -4.4 -5 -1.4Z" fill="#f47f9a" stroke="${I}" stroke-width="1"/>
+        <ellipse cx="${x}" cy="461" rx="11" ry="2.4" fill="none" stroke="#8a5a3a" stroke-width="2"/>
+        <path d="M${x-11} 449 L${x-13} 471 M${x+11} 449 L${x+13} 471" stroke="#8a5a3a" stroke-width="3.2" stroke-linecap="round"/>
+        <ellipse cx="${x}" cy="448" rx="14" ry="5" fill="#f6a5b4" ${L(2)}/><ellipse cx="${x}" cy="446.4" rx="9.6" ry="2.4" fill="#ffd0da"/>`;
+      s+=`<ellipse cx="${tx}" cy="472" rx="50" ry="6" fill="#3d2a35" opacity=".12"/>`+chair(tx-36)+chair(tx+36);
       s+=`<path d="M${tx} 436 V468" stroke="#6b4a3a" stroke-width="4"/><ellipse cx="${tx}" cy="470" rx="13" ry="3.4" fill="#6b4a3a" ${L(1.8)}/>`;
       s+=`<path d="M${tx-29} 428 Q${tx} 420 ${tx+29} 428 L${tx+29} 436 ${Array.from({length:6},(_,i)=>`Q${f1(tx+29-i*9.67-4.8)} 444 ${f1(tx+29-(i+1)*9.67)} 436`).join(" ")}Z" fill="#fff" ${L(2.2)}/>`
         +Array.from({length:5},(_,i)=>`<circle cx="${f1(tx-20+i*10)}" cy="${432+(i%2)*3}" r="2" fill="#f47f9a"/>`).join("")
@@ -128,31 +131,56 @@ function frIntro(done){
   // 3. les fêtes : la Nuit des citrouilles, puis Noël, chacune avec ses invités
   const R=rng(7);
   const stars=(k,y)=>Array.from({length:k},()=>`<circle cx="${f1(R()*480)}" cy="${f1(R()*y)}" r="${f1(.8+R()*1.2)}" fill="#fff" opacity="${f1(.5+R()*.5)}"/>`).join("");
-  const hwSVG=`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fh-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2350"/><stop offset=".6" stop-color="#5d4482"/><stop offset="1" stop-color="#c98a9a"/></linearGradient>
-      <radialGradient id="fh-moon"><stop offset="0" stop-color="#fff4c8" stop-opacity=".7"/><stop offset="1" stop-color="#fff4c8" stop-opacity="0"/></radialGradient></defs>
-    <rect width="480" height="240" fill="url(#fh-sky)"/>${stars(26,120)}<circle cx="372" cy="62" r="70" fill="url(#fh-moon)"/><circle cx="372" cy="62" r="30" fill="#fff4c8" ${L(2)}/><circle cx="362" cy="54" r="5" fill="#f1e2a8"/><circle cx="382" cy="72" r="7" fill="#f1e2a8"/>
-    ${[[300,52,1],[330,90,.7],[420,40,.8],[250,80,.6]].map(([x,y,k],i)=>`<g class="fr-bat" style="animation-delay:${sec(i*.3)}"><path transform="translate(${x} ${y}) scale(${k})" d="M0 0 q-8 -10 -20 -6 q5 3 4 8 q6 -3 8 2 q3 -4 8 -4 q5 0 8 4 q2 -5 8 -2 q-1 -5 4 -8 q-12 -4 -20 6Z" fill="#2a2140"/></g>`).join("")}
-    <path d="M0 170 Q80 130 170 150 Q260 168 330 140 Q410 116 480 150 V240 H0Z" fill="#3e2f5c"/>
-    <g fill="#2a2140"><path d="M60 156 V108 L76 92 L92 108 V100 L104 84 L116 100 V156Z"/><path d="M74 92 V76 h4 v12"/><rect x="88" y="78" width="4" height="14"/></g>
-    ${[[68,116],[80,132],[100,112],[106,132]].map(([x,y])=>`<rect x="${x}" y="${y}" width="7" height="9" rx="2" fill="#ffcf5a"/>`).join("")}
-    <path d="M430 160 V110 M430 128 L452 108 M430 140 L410 118 M444 120 l8 -4" stroke="#2a2140" stroke-width="6" stroke-linecap="round"/>
-    <path d="M0 196 Q120 182 240 192 T480 188 V240 H0Z" fill="#4b3a6c"/>
-    ${jack(40,214,1.1)}${jack(440,216,1.2)}${jack(220,200,.7)}${ghostie(150,120,.9)}${ghostie(330,140,.7)}</svg>`;
-  const xmSVG=`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fx-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2f5c"/><stop offset=".6" stop-color="#3f5f94"/><stop offset="1" stop-color="#9fbde0"/></linearGradient>
-      <linearGradient id="fx-aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7ef0c4" stop-opacity="0"/><stop offset=".5" stop-color="#7ef0c4" stop-opacity=".5"/><stop offset="1" stop-color="#d79cf0" stop-opacity="0"/></linearGradient></defs>
-    <rect width="480" height="240" fill="url(#fx-sky)"/>${stars(30,130)}<path d="M-20 70 Q120 20 240 60 T500 40 L500 80 Q360 60 240 96 T-20 104Z" fill="url(#fx-aur)"/>
-    <path d="M0 160 Q120 128 250 150 T480 140 V240 H0Z" fill="#dfe9f6"/>
-    <g ${L(2.2)}><rect x="40" y="118" width="86" height="56" fill="#b07a4a"/><path d="M30 122 L83 84 L136 122Z" fill="#fff"/><rect x="56" y="134" width="18" height="16" rx="3" fill="#ffd66b"/><rect x="92" y="134" width="18" height="16" rx="3" fill="#ffd66b"/><rect x="100" y="90" width="12" height="20" fill="#d9a184"/></g>
-    <circle cx="66" cy="144" r="22" fill="#ffd66b" opacity=".25"/>
-    <g ${L(2.2)}><rect x="380" y="186" width="14" height="16" fill="#8a5a3a"/><path d="M387 70 L420 120 H406 L432 158 H414 L444 192 H330 L360 158 H342 L368 120 H354Z" fill="#4f8a5c"/></g>
-    ${[[372,130,"#e0505a"],[400,150,"#f2c45a"],[360,172,"#9ec3ef"],[420,176,"#f6a5b4"],[388,104,"#f2c45a"],[396,180,"#e0505a"]].map(([x,y,c],i)=>`<circle class="fr-blink" style="animation-delay:${sec(i*.2)}" cx="${x}" cy="${y}" r="5" fill="${c}" ${L(1.4)}/>`).join("")}
-    <path d="M387 52 l4 8.4 9 1 -6.8 6.2 1.8 9 -8 -4.6 -8 4.6 1.8 -9 -6.8 -6.2 9 -1z" fill="#ffe680" ${L(1.6)}/>
-    <path d="M0 200 Q120 188 240 198 T480 194 V240 H0Z" fill="#f4f8fd"/>
-    ${Array.from({length:22},(_,i)=>`<circle class="fr-snow" style="animation-delay:${sec(-R()*4)};animation-duration:${sec(3+R()*2)}" cx="${f1(R()*480)}" cy="-6" r="${f1(1.6+R()*2)}" fill="#fff"/>`).join("")}</svg>`;
+  // Halloween redessiné (02/12/2026, Joffray : « ça fait vraiment amateur ») : ciel violet dégradé, grande lune voilée,
+  // colline lointaine et son clocher, manoir hanté à tourelles et fenêtres qui luisent, arbre mort à lanterne, brume qui glisse,
+  // cimetière, citrouilles qui brillent, guirlande de fanions, chauves-souris et fantômes
+  const hwSVG=(()=>{const g=(id,st)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${st.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}"${a!=null?` stop-opacity="${a}"`:""}/>`).join("")}</linearGradient>`;
+    let d=g("fh-sky",[[0,"#1d1640"],[.5,"#47306e"],[.85,"#8a4f86"],[1,"#d9837a"]])+g("fh-far",[[0,"#5a3f7e"],[1,"#3c2a5c"]])+g("fh-mid",[[0,"#35264f"],[1,"#271c3c"]])
+      +g("fh-gr",[[0,"#2b2044"],[1,"#1a1330"]])+g("fh-wall",[[0,"#4a3866"],[1,"#2e2246"]])+g("fh-fog",[[0,"#d9c8f0",0],[.5,"#d9c8f0",.35],[1,"#d9c8f0",0]])
+      +`<radialGradient id="fh-moon"><stop offset="0" stop-color="#fff1c0" stop-opacity=".85"/><stop offset=".4" stop-color="#ffd9a0" stop-opacity=".3"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fh-win"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fh-jack"><stop offset="0" stop-color="#ffb347" stop-opacity=".7"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fh-mc" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff8dc"/><stop offset="1" stop-color="#f3d995"/></radialGradient>`;
+    let t=`<rect width="480" height="240" fill="url(#fh-sky)"/>${stars(34,130)}`;
+    // la lune voilée d'un nuage
+    t+=`<circle cx="360" cy="70" r="92" fill="url(#fh-moon)"/><circle cx="360" cy="70" r="34" fill="url(#fh-mc)" ${L(2)}/><circle cx="348" cy="60" r="6" fill="#ecd795" opacity=".8"/><circle cx="372" cy="80" r="8.5" fill="#ecd795" opacity=".8"/><circle cx="366" cy="54" r="3.4" fill="#ecd795" opacity=".8"/>`;
+    t+=`<path d="M300 86 Q314 74 332 80 Q344 68 362 76 Q380 70 390 82 Q410 80 412 92 H298Z" fill="#6a4f8e" opacity=".85"/><path d="M304 88 H408" stroke="#9c7ac0" stroke-width="2" opacity=".6" stroke-linecap="round"/>`;
+    // la colline lointaine et son village, un clocher pointu
+    t+=`<path d="M0 150 Q70 118 150 128 Q230 138 300 118 Q390 96 480 124 V240 H0Z" fill="url(#fh-far)"/>`;
+    t+=`<g fill="#2e2148"><path d="M246 128 V100 L254 80 L262 100 V128Z"/><rect x="226" y="112" width="20" height="18"/><path d="M224 112 L236 102 L248 112Z"/><rect x="264" y="116" width="18" height="14"/><path d="M262 116 L273 106 L284 116Z"/></g>`
+      +[[251,104],[230,118],[270,120]].map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="5" rx="1" fill="#ffcf5a"/>`).join("");
+    // le manoir hanté sur sa colline
+    t+=`<path d="M0 176 Q60 146 130 150 Q200 156 240 176 V240 H0Z" fill="url(#fh-mid)"/>`;
+    t+=`<g ${L(2)}><rect x="52" y="108" width="74" height="54" fill="url(#fh-wall)"/><path d="M44 110 L89 76 L134 110Z" fill="#2a1f40"/>
+      <rect x="34" y="96" width="24" height="66" fill="url(#fh-wall)"/><path d="M30 98 L46 62 L62 98Z" fill="#2a1f40"/>
+      <rect x="116" y="118" width="22" height="44" fill="url(#fh-wall)"/><path d="M112 120 L127 92 L142 120Z" fill="#2a1f40"/>
+      <path d="M100 86 V70 l8 -3 v14" fill="#3a2c52"/><path d="M80 162 V142 Q89 132 98 142 V162Z" fill="#1e1530"/></g>`;
+    t+=`<path d="M46 62 V54 M127 92 V86" stroke="${I}" stroke-width="2"/><path d="M46 54 l5 2 -5 2Z" fill="#e0505a"/>`;
+    t+=[[42,108,7,10],[42,128,7,10],[62,118,9,12],[104,118,9,12],[120,130,7,10],[86,90,0,0]].map(([x,y,w,h])=>w?`<circle cx="${x+w/2}" cy="${y+h/2}" r="${w*1.5}" fill="url(#fh-win)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#ffd36a" stroke="${I}" stroke-width="1.4"/><path d="M${x+w/2} ${y} V${y+h} M${x} ${y+h/2} H${x+w}" stroke="#c9862a" stroke-width="1"/>`:`<circle cx="89" cy="96" r="12" fill="url(#fh-win)"/><circle cx="89" cy="96" r="5.5" fill="#ffd36a" stroke="${I}" stroke-width="1.4"/>`).join("");
+    t+=`<path d="M14 168 V160 M14 162 H140 M140 168 V160"/>`+Array.from({length:12},(_,i)=>`<path d="M${16+i*11} 170 V158 l2 -3 2 3 V170" fill="#2a1f40" stroke="#1a1330" stroke-width="1"/>`).join("");
+    // l'arbre mort et sa lanterne
+    t+=`<path d="M430 196 Q426 160 432 136 Q420 122 404 118 M432 140 Q446 120 466 114 M430 156 Q414 150 404 140 M440 126 Q448 110 444 98 M418 120 Q414 108 418 100" fill="none" stroke="#1e1530" stroke-width="7" stroke-linecap="round"/>
+      <path d="M430 196 Q426 160 432 136" fill="none" stroke="#1e1530" stroke-width="11" stroke-linecap="round"/>
+      <path d="M408 120 V130" stroke="${I}" stroke-width="1.4"/><circle cx="408" cy="136" r="12" fill="url(#fh-win)"/><rect x="403" y="130" width="10" height="12" rx="2" fill="#ffd36a" ${L(1.4)}/><path d="M402 130 H414" ${L(1.6)}/>`;
+    // la brume qui glisse
+    t+=`<g class="fr-fog"><rect x="-40" y="150" width="300" height="26" rx="13" fill="url(#fh-fog)"/><rect x="230" y="166" width="300" height="22" rx="11" fill="url(#fh-fog)"/></g>`;
+    // le sol, le cimetière et les citrouilles
+    t+=`<path d="M0 194 Q120 178 240 188 T480 182 V240 H0Z" fill="url(#fh-gr)" ${L(2)}/>`;
+    t+=[[178,186,1],[204,190,.8],[300,184,.9]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-9 0 V-18 Q-9 -28 0 -28 Q9 -28 9 -18 V0Z" fill="#8c80a8" ${L(1.6)}/><path d="M0 -22 V-10 M-4 -18 H4" stroke="#5d5278" stroke-width="2" stroke-linecap="round"/><path d="M-12 0 H12" stroke="#1a1330" stroke-width="3"/></g>`).join("");
+    t+=`<path d="M20 226 Q60 214 90 222 Q130 230 170 218" fill="none" stroke="#4f8a4a" stroke-width="2.6" stroke-linecap="round"/><path d="M310 222 Q350 210 390 220 Q430 230 470 216" fill="none" stroke="#4f8a4a" stroke-width="2.6" stroke-linecap="round"/>`;
+    t+=[[40,218,1.15],[150,214,.75],[338,212,.8],[448,220,1.25]].map(([x,y,k])=>`<circle cx="${x}" cy="${y-10*k}" r="${26*k}" fill="url(#fh-jack)"/>${jack(x,y,k)}`).join("");
+    // la guirlande de fanions orange et violets
+    t+=`<path d="M-4 6 Q120 34 240 14 T484 8" fill="none" stroke="${I}" stroke-width="1.4"/>`+Array.from({length:12},(_,i)=>{const x=12+i*40,y=6+16*Math.sin(Math.PI*((x%240)/240))+(x<240?6:0)*Math.sin(Math.PI*x/240);return `<path d="M${f1(x-8)} ${f1(y)} L${f1(x+8)} ${f1(y)} L${x} ${f1(y+14)}Z" fill="${i%2?"#8a5ac0":"#f28a3a"}" stroke="${I}" stroke-width="1.2"/>`}).join("");
+    t+=[[280,40,1],[318,108,.7],[420,46,.8],[214,66,.6],[160,30,.55]].map(([x,y,k],i)=>`<g class="fr-bat" style="animation-delay:${sec(i*.3)}"><path transform="translate(${x} ${y}) scale(${k})" d="M0 0 q-8 -10 -20 -6 q5 3 4 8 q6 -3 8 2 q3 -4 8 -4 q5 0 8 4 q2 -5 8 -2 q-1 -5 4 -8 q-12 -4 -20 6Z" fill="#1a1224"/></g>`).join("");
+    t+=ghostie(182,118,.85)+ghostie(300,140,.7);
+    return `<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${d}</defs>${t}</svg>`})();
+  // Noël : la vitre des Nuits de Noël (vitre-noel.js : aurore, lune, traîneau, village illuminé, grand sapin, neige)
+  const xmSVG=(()=>{let o;try{o=outsideNoel()}catch(e){return ""}
+    return `<svg viewBox="96 6 408 204" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pre(`<defs>${o.defs}</defs>${o.st}${o.an}`)}</svg>`})();
   // le nom de la fête est au-dessus de sa tuile, pas dans l'image (02/12/2026, Joffray : « ça prend de la place »)
   const fete=(svg,name,ids,t)=>`<div class="fr-fw" style="animation-delay:${sec(t)}"><em>${name}</em><div class="fr-fete">${svg}
-    ${ids.filter(id=>FOX[id]).map((id,i)=>`<div class="fr-ff" style="left:${36+i*21}%;animation-delay:${sec(t+.5+i*.15)}">${fox(id)}</div>`).join("")}</div></div>`;
-  const fetes=fete(hwSVG,"Halloween",["feufollet","mirabelle","paille"],T[3]+.2)+fete(xmSVG,"Noël",["barbeneige","grelot","paillette"],T[3]+1.9);
+    ${(k=>k.map((id,i)=>{const sp=k.length>3?17.5:22,w=k.length>3?16:19;return `<div class="fr-ff" style="left:${f1(50+(i-(k.length-1)/2)*sp)}%;width:${w}%;animation-delay:${sec(t+.5+i*.15)}">${fox(id)}</div>`}).join(""))(ids.filter(id=>FOX[id]))}</div></div>`;
+  const fetes=fete(hwSVG,"Halloween",["feufollet","mirabelle","paille"],T[3]+.2)+fete(xmSVG,"Noël",["ramure","grelot","barbeneige","paillette","guimauve"],T[3]+1.9);
 
   // 4. le refuge, le soir : ciel du couchant, forêt sur trois rangées dans la brume, maison en rondins, mare, lanternes, lucioles
   const g=rng(5),R4=T[4];

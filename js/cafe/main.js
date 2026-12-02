@@ -72,6 +72,7 @@ $("sheet").addEventListener("click",e=>{
   if(b.dataset.close!==undefined){closeSheet();return}
   if(b.dataset.tab){shopTab=b.dataset.tab;shop();return}
   if(b.dataset.uside){upSide=b.dataset.uside;shop();return}
+  if(b.dataset.nside){nupSide=b.dataset.nside;noelShop();return}
   if(b.dataset.push){S.pushAsk=1;save();const box=b.closest(".pask");
     if(b.dataset.push==="no"){if(box)box.remove();return}
     pushEnable(cafePlan()).then(ok=>{toast(ok?"C'est noté : Petit Pois te préviendra.":"Les notifications sont bloquées. Tu peux les autoriser dans les réglages du téléphone.");if(box)box.remove()}).catch(()=>{toast("Impossible pour l'instant. Réessaie plus tard.");if(box)box.remove()});return}

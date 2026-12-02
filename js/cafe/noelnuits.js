@@ -35,15 +35,21 @@ const noelGoal=n=>Math.round(NOEL_NIGHTS[n-1].goal*(1+noelBonus(n)));
 // le prochain achat prévu qui manque (conseil de la fiche d'une nuit)
 const noelMiss=n=>NOEL_KIT.find(([id,l,d])=>d<=n&&nlv(id)<l);
 const nupCan=()=>ALLUP.some(u=>{const n=nlv(u.id),nx=u.lv[n];return nx&&NOEL_UP[u.id]&&!nupLocked(nx)&&sucresN()>=NOEL_UP[u.id][n]});
+// même mise en page que la boutique des autres mondes (02/12/2026, Joffray : « pourquoi l'Atelier est différent ? ») :
+// deux coins Comptoir et Salle avec pastille, cadenas et nuit à la place du bouton, « Améliorer » pour un niveau de plus
+let nupSide="equip";
+const nupAny=g=>UPG[g].some(u=>{const P=NOEL_UP[u.id],n=nlv(u.id),nx=u.lv[n];return P&&nx&&n<P.length&&!nupLocked(nx)&&sucresN()>=P[n]});
 function noelShop(){
+  const lockSVG=`<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2.5" fill="#f2c75c" ${K}/><path d="M7 9 V6.5 a3 3 0 0 1 6 0 V9" fill="none" ${K}/></svg>`;
   const row=u=>{const P=NOEL_UP[u.id];if(!P)return "";const n=nlv(u.id),max=Math.min(u.lv.length,P.length),nx=n<max?u.lv[n]:null,early=nx&&nupLocked(nx);
     const dots=max>1?`<span class="lvd">${u.lv.slice(0,max).map((_,i)=>`<i${i<n?' class="on"':""}></i>`).join("")}</span>`:"";
     const desc=nx?(n?`<b>Niv. ${n+1} :</b> ${nx.d}`:nx.d)+(early?` <b>Se débloque à la nuit ${NOEL_FROM[nx.from]}.</b>`:""):lvDesc(u,n);
-    return `<div class="it" data-uid="${u.id}"><span class="ic">${icon((nx||u.lv[n-1]).ic||u.id)}</span><span class="tx"><strong>${u.name}${dots}</strong><span>${desc}</span></span><span class="side">${nx?`<span class="price">${sucreSVG}${P[n]}</span>${early?`<span class="owned">Nuit ${NOEL_FROM[nx.from]}</span>`:`<button class="btn" data-nbuy="${u.id}" type="button" ${sucresN()>=P[n]?"":"disabled"}>Acheter</button>`}`:`<span class="owned">Au max</span>`}</span></div>`};
+    return `<div class="it" data-uid="${u.id}"><span class="ic">${icon((nx||u.lv[n-1]).ic||u.id)}</span><span class="tx"><strong>${u.name}${dots}</strong><span>${desc}</span></span><span class="side">${nx?`<span class="price">${sucreSVG}${P[n]}</span>${early?`<span class="ulock" aria-label="Se débloque à la nuit ${NOEL_FROM[nx.from]}">${lockSVG}Nuit ${NOEL_FROM[nx.from]}</span>`:`<button class="btn" data-nbuy="${u.id}" type="button" ${sucresN()>=P[n]?"":"disabled"}>${n?"Améliorer":"Acheter"}</button>`}`:`<span class="owned">${max>1?"Niveau max":"Acheté"}</span>`}</span></div>`};
+  const sd=nupSide;
+  const seg=`<div class="useg">${[["equip","Comptoir","préparer plus vite"],["deco","Salle","patience, pourboires, VIP"]].map(([g,t,s])=>`<button class="${sd===g?"on":""}" data-nside="${g}" type="button">${nupAny(g)?`<i class="udot" aria-label="À acheter"></i>`:""}<span class="ic">${icon(g==="equip"?"double":"plantes")}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>`;
   openSheet(`<div class="shophd"><h2>L'atelier de Noël</h2><div class="wallet"><span>${sucreSVG}<b>${sucresN()}</b></span></div></div>
-  <div class="hwbox">${foxSVG(FOX.grelot,{pose:"happy"})}<p><b>Grelot bricole le chalet.</b> Ses améliorations ne servent que pendant les nuits de Noël, et se paient en sucres d'orge : chaque nouvelle étoile en rapporte.</p></div>
-  <p class="sub" style="margin:8px 0 4px"><b>Au comptoir</b> · préparer plus vite</p><div class="shop">${UPG.equip.map(row).join("")}</div>
-  <p class="sub" style="margin:8px 0 4px"><b>Dans la salle</b> · patience, pourboires, VIP</p><div class="shop">${UPG.deco.map(row).join("")}</div>`);
+  <p class="sub" style="background:#fde8ea;border-radius:12px;padding:8px 10px">L'équipement du chalet ne sert qu'aux nuits de Noël. Il se paie en sucres d'orge.</p>
+  <div class="shop">${seg}${UPG[sd].map(row).join("")}</div>`);
   const sc=$("sheet-in");if(noelShop.y!=null){sc.scrollTop=noelShop.y;noelShop.y=null}
 }
 function noelBuy(id){const u=ALLUP.find(x=>x.id===id),n=nlv(id),nx=u&&u.lv[n],p=nx&&NOEL_UP[id]&&NOEL_UP[id][n];
