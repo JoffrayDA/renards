@@ -267,6 +267,9 @@ function frIntro(done){
     ${[0,1,2].map(i=>`<circle class="fr-smoke" style="animation-delay:${sec(i*.9)}" cx="252" cy="64" r="6" fill="#fff" opacity=".6"/>`).join("")}${flies}
     ${(()=>{let t="";
       const bush=(x,y,k,fl)=>`<g transform="translate(${x} ${y}) scale(${k})">${[[-26,-6,22],[0,-18,26],[26,-6,22],[-12,4,20],[14,4,20]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#4f7a52" ${L(2)}/>`).join("")}${[[-26,-6,22],[0,-18,26],[26,-6,22],[-12,4,20],[14,4,20]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r-1.4}" fill="#5f8f5c"/>`).join("")}<path d="M-10 -28 q8 -6 16 -2 M-34 -12 q6 -5 12 -3" fill="none" stroke="#8fc07a" stroke-width="2.6" stroke-linecap="round"/>${[[-20,-14],[4,-26],[22,-12],[-6,0],[16,2],[-28,2]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.4" fill="${fl}" stroke="${I}" stroke-width="1"/><circle cx="${a}" cy="${b}" r="1.2" fill="#fff6c8"/>`).join("")}</g>`;
+      // des renards sauvages (02/12/2026, idée de Joffray) : la gamelle, et un inconnu tout noir qui dépasse du buisson de droite
+      t+=`<g transform="translate(150 214)"><ellipse cx="0" cy="4" rx="17" ry="4" fill="#3d2a35" opacity=".15"/><path d="M-15 -4 L-12 4 H12 L15 -4Z" fill="#9ec3ef" ${L(1.8)}/><ellipse cx="0" cy="-4" rx="15" ry="4" fill="#7fa8d6" ${L(1.8)}/>${[[-7,-5],[-2,-6],[4,-5],[8,-6],[0,-4]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2" fill="#c98a5a"/>`).join("")}<path d="M-9 1 q9 3 18 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/></g>`;
+      t+=FOX.balafre?`<g class="fr-peek" style="animation-delay:${sec(R4+3.2)}">${foxSVG(FOX.balafre,{pose:"sit",sil:true}).replace("<svg",'<svg x="330" y="244" width="62" height="62"')}<text x="360" y="284" text-anchor="middle" font-family="Mochiy Pop One,sans-serif" font-size="16" fill="#fff">?</text></g>`:"";
       t+=bush(-6,340,1.3,"#f6a5b4")+bush(410,336,1.4,"#fff0a8");
       const shroom=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-4 0 V-10 H4 V0Z" fill="#fff6e8" ${L(1.4)}/><path d="M-12 -9 Q-12 -22 0 -22 Q12 -22 12 -9Z" fill="${c}" ${L(1.6)}/><circle cx="-5" cy="-15" r="2" fill="#fff"/><circle cx="4" cy="-17" r="1.6" fill="#fff"/><circle cx="6" cy="-11" r="1.3" fill="#fff"/></g>`;
       t+=shroom(300,318,1.3,"#e85a5a")+shroom(320,322,.9,"#f47f9a")+shroom(134,330,1,"#e85a5a");
@@ -278,6 +281,9 @@ function frIntro(done){
   const home=`<div class="fr-card fr-glade">${glade}
     <div class="fr-gf" style="left:50%;animation-delay:${sec(R4+1.5)}">${fox("petitpois")}</div><div class="fr-gf" style="left:68%;animation-delay:${sec(R4+1.7)}">${fox("mitaine",{pose:"sit"})}</div>
     <div class="fr-gf" style="left:84%;animation-delay:${sec(R4+1.9)}">${fox("luciole",{pose:"sit"})}</div>
+    <div class="fr-wild" style="left:41%;bottom:30%;width:15%;animation-delay:${sec(R4+2.4)}">${fox("aurore",{pose:"eat"})}</div>
+    <div class="fr-wild fr-wl" style="left:14%;bottom:35%;width:13%;animation-delay:${sec(R4+2.9)}">${fox("somnus",{pose:"sit"})}</div>
+    <div class="fr-bang" style="left:50%;animation-delay:${sec(R4+2.6)}">!</div>
     <div class="fr-walk" style="animation-delay:${sec(R4+.2)}">${fox("roussette",{pose:"walk",frame:1})}</div>
     <div class="fr-hearts">${[0,1,2].map(i=>`<i style="left:${26+i*9}%;animation-delay:${sec(R4+2.2+i*.2)}">♥</i>`).join("")}</div></div>`;
 

@@ -743,6 +743,16 @@ button.home{padding:0;cursor:pointer}
 .fr-glade{width:min(94vw,520px,calc((100vh - 170px)*.833));aspect-ratio:5/6}
 .fr-glade .fr-gf{bottom:21%}.fr-glade .fr-walk{bottom:20%}.fr-glade .fr-hearts i{bottom:40%}
 .fr-tw{animation:hi-twinkle 2.2s ease-in-out infinite}
+/* les sauvages du refuge : ils arrivent sur la pointe des pattes, l'inconnu sort la tête du buisson */
+.fr-wild{position:absolute;transform:translateX(-50%);opacity:0;animation:fr-wild .9s ease-out both}
+.fr-wild>svg{display:block;width:100%}
+.fr-wl{animation-name:fr-wild2}
+@keyframes fr-wild{from{opacity:0;transform:translateX(10%)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes fr-wild2{from{opacity:0;transform:translateX(-120%)}to{opacity:1;transform:translateX(-50%)}}
+.fr-peek{opacity:0;animation:fr-peek .8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes fr-peek{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.fr-bang{position:absolute;bottom:32%;transform:translateX(-50%) scale(0);font:400 clamp(20px,6vw,32px) "Mochiy Pop One",sans-serif;color:#f06a86;text-shadow:2px 0 #fff,-2px 0 #fff,0 2px #fff,0 -2px #fff;animation:fr-bang .5s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes fr-bang{to{transform:translateX(-50%) scale(1)}}
 .fr-fly{animation:hi-twinkle 1.8s ease-in-out infinite}
 .fr-smoke{animation:fr-smoke 2.7s ease-out infinite}
 @keyframes fr-smoke{0%{transform:none;opacity:0}20%{opacity:.6}100%{transform:translate(10px,-46px) scale(2.2);opacity:0}}
