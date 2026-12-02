@@ -77,6 +77,22 @@ function frIntro(done){
     s+=`<rect x="0" y="424" width="400" height="56" fill="url(#ff-pave)" ${L(2)}/>`;
     for(let y=432;y<480;y+=12)for(let x=(y/12%2)*14-10;x<410;x+=28)s+=`<rect x="${x}" y="${y}" width="24" height="9" rx="4" fill="#f4e8d6" stroke="#cdb898" stroke-width="1.2"/>`;
     [[28,450,"#f47f9a"],[372,450,"#c9a8ec"]].forEach(([x,y,c])=>s+=`<path d="M${x-16} ${y-20} H${x+16} L${x+12} ${y+6} H${x-12}Z" fill="#d9915a" ${L(2.2)}/><circle cx="${x}" cy="${y-34}" r="18" fill="url(#ff-tree)" ${L(2)}/>`+[[-8,-40],[6,-46],[9,-30],[-6,-26]].map(([dx,dy])=>`<circle cx="${x+dx}" cy="${y+dy}" r="4.4" fill="${c}" ${L(1.2)}/>`).join(""));
+    // la petite terrasse à gauche de la porte (02/12/2026, Joffray : « ça fait un peu vide ») : table ronde à nappe festonnée,
+    // deux chaises de bistrot, une tasse qui fume, une part de gâteau et une fleur
+    s+=`<g transform="translate(102 472) scale(1.15) translate(-102 -472)">`;
+    {const tx=102,chair=(x,d)=>`<path d="M${x-9*d} 470 L${x-7*d} 448 M${x+9*d} 470 L${x+7*d} 448" stroke="#8a5a3a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M${x+10*d} 447 Q${x+16*d} 428 ${x+12*d} 414 Q${x+4*d} 408 ${x-2*d} 416" fill="none" stroke="#8a5a3a" stroke-width="3.4" stroke-linecap="round"/><path d="M${x+11*d} 438 Q${x+5*d} 432 ${x+1*d} 434 M${x+13*d} 426 Q${x+7*d} 420 ${x+2*d} 423" fill="none" stroke="#b07a4e" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="${x}" cy="447" rx="13" ry="4.6" fill="#f6a5b4" ${L(2)}/><ellipse cx="${x}" cy="445.6" rx="9" ry="2.4" fill="#ffd0da"/>`;
+      s+=`<ellipse cx="${tx}" cy="472" rx="50" ry="6" fill="#3d2a35" opacity=".12"/>`+chair(tx-34,-1)+chair(tx+34,1);
+      s+=`<path d="M${tx} 436 V468" stroke="#6b4a3a" stroke-width="4"/><ellipse cx="${tx}" cy="470" rx="13" ry="3.4" fill="#6b4a3a" ${L(1.8)}/>`;
+      s+=`<path d="M${tx-29} 428 Q${tx} 420 ${tx+29} 428 L${tx+29} 436 ${Array.from({length:6},(_,i)=>`Q${f1(tx+29-i*9.67-4.8)} 444 ${f1(tx+29-(i+1)*9.67)} 436`).join(" ")}Z" fill="#fff" ${L(2.2)}/>`
+        +Array.from({length:5},(_,i)=>`<circle cx="${f1(tx-20+i*10)}" cy="${432+(i%2)*3}" r="2" fill="#f47f9a"/>`).join("")
+        +`<ellipse cx="${tx}" cy="428" rx="29" ry="5.4" fill="#fff8ee" ${L(2.2)}/>`;
+      s+=`<path d="M${tx-20} 418 H${tx-8} V424 Q${tx-14} 428 ${tx-20} 424Z" fill="#9ec3ef" ${L(1.8)}/><path d="M${tx-8} 419 q5 1 0 5" fill="none" stroke="${I}" stroke-width="1.6"/><ellipse cx="${tx-14}" cy="426.4" rx="9" ry="2" fill="#fff" ${L(1.4)}/>
+        <path class="fr-steam" d="M${tx-16} 414 q-3 -4 0 -8 M${tx-12} 414 q3 -5 0 -9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>`;
+      s+=`<rect x="${tx-2.5}" y="414" width="5" height="11" rx="2" fill="#c9e6f7" ${L(1.4)}/><path d="M${tx} 414 V404" stroke="#6aa65c" stroke-width="1.8"/>`+[0,72,144,216,288].map(a=>`<circle cx="${f1(tx+Math.cos(a*Math.PI/180)*3.6)}" cy="${f1(401+Math.sin(a*Math.PI/180)*3.6)}" r="2.8" fill="#f7d77a" stroke="${I}" stroke-width="1"/>`).join("")+`<circle cx="${tx}" cy="401" r="2" fill="#f47f9a"/>`;
+      s+=`<ellipse cx="${tx+15}" cy="426" rx="10" ry="2.6" fill="#fff" ${L(1.4)}/><path d="M${tx+8} 424 L${tx+22} 424 L${tx+20} 414 Z" fill="#f6dcb6" ${L(1.6)}/><path d="M${tx+8} 424 L${tx+20} 414" stroke="#f6a5c8" stroke-width="3"/><circle cx="${tx+20}" cy="412" r="2.4" fill="#e2445e" stroke="${I}" stroke-width="1"/>`}
+    s+=`</g>`;
     s+=Array.from({length:5},()=>`<circle cx="${f1(70+r()*260)}" cy="${f1(20+r()*60)}" r="1.6" fill="#fff" opacity=".8"/>`).join("");
     return `<svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`})();
   const doorSVG=`<svg viewBox="0 0 80 112" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fd-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fbcaa"/><stop offset="1" stop-color="#5f9a88"/></linearGradient></defs>
@@ -133,8 +149,9 @@ function frIntro(done){
     <path d="M387 52 l4 8.4 9 1 -6.8 6.2 1.8 9 -8 -4.6 -8 4.6 1.8 -9 -6.8 -6.2 9 -1z" fill="#ffe680" ${L(1.6)}/>
     <path d="M0 200 Q120 188 240 198 T480 194 V240 H0Z" fill="#f4f8fd"/>
     ${Array.from({length:22},(_,i)=>`<circle class="fr-snow" style="animation-delay:${sec(-R()*4)};animation-duration:${sec(3+R()*2)}" cx="${f1(R()*480)}" cy="-6" r="${f1(1.6+R()*2)}" fill="#fff"/>`).join("")}</svg>`;
-  const fete=(svg,name,ids,t)=>`<div class="fr-fete" style="animation-delay:${sec(t)}">${svg}<em>${name}</em>
-    ${ids.filter(id=>FOX[id]).map((id,i)=>`<div class="fr-ff" style="left:${36+i*21}%;animation-delay:${sec(t+.5+i*.15)}">${fox(id)}</div>`).join("")}</div>`;
+  // le nom de la fête est au-dessus de sa tuile, pas dans l'image (02/12/2026, Joffray : « ça prend de la place »)
+  const fete=(svg,name,ids,t)=>`<div class="fr-fw" style="animation-delay:${sec(t)}"><em>${name}</em><div class="fr-fete">${svg}
+    ${ids.filter(id=>FOX[id]).map((id,i)=>`<div class="fr-ff" style="left:${36+i*21}%;animation-delay:${sec(t+.5+i*.15)}">${fox(id)}</div>`).join("")}</div></div>`;
   const fetes=fete(hwSVG,"Halloween",["feufollet","mirabelle","paille"],T[3]+.2)+fete(xmSVG,"Noël",["barbeneige","grelot","paillette"],T[3]+1.9);
 
   // 4. le refuge, le soir : ciel du couchant, forêt sur trois rangées dans la brume, maison en rondins, mare, lanternes, lucioles

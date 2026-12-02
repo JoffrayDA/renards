@@ -708,14 +708,16 @@ button.home{padding:0;cursor:pointer}
 .fr-post{position:relative;aspect-ratio:12/5;border-radius:18px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px #5b4250,0 8px 18px rgba(91,66,80,.2);opacity:0;animation:fr-slide .6s cubic-bezier(.3,1.3,.5,1) both}
 .fr-post:nth-child(2){animation-name:fr-slide2}
 .fr-post>svg{position:absolute;inset:0;width:100%;height:100%}
-.fr-post em,.fr-fete em{position:absolute;left:10px;bottom:8px;z-index:2;font:400 clamp(14px,4vw,19px) "Mochiy Pop One",sans-serif;font-style:normal;color:#fff;background:#5b4250;padding:2px 12px;border-radius:999px}
+.fr-post em{position:absolute;left:10px;bottom:8px;z-index:2;font:400 clamp(14px,4vw,19px) "Mochiy Pop One",sans-serif;font-style:normal;color:#fff;background:#5b4250;padding:2px 12px;border-radius:999px}
 .fr-host{position:absolute;right:4%;bottom:-14%;width:24%}
 @keyframes fr-slide{from{opacity:0;transform:translateX(70%) rotate(4deg)}to{opacity:1;transform:rotate(-1.2deg)}}
 @keyframes fr-slide2{from{opacity:0;transform:translateX(-70%) rotate(-4deg)}to{opacity:1;transform:rotate(1.2deg)}}
 /* 3. les fêtes */
-.fr-fetes{display:grid;gap:14px;width:min(92vw,560px,calc(100vh - 240px))}
-.fr-fete{position:relative;aspect-ratio:2/1;border-radius:18px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px #5b4250,0 8px 18px rgba(91,66,80,.2);opacity:0;animation:fr-slide .6s cubic-bezier(.3,1.3,.5,1) both}
-.fr-fete+.fr-fete{animation-name:fr-slide2}
+.fr-fetes{display:grid;gap:12px;width:min(92vw,560px,calc(100vh - 320px))}
+.fr-fw{opacity:0;animation:fr-slide .6s cubic-bezier(.3,1.3,.5,1) both}
+.fr-fw+.fr-fw{animation-name:fr-slide2}
+.fr-fw>em{display:inline-block;margin:0 0 6px 8px;font:400 clamp(15px,4.4vw,21px) "Mochiy Pop One",sans-serif;font-style:normal;color:#fff;background:#5b4250;padding:2px 14px;border-radius:999px}
+.fr-fete{position:relative;aspect-ratio:2/1;border-radius:18px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px #5b4250,0 8px 18px rgba(91,66,80,.2)}
 .fr-fete>svg{position:absolute;inset:0;width:100%;height:100%}
 .fr-ff{position:absolute;bottom:3%;width:19%;transform:translateX(-50%) scale(0);animation:fr-pop .5s cubic-bezier(.3,1.6,.5,1) both}
 .fr-ff>svg{display:block;width:100%;animation:hi-swing 1.6s ease-in-out infinite}
