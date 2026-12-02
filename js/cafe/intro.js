@@ -238,7 +238,9 @@ function frIntro(done){
   const flags=Array.from({length:7},(_,i)=>{const x=62+i*12,y=118+Math.sin(i/6*Math.PI)*10;return `<path d="M${x-4} ${f1(y)} L${x+4} ${f1(y)} L${x} ${f1(y+8)}Z" fill="${["#f47f9a","#f7d77a","#9ec3ef","#a9d68f"][i%4]}" stroke="${I}" stroke-width=".9"/>`}).join("");
   const flies=Array.from({length:16},()=>`<circle class="fr-fly" cx="${f1(20+g()*360)}" cy="${f1(100+g()*120)}" r="${f1(1.4+g()*1.2)}" fill="#fff3a8" style="animation-delay:${f1(g()*2)}s"/>`).join("");
   const lamp=x=>`<circle cx="${x}" cy="168" r="18" fill="#ffd66b" opacity=".28"/><g ${L(1.8)}><path d="M${x} 210 V174" /><rect x="${x-6}" y="162" width="12" height="13" rx="3" fill="#ffd66b"/><path d="M${x-7} 162 h14 l-7 -6z" fill="#5b4250"/></g>`;
-  const glade=`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  // en portrait comme la façade (02/12/2026, Joffray : « agrandis-le comme le tout premier ») : ciel étoilé en haut (y < 0),
+  // premier plan en bas (y > 250) : le chemin qui descend, buissons fleuris, champignons, herbes, lucioles
+  const glade=`<svg viewBox="0 -120 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><linearGradient id="fg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c4a8e"/><stop offset=".4" stop-color="#9a76b0"/><stop offset=".75" stop-color="#ee9f8c"/><stop offset="1" stop-color="#ffd8a0"/></linearGradient>
       <linearGradient id="fg-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c276"/><stop offset="1" stop-color="#5c8c55"/></linearGradient>
       <linearGradient id="fg-log" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d29a62"/><stop offset="1" stop-color="#a86c40"/></linearGradient>
@@ -246,14 +248,14 @@ function frIntro(done){
       <linearGradient id="fg-pond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc8e6"/><stop offset="1" stop-color="#5e8fb8"/></linearGradient>
       <linearGradient id="fg-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#ffe6d6" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <radialGradient id="fg-moon"><stop offset="0" stop-color="#fff2c4" stop-opacity=".8"/><stop offset="1" stop-color="#fff2c4" stop-opacity="0"/></radialGradient></defs>
-    <rect width="400" height="250" fill="url(#fg-sky)"/>${Array.from({length:14},()=>`<circle cx="${f1(g()*400)}" cy="${f1(g()*60)}" r="${f1(.7+g())}" fill="#fff" opacity=".85"/>`).join("")}
+    <rect y="-120" width="400" height="370" fill="url(#fg-sky)"/>${Array.from({length:26},()=>`<circle cx="${f1(g()*400)}" cy="${f1(-116+g()*120)}" r="${f1(.7+g()*1.2)}" fill="#fff" opacity="${f1(.5+g()*.5)}"/>`).join("")}${[[60,-80],[180,-100],[300,-60],[370,-96],[120,-30]].map(([x,y],i)=>`<path class="fr-tw" style="animation-delay:${sec(i*.4)}" d="M${x} ${y-5} L${x+1.2} ${y-1.2} L${x+5} ${y} L${x+1.2} ${y+1.2} L${x} ${y+5} L${x-1.2} ${y+1.2} L${x-5} ${y} L${x-1.2} ${y-1.2}Z" fill="#fff8d0"/>`).join("")}${Array.from({length:14},()=>`<circle cx="${f1(g()*400)}" cy="${f1(g()*60)}" r="${f1(.7+g())}" fill="#fff" opacity=".85"/>`).join("")}
     <circle cx="322" cy="46" r="48" fill="url(#fg-moon)"/><circle cx="322" cy="46" r="14" fill="#fff4cc" ${L(1.6)}/>
     <g fill="#f7c3b0" opacity=".7"><ellipse cx="80" cy="56" rx="34" ry="7"/><ellipse cx="104" cy="50" rx="20" ry="7"/><ellipse cx="250" cy="70" rx="40" ry="6"/></g>
     <path d="M0 112 L50 84 L96 100 L150 72 L206 98 L262 80 L318 100 L370 82 L400 92 V130 H0Z" fill="#9d93c4"/>
     ${fo}<rect x="0" y="118" width="400" height="40" fill="url(#fg-mist)"/>
-    <path d="M0 150 Q100 140 200 146 T400 142 V250 H0Z" fill="url(#fg-grass)"/>
+    <path d="M0 150 Q100 140 200 146 T400 142 V360 H0Z" fill="url(#fg-grass)"/><path d="M-10 270 Q120 252 240 262 T410 258 V360 H-10Z" fill="#5c8c55" opacity=".35"/>
     <ellipse cx="201" cy="196" rx="74" ry="12" fill="#ffd66b" opacity=".22"/>
-    <path d="M30 250 Q80 214 150 204 Q182 198 201 190" fill="none" stroke="#d8bd8a" stroke-width="20" stroke-linecap="round"/><path d="M30 250 Q80 214 150 204 Q182 198 201 190" fill="none" stroke="#ecd6a8" stroke-width="13" stroke-linecap="round"/>
+    <path d="M60 360 Q40 300 80 250 Q110 214 150 204 Q182 198 201 190" fill="none" stroke="#d8bd8a" stroke-width="20" stroke-linecap="round"/><path d="M60 360 Q40 300 80 250 Q110 214 150 204 Q182 198 201 190" fill="none" stroke="#ecd6a8" stroke-width="13" stroke-linecap="round"/>
     <path d="M40 184 V60" stroke="#7a5236" stroke-width="10"/><circle cx="40" cy="70" r="40" fill="#4f7a52" ${L(2)}/><circle cx="62" cy="96" r="26" fill="#5c8a5c" ${L(2)}/><circle cx="20" cy="98" r="24" fill="#5c8a5c" ${L(2)}/>
     <path d="M58 116 Q90 132 142 124" fill="none" stroke="${I}" stroke-width="1.2"/>${flags}
     <g ${L(1.6)}>${[84,96,108,120].map(x=>`<path d="M${x} 196 V182 l3 -4 3 4 V196Z" fill="#fff6e8"/>`).join("")}<path d="M80 186 H126 M80 192 H126" /></g>
@@ -262,7 +264,17 @@ function frIntro(done){
     <path d="M364 196 q2 -14 0 -22 M370 197 q3 -12 6 -18 M276 194 q-2 -12 -6 -18" fill="none" stroke="#4f7a52" stroke-width="2.4" stroke-linecap="round"/>
     ${lamp(118)}${lamp(282)}
     ${[[66,228],[350,232],[250,236]].map(([x,y])=>`<path d="M${x-6} ${y} q6 -12 12 0Z" fill="#f47f9a" ${L(1.2)}/><rect x="${x-1.5}" y="${y}" width="3" height="5" fill="#fff6e8"/>`).join("")}
-    ${[0,1,2].map(i=>`<circle class="fr-smoke" style="animation-delay:${sec(i*.9)}" cx="252" cy="64" r="6" fill="#fff" opacity=".6"/>`).join("")}${flies}</svg>`;
+    ${[0,1,2].map(i=>`<circle class="fr-smoke" style="animation-delay:${sec(i*.9)}" cx="252" cy="64" r="6" fill="#fff" opacity=".6"/>`).join("")}${flies}
+    ${(()=>{let t="";
+      const bush=(x,y,k,fl)=>`<g transform="translate(${x} ${y}) scale(${k})">${[[-26,-6,22],[0,-18,26],[26,-6,22],[-12,4,20],[14,4,20]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#4f7a52" ${L(2)}/>`).join("")}${[[-26,-6,22],[0,-18,26],[26,-6,22],[-12,4,20],[14,4,20]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r-1.4}" fill="#5f8f5c"/>`).join("")}<path d="M-10 -28 q8 -6 16 -2 M-34 -12 q6 -5 12 -3" fill="none" stroke="#8fc07a" stroke-width="2.6" stroke-linecap="round"/>${[[-20,-14],[4,-26],[22,-12],[-6,0],[16,2],[-28,2]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.4" fill="${fl}" stroke="${I}" stroke-width="1"/><circle cx="${a}" cy="${b}" r="1.2" fill="#fff6c8"/>`).join("")}</g>`;
+      t+=bush(-6,340,1.3,"#f6a5b4")+bush(410,336,1.4,"#fff0a8");
+      const shroom=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-4 0 V-10 H4 V0Z" fill="#fff6e8" ${L(1.4)}/><path d="M-12 -9 Q-12 -22 0 -22 Q12 -22 12 -9Z" fill="${c}" ${L(1.6)}/><circle cx="-5" cy="-15" r="2" fill="#fff"/><circle cx="4" cy="-17" r="1.6" fill="#fff"/><circle cx="6" cy="-11" r="1.3" fill="#fff"/></g>`;
+      t+=shroom(300,318,1.3,"#e85a5a")+shroom(320,322,.9,"#f47f9a")+shroom(134,330,1,"#e85a5a");
+      t+=[[160,300],[200,312],[250,296],[290,340],[110,296],[230,340],[350,290],[30,290],[180,346],[270,320]].map(([x,y],i)=>`<path d="M${x} ${y} V${y-9}" stroke="#4f7a52" stroke-width="1.6"/><circle cx="${x}" cy="${y-11}" r="3.2" fill="${["#f7d77a","#f6a5b4","#c9a8ec","#fff","#9ec3ef"][i%5]}" stroke="${I}" stroke-width=".9"/><circle cx="${x}" cy="${y-11}" r="1" fill="#f2a43a"/>`).join("");
+      t+=[[90,330],[210,290],[340,310],[20,320],[250,350],[150,270]].map(([x,y])=>`<path d="M${x-6} ${y} q2 -10 0 -16 M${x} ${y} q1 -12 4 -18 M${x+6} ${y} q-1 -9 2 -14" fill="none" stroke="#3f6a44" stroke-width="2" stroke-linecap="round"/>`).join("");
+      t+=`<ellipse cx="226" cy="324" rx="14" ry="8" fill="#b9aea8" ${L(1.6)}/><ellipse cx="246" cy="330" rx="8" ry="5" fill="#cfc4be" ${L(1.4)}/><path d="M220 320 q6 -3 12 0" stroke="#e4dcd6" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      t+=Array.from({length:12},()=>`<circle class="fr-fly" cx="${f1(10+g()*380)}" cy="${f1(240+g()*110)}" r="${f1(1.4+g()*1.4)}" fill="#fff3a8" style="animation-delay:${f1(g()*2)}s"/>`).join("");
+      return t})()}</svg>`;
   const home=`<div class="fr-card fr-glade">${glade}
     <div class="fr-gf" style="left:50%;animation-delay:${sec(R4+1.5)}">${fox("petitpois")}</div><div class="fr-gf" style="left:68%;animation-delay:${sec(R4+1.7)}">${fox("mitaine",{pose:"sit"})}</div>
     <div class="fr-gf" style="left:84%;animation-delay:${sec(R4+1.9)}">${fox("luciole",{pose:"sit"})}</div>
