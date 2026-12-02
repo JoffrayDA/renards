@@ -752,7 +752,7 @@ button.home{padding:0;cursor:pointer}
 @keyframes fr-wild2{from{opacity:0;transform:translateX(-120%)}to{opacity:1;transform:translateX(-50%)}}
 .fr-bob{transform-box:view-box;transform-origin:348px 292px;animation:fr-bob 1.8s ease-in-out infinite alternate}
 .fr-sil{filter:brightness(0) drop-shadow(0 0 3px rgba(255,248,225,.9))}
-@keyframes fr-bob{to{transform:translateY(-4px) rotate(-4deg)}}
+@keyframes fr-bob{to{transform:translateY(-4px) rotate(4deg)}}
 .fr-peek{opacity:0;animation:fr-peek .8s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes fr-peek{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .fr-bang{position:absolute;bottom:32%;transform:translateX(-50%) scale(0);font:400 clamp(20px,6vw,32px) "Mochiy Pop One",sans-serif;color:#f06a86;text-shadow:2px 0 #fff,-2px 0 #fff,0 2px #fff,0 -2px #fff;animation:fr-bang .5s cubic-bezier(.3,1.8,.5,1) both}
