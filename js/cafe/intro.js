@@ -213,7 +213,7 @@ function frIntro(done){
     ${FOX[fly]?`<div class="fr-flyer" style="animation-delay:${sec(t+.4)}"><div>${fox(fly)}</div></div>`:""}
     ${(k=>k.map((id,i)=>`<div class="fr-ff" style="left:${f1(50+(i-(k.length-1)/2)*24)}%;animation-delay:${sec(t+.5+i*.15)}">${fox(id)}</div>`).join(""))(ids.filter(id=>FOX[id]))}</div></div>`;
   // un invité vole dans le ciel de chaque fête (02/12/2026, Joffray) : Feu Follet en fantôme, Ramure en renne du traîneau
-  const fetes=fete(hwSVG,"Halloween",["croquignol","osselet","paille"],"feufollet",T[3]+.2)+fete(xmSVG,"Noël",["barbeneige","paillette"],"ramure",T[3]+1.9);
+  const fetes=fete(hwSVG,"Halloween",["croquignol","osselet","paille"],"feufollet",T[3]+.2)+fete(xmSVG,"Noël",["barbeneige","paillette","guimauve"],"ramure",T[3]+1.9);
 
   // 4. le refuge, le soir : ciel du couchant, forêt sur trois rangées dans la brume, maison en rondins, mare, lanternes, lucioles
   const g=rng(5),R4=T[4];
