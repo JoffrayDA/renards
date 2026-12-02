@@ -606,6 +606,23 @@ const MUSIC=(()=>{
       [59,60,61,62,63].forEach((m,i)=>I.pizz(m,t+1.9+i*.08,.18))}}
     ,
     // Nuits de Noël (js/cafe/noelintro.js) : grelots, la lune, le traîneau qui passe, les lumières du sapin, le refrain au titre
+    // l'intro du jeu (js/cafe/intro.js, 02/12/2026) : boîte à musique au café, ukulélé sur les cartes postales des quartiers,
+    // harpe le soir au refuge, et un final avec grelots sur le logo (16 s)
+    frintro:{len:16.5,play(t){
+      const B=60/112;
+      I.box(84,t+1,.14,1.2);I.box(91,t+1.15,.08,1);                                            // la pancarte « Ouvert »
+      melody((m,tt,d)=>I.box(m,tt,.15,Math.max(.9,d*1.2)),[[[72,1],[76,1],[79,1],[84,1],[83,2],[79,2],[77,1],[76,1],[74,1],[79,1],[76,3]]],0,t+.3,B);
+      I.pad([48,52,55,60],t+.3,5.6,.02);[0,4].forEach(x=>I.bass(36,t+.3+x*B,B*3.6,.1));
+      [2.5,2.9,3.3].forEach((x,i)=>{I.marimba([67,71,74][i],t+x,.14);I.wood(t+x+.15,.05)});     // les clients entrent
+      [4.8,5.2,5.6].forEach((x,i)=>{I.box(88+i*2,t+x,.09,.6);I.box(95+i*2,t+x+.06,.05,.4)});   // ils paient
+      const U=t+6.2,ch=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]];
+      for(let b=0;b<4;b++){const c=ch[b],tb=U+b*4*B*.5;I.bass(c[0]-12,tb,B*1.6,.16);[0,.5,1,1.5].forEach(x=>c.forEach((m,i)=>I.pluck(m+12,tb+x*B+i*.012,.04,.3,2800)));for(let i=0;i<4;i++)I.shaker(tb+i*B/2,.03)}
+      [6.3,7.2,8.1].forEach(x=>{for(let i=0;i<6;i++)I.shaker(t+x+i*.03,.03);I.box(96,t+x+.2,.05,.5)});    // les cartes postales
+      melody((m,tt)=>I.marimba(m+12,tt,.15),[[[64,.5],[67,.5],[72,1],[71,.5],[72,.5],[74,1],[72,.5],[69,.5],[67,1],[64,.5],[67,.5],[71,1],[74,1]]],0,U,B*.5);
+      const R=t+10.4;I.pad([53,57,60,64],R,3.2,.026);[65,69,72,76,77,81].forEach((m,i)=>I.harp(m,R+.2+i*.32,.07));I.bass(41,R,3,.1);
+      [12.1,12.3,12.5].forEach((x,i)=>I.box([79,84,88][i],t+x,.1,1));                             // les câlins
+      const E=t+13.5;I.kick(E,.3);I.stab([60,64,67,72],E,.045);I.bass(36,E,2.4,.2);I.pad([48,55,60,64],E,2.6,.03);
+      [72,76,79,84].forEach((m,i)=>I.box(m+12,E+.15+i*.12,.13,1.6));for(let i=0;i<10;i++)I.jb(E+.1+i*.11,.016)}},
     noelintro:{len:10,play(t){
       const B=60/118;
       I.pad([48,52,55,60],t,4.6,.028);wind(t,2.4,.03);

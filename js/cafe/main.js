@@ -127,4 +127,4 @@ $("ic-c").innerHTML=coinSVG;$("ic-c2").innerHTML=coinSVG;$("ic-b").innerHTML=bel
 if(HW)$("hwbtn").hidden=false;
 if(xmasDay())$("noelbtn").hidden=false; // les nuits de Noël (noelnuits.js)
 SEA=seaNow();renderDecor();render();requestAnimationFrame(loop);
-if(S.named)openWorlds();else openMap(); // le choix du monde (mondes.js) ; une partie neuve va droit à la carte (bienvenue, leçon)
+if(S.named){openWorlds();if(frWant())frIntro()}else openMap(); // le choix du monde (mondes.js) ; une partie neuve va droit à la carte (bienvenue, leçon)

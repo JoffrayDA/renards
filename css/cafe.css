@@ -655,3 +655,62 @@ button.home{padding:0;cursor:pointer}
 .nmb.l{left:0;transform:none}.nmb.l::after{left:24px}
 .nmb.r{left:auto;right:0;transform:none}.nmb.r::after{left:auto;right:18px}
 @keyframes nmb-in{from{opacity:0;scale:.6}}
+
+/* l'intro du jeu (js/cafe/intro.js, 02/12/2026) : quatre scènes qui s'enchaînent, chacune avec --d (début) et --l (durée) */
+#frintro{position:fixed;inset:0;z-index:45;overflow:hidden;background:#fbeedd;background-image:radial-gradient(#f3dcc4 2px,transparent 2.6px);background-size:26px 26px;cursor:pointer;animation:hi-in .4s ease-out;display:grid;place-items:center}
+#frintro.fr-out{opacity:0;transition:opacity .35s}
+.fr-s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;opacity:0;animation:fr-show var(--l) linear var(--d) both}
+.fr-s4{animation:fr-in .6s ease-out var(--d) both}
+@keyframes fr-show{0%{opacity:0;transform:scale(.98)}8%{opacity:1;transform:none}92%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes fr-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.fr-cap{position:relative;margin:0;height:2.6em;width:min(92vw,560px);text-align:center;font:400 clamp(19px,5.4vw,28px)/1.25 "Mochiy Pop One",sans-serif;color:#5b4250}
+.fr-cap span{position:absolute;left:0;right:0;top:0;opacity:0;animation:fr-cap 2.4s ease-out both}
+.fr-s1 .fr-cap span:first-child{animation-duration:2.3s}
+.fr-cap span:only-child{animation:fr-in .6s ease-out both}
+@keyframes fr-cap{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+/* 1. la salle */
+.fr-room{position:relative;width:min(94vw,600px);aspect-ratio:16/10;border-radius:24px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px #5b4250,0 12px 26px rgba(91,66,80,.2);background:#fbe6d6}
+.fr-room>svg,.fr-counter svg{position:absolute;inset:0;width:100%;height:100%}
+.fr-counter{position:absolute;inset:0;z-index:2}
+.fr-cust{position:absolute;bottom:31%;width:15%;z-index:1;transform:translateX(-50%);animation:fr-trot 1.4s ease-out both}
+.fr-cust:nth-of-type(odd){animation-name:fr-trot}
+@keyframes fr-trot{0%{opacity:0;margin-left:-60%}10%{opacity:1}60%{transform:translateX(-50%) translateY(-6%)}100%{opacity:1;margin-left:0}}
+.fr-bub{position:absolute;left:50%;bottom:92%;width:68%;padding:6%;background:#fff;border:2px solid #5b4250;border-radius:14px;transform:translateX(-50%) scale(0);animation:fr-bubble 1.2s cubic-bezier(.3,1.6,.5,1) both}
+.fr-bub svg{display:block;width:100%}
+@keyframes fr-bubble{0%{transform:translateX(-50%) scale(0)}25%{transform:translateX(-50%) scale(1)}80%{transform:translateX(-50%) scale(1);opacity:1}100%{transform:translateX(-50%) scale(.6);opacity:0}}
+.fr-paid{position:absolute;left:30%;bottom:90%;width:40%;opacity:0;animation:fr-coin 1.1s ease-out both}
+.fr-paid svg{display:block;width:100%}
+@keyframes fr-coin{0%{opacity:0;transform:translateY(20%) scale(.4)}25%{opacity:1;transform:translateY(-40%) scale(1.15)}75%{opacity:1;transform:translateY(-110%)}100%{opacity:0;transform:translateY(-150%)}}
+.fr-me{position:absolute;left:50%;bottom:-6%;width:21%;z-index:3;transform:translateX(-50%)}
+.fr-sign{position:absolute;left:4%;top:6%;width:22%;z-index:3;perspective:300px}
+.fr-sign-in{position:relative;height:0;padding-bottom:42%;transform-style:preserve-3d;animation:fr-flip .7s ease-in-out 1s both}
+.fr-sign b{position:absolute;inset:0;display:grid;place-items:center;background:#7a4a32;color:#fff3e0;border:2px solid #5b4250;border-radius:8px;font:400 clamp(11px,3vw,17px) "Mochiy Pop One",sans-serif;backface-visibility:hidden}
+.fr-sign b.o{background:#6aa65c;transform:rotateY(180deg)}
+@keyframes fr-flip{to{transform:rotateY(180deg)}}
+/* 2. les cartes postales */
+.fr-posts{display:grid;gap:12px;width:min(88vw,520px)}
+.fr-post{position:relative;aspect-ratio:12/5;border-radius:18px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px #5b4250,0 8px 18px rgba(91,66,80,.2);opacity:0;animation:fr-slide .6s cubic-bezier(.3,1.3,.5,1) both}
+.fr-post:nth-child(2){animation-name:fr-slide2}
+.fr-post>svg{position:absolute;inset:0;width:100%;height:100%}
+.fr-post em{position:absolute;left:10px;bottom:8px;font:400 clamp(14px,4vw,19px) "Mochiy Pop One",sans-serif;font-style:normal;color:#fff;background:#5b4250;padding:2px 12px;border-radius:999px}
+.fr-host{position:absolute;right:4%;bottom:-14%;width:24%}
+@keyframes fr-slide{from{opacity:0;transform:translateX(70%) rotate(4deg)}to{opacity:1;transform:rotate(-1.2deg)}}
+@keyframes fr-slide2{from{opacity:0;transform:translateX(-70%) rotate(-4deg)}to{opacity:1;transform:rotate(1.2deg)}}
+/* 3. le refuge */
+.fr-glade{position:relative;width:min(94vw,600px);aspect-ratio:8/5;border-radius:24px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px #5b4250,0 12px 26px rgba(91,66,80,.2)}
+.fr-glade>svg{position:absolute;inset:0;width:100%;height:100%}
+.fr-fly{animation:hi-twinkle 1.8s ease-in-out infinite}
+.fr-gf{position:absolute;bottom:4%;width:15%;transform:translateX(-50%);animation:fr-hop .5s ease-out 10.7s both}
+@keyframes fr-hop{0%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-14%)}100%{transform:translateX(-50%)}}
+.fr-walk{position:absolute;bottom:3%;left:-20%;width:17%;animation:fr-walk 1.7s ease-out 10.5s both}
+@keyframes fr-walk{to{left:30%}}
+.fr-hearts i{position:absolute;bottom:24%;color:#f06a86;font-style:normal;font-size:clamp(18px,5vw,30px);opacity:0;animation:fr-heart 1.2s ease-out both}
+@keyframes fr-heart{0%{opacity:0;transform:translateY(0) scale(.5)}30%{opacity:1;transform:translateY(-30%) scale(1.1)}100%{opacity:0;transform:translateY(-180%)}}
+/* 4. le logo */
+.fr-s4 img{width:min(46vw,220px);border-radius:28%;box-shadow:0 10px 24px rgba(91,66,80,.25)}
+.fr-s4 h2{margin:0;font:400 clamp(30px,9vw,48px)/1.1 "Mochiy Pop One",sans-serif;color:#5b4250}
+.fr-s4 p{margin:0;font-weight:700;font-size:18px;color:#5b4250;animation:hi-swing 2.4s ease-in-out infinite}
+.fr-skip{position:absolute;right:14px;bottom:12px;font-size:13px;color:#5b4250;opacity:.55;animation:fr-hide .3s linear 13.5s forwards}
+@keyframes fr-hide{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){#frintro *{animation-duration:.01s!important}}
+.fr-s1 .fr-cap span:last-child{animation-duration:3.3s}
