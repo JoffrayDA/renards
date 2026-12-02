@@ -213,7 +213,7 @@ function frIntro(done){
     ${FOX[fly]?`<div class="fr-flyer" style="animation-delay:${sec(t+.4)}"><div>${fox(fly)}</div></div>`:""}
     ${(k=>k.map((id,i)=>`<div class="fr-ff" style="left:${f1(50+(i-(k.length-1)/2)*24)}%;animation-delay:${sec(t+.5+i*.15)}">${fox(id)}</div>`).join(""))(ids.filter(id=>FOX[id]))}</div></div>`;
   // un invité vole dans le ciel de chaque fête (02/12/2026, Joffray) : Feu Follet en fantôme, Ramure en renne du traîneau
-  const fetes=fete(hwSVG,"Halloween",["croquignol","osselet","paille"],"feufollet",T[3]+.2)+fete(xmSVG,"Noël",["barbeneige","paillette","guimauve"],"ramure",T[3]+1.9);
+  const fetes=fete(hwSVG,"Halloween",["osselet","croquignol","paille"],"feufollet",T[3]+.2)+fete(xmSVG,"Noël",["paillette","barbeneige","guimauve"],"ramure",T[3]+1.9);
 
   // 4. le refuge, le soir : ciel du couchant, forêt sur trois rangées dans la brume, maison en rondins, mare, lanternes, lucioles
   const g=rng(5),R4=T[4];
@@ -256,7 +256,18 @@ function frIntro(done){
     <path d="M0 150 Q100 140 200 146 T400 142 V360 H0Z" fill="url(#fg-grass)"/><path d="M-10 270 Q120 252 240 262 T410 258 V360 H-10Z" fill="#5c8c55" opacity=".35"/>
     <ellipse cx="201" cy="196" rx="74" ry="12" fill="#ffd66b" opacity=".22"/>
     <path d="M60 360 Q40 300 80 250 Q110 214 150 204 Q182 198 201 190" fill="none" stroke="#d8bd8a" stroke-width="20" stroke-linecap="round"/><path d="M60 360 Q40 300 80 250 Q110 214 150 204 Q182 198 201 190" fill="none" stroke="#ecd6a8" stroke-width="13" stroke-linecap="round"/>
-    <path d="M40 184 V60" stroke="#7a5236" stroke-width="10"/><circle cx="40" cy="70" r="40" fill="#4f7a52" ${L(2)}/><circle cx="62" cy="96" r="26" fill="#5c8a5c" ${L(2)}/><circle cx="20" cy="98" r="24" fill="#5c8a5c" ${L(2)}/>
+    ${(()=>{const tree=(x,y,R,fr)=>{const bl=[[-.6,.2,.55],[.6,.18,.58],[0,-.4,.7],[-.35,.5,.5],[.35,.52,.5],[0,.12,.72]];
+      let t=`<path d="M${x-8} ${y+R+70} Q${x-10} ${y+R+78} ${x-18} ${y+R+80} H${x+18} Q${x+10} ${y+R+78} ${x+8} ${y+R+70} Q${x+5} ${y+R*.3} ${x} ${y} Q${x-5} ${y+R*.3} ${x-8} ${y+R+70}Z" fill="url(#fg-trunk)" ${L(2)}/>`
+        +`<path d="M${x+2} ${y+R*.7} Q${x+R*.45} ${y+R*.5} ${x+R*.6} ${y+R*.1}" fill="none" stroke="#6a4630" stroke-width="5" stroke-linecap="round"/>`;
+      t+=bl.map(([a,b,k])=>`<circle cx="${f1(x+a*R)}" cy="${f1(y+b*R)}" r="${f1(k*R)}" fill="url(#fg-leaf)" ${L(2.2)}/>`).join("")+bl.map(([a,b,k])=>`<circle cx="${f1(x+a*R)}" cy="${f1(y+b*R)}" r="${f1(k*R-1.3)}" fill="url(#fg-leaf)"/>`).join("");
+      t+=[[-.5,.55],[.4,.6],[0,.75]].map(([a,b])=>`<path d="M${f1(x+a*R-10)} ${f1(y+b*R)} q10 6 20 0" fill="none" stroke="#3e6640" stroke-width="2" stroke-linecap="round" opacity=".6"/>`).join("");
+      t+=[[-.45,-.45],[.15,-.8],[.55,-.1]].map(([a,b])=>`<path d="M${f1(x+a*R-6)} ${f1(y+b*R)} q5 -5 12 -3" fill="none" stroke="#cdeaa8" stroke-width="2.6" stroke-linecap="round"/>`).join("");
+      if(fr)t+=[[-.5,.25],[.1,-.3],[.5,.35],[-.15,.55],[.6,-.1],[-.6,-.15]].map(([a,b])=>`<circle cx="${f1(x+a*R)}" cy="${f1(y+b*R)}" r="3" fill="${fr}" stroke="${I}" stroke-width="1"/><circle cx="${f1(x+a*R-1)}" cy="${f1(y+b*R-1)}" r="1" fill="#fff" opacity=".8"/>`).join("");
+      return t};
+      return `<defs><radialGradient id="fg-leaf" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#9fcf86"/><stop offset=".6" stop-color="#6a9e62"/><stop offset="1" stop-color="#4c7a4e"/></radialGradient>
+        <linearGradient id="fg-trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a6a48"/><stop offset="1" stop-color="#6a4630"/></linearGradient>
+        <radialGradient id="fg-bush" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#8fc47a"/><stop offset=".65" stop-color="#5c8f58"/><stop offset="1" stop-color="#43704a"/></radialGradient></defs>`
+        +tree(392,92,30,"")+tree(38,74,44,"#f47f9a")})()}
     <path d="M58 116 Q90 132 142 124" fill="none" stroke="${I}" stroke-width="1.2"/>${flags}
     <g ${L(1.6)}>${[84,96,108,120].map(x=>`<path d="M${x} 196 V182 l3 -4 3 4 V196Z" fill="#fff6e8"/>`).join("")}<path d="M80 186 H126 M80 192 H126" /></g>
     ${cab}
@@ -266,23 +277,24 @@ function frIntro(done){
     ${[[66,228],[350,232],[250,236]].map(([x,y])=>`<path d="M${x-6} ${y} q6 -12 12 0Z" fill="#f47f9a" ${L(1.2)}/><rect x="${x-1.5}" y="${y}" width="3" height="5" fill="#fff6e8"/>`).join("")}
     ${[0,1,2].map(i=>`<circle class="fr-smoke" style="animation-delay:${sec(i*.9)}" cx="252" cy="64" r="6" fill="#fff" opacity=".6"/>`).join("")}${flies}
     ${(()=>{let t="";
-      const bush=(x,y,k,fl)=>`<g transform="translate(${x} ${y}) scale(${k})">${[[-26,-6,22],[0,-18,26],[26,-6,22],[-12,4,20],[14,4,20]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#4f7a52" ${L(2)}/>`).join("")}${[[-26,-6,22],[0,-18,26],[26,-6,22],[-12,4,20],[14,4,20]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r-1.4}" fill="#5f8f5c"/>`).join("")}<path d="M-10 -28 q8 -6 16 -2 M-34 -12 q6 -5 12 -3" fill="none" stroke="#8fc07a" stroke-width="2.6" stroke-linecap="round"/>${[[-20,-14],[4,-26],[22,-12],[-6,0],[16,2],[-28,2]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.4" fill="${fl}" stroke="${I}" stroke-width="1"/><circle cx="${a}" cy="${b}" r="1.2" fill="#fff6c8"/>`).join("")}</g>`;
+      const BL=[[-26,-6,22],[0,-18,26],[26,-6,22],[-12,4,20],[14,4,20]];
+      const bush=(x,y,k,fl)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="22" rx="50" ry="8" fill="#2e4a32" opacity=".25"/>${BL.map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="url(#fg-bush)" ${L(2)}/>`).join("")}${BL.map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r-1.4}" fill="url(#fg-bush)"/>`).join("")}${BL.map(([a,b,r])=>`<path d="M${a-r*.55} ${b+r*.55} q${r*.55} ${r*.3} ${r*1.1} 0" fill="none" stroke="#3a6040" stroke-width="1.6" opacity=".5" stroke-linecap="round"/>`).join("")}<path d="M-10 -28 q8 -6 16 -2 M-34 -12 q6 -5 12 -3" fill="none" stroke="#8fc07a" stroke-width="2.6" stroke-linecap="round"/>${[[-20,-14],[4,-26],[22,-12],[-6,0],[16,2],[-28,2]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.4" fill="${fl}" stroke="${I}" stroke-width="1"/><circle cx="${a}" cy="${b}" r="1.2" fill="#fff6c8"/>`).join("")}</g>`;
       // des renards sauvages (02/12/2026, idée de Joffray) : la gamelle, et un inconnu tout noir qui dépasse du buisson de droite
-      t+=`<g transform="translate(150 214)"><ellipse cx="0" cy="4" rx="17" ry="4" fill="#3d2a35" opacity=".15"/><path d="M-15 -4 L-12 4 H12 L15 -4Z" fill="#9ec3ef" ${L(1.8)}/><ellipse cx="0" cy="-4" rx="15" ry="4" fill="#7fa8d6" ${L(1.8)}/>${[[-7,-5],[-2,-6],[4,-5],[8,-6],[0,-4]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2" fill="#c98a5a"/>`).join("")}<path d="M-9 1 q9 3 18 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/></g>`;
-      t+=FOX.balafre?`<g class="fr-peek" style="animation-delay:${sec(R4+3.2)}">${foxSVG(FOX.balafre,{pose:"sit",sil:true}).replace("<svg",'<svg x="330" y="244" width="62" height="62"')}<text x="360" y="284" text-anchor="middle" font-family="Mochiy Pop One,sans-serif" font-size="16" fill="#fff">?</text></g>`:"";
-      t+=bush(-6,340,1.3,"#f6a5b4")+bush(410,336,1.4,"#fff0a8");
+      t+=`<g transform="translate(178 216)"><ellipse cx="0" cy="4" rx="17" ry="4" fill="#3d2a35" opacity=".15"/><path d="M-15 -4 L-12 4 H12 L15 -4Z" fill="#9ec3ef" ${L(1.8)}/><ellipse cx="0" cy="-4" rx="15" ry="4" fill="#7fa8d6" ${L(1.8)}/>${[[-7,-5],[-2,-6],[4,-5],[8,-6],[0,-4]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2" fill="#c98a5a"/>`).join("")}<path d="M-9 1 q9 3 18 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/></g>`;
+      const peek=FOX.balafre?`<g class="fr-peek" style="animation-delay:${sec(R4+3.2)}"><g class="fr-bob fr-sil">${foxSVG(FOX.balafre,{pose:"sit",sil:true}).replace("<svg",'<svg x="310" y="214" width="76" height="76"')}</g><g class="fr-bob"><text x="348" y="266" text-anchor="middle" font-family="Mochiy Pop One,sans-serif" font-size="22" fill="#fff">?</text></g></g>`:"";
+      const paws=`<g class="fr-peek" style="animation-delay:${sec(R4+3.2)}">${[[334,294],[360,287]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="7.5" ry="5" fill="#111"/><path d="M${x-3} ${y+3} v-3 M${x} ${y+3.5} v-3 M${x+3} ${y+3} v-3" stroke="#3a3a3a" stroke-width="1.2" stroke-linecap="round"/>`).join("")}</g>`;
+      t+=bush(-6,340,1.3,"#f6a5b4")+peek+bush(362,346,1.5,"#fff0a8")+paws;
       const shroom=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-4 0 V-10 H4 V0Z" fill="#fff6e8" ${L(1.4)}/><path d="M-12 -9 Q-12 -22 0 -22 Q12 -22 12 -9Z" fill="${c}" ${L(1.6)}/><circle cx="-5" cy="-15" r="2" fill="#fff"/><circle cx="4" cy="-17" r="1.6" fill="#fff"/><circle cx="6" cy="-11" r="1.3" fill="#fff"/></g>`;
-      t+=shroom(300,318,1.3,"#e85a5a")+shroom(320,322,.9,"#f47f9a")+shroom(134,330,1,"#e85a5a");
+      t+=shroom(262,318,1.3,"#e85a5a")+shroom(282,322,.9,"#f47f9a")+shroom(134,330,1,"#e85a5a");
       t+=[[160,300],[200,312],[250,296],[290,340],[110,296],[230,340],[350,290],[30,290],[180,346],[270,320]].map(([x,y],i)=>`<path d="M${x} ${y} V${y-9}" stroke="#4f7a52" stroke-width="1.6"/><circle cx="${x}" cy="${y-11}" r="3.2" fill="${["#f7d77a","#f6a5b4","#c9a8ec","#fff","#9ec3ef"][i%5]}" stroke="${I}" stroke-width=".9"/><circle cx="${x}" cy="${y-11}" r="1" fill="#f2a43a"/>`).join("");
       t+=[[90,330],[210,290],[340,310],[20,320],[250,350],[150,270]].map(([x,y])=>`<path d="M${x-6} ${y} q2 -10 0 -16 M${x} ${y} q1 -12 4 -18 M${x+6} ${y} q-1 -9 2 -14" fill="none" stroke="#3f6a44" stroke-width="2" stroke-linecap="round"/>`).join("");
       t+=`<ellipse cx="226" cy="324" rx="14" ry="8" fill="#b9aea8" ${L(1.6)}/><ellipse cx="246" cy="330" rx="8" ry="5" fill="#cfc4be" ${L(1.4)}/><path d="M220 320 q6 -3 12 0" stroke="#e4dcd6" stroke-width="2" fill="none" stroke-linecap="round"/>`;
       t+=Array.from({length:12},()=>`<circle class="fr-fly" cx="${f1(10+g()*380)}" cy="${f1(240+g()*110)}" r="${f1(1.4+g()*1.4)}" fill="#fff3a8" style="animation-delay:${f1(g()*2)}s"/>`).join("");
       return t})()}</svg>`;
   const home=`<div class="fr-card fr-glade">${glade}
-    <div class="fr-gf" style="left:50%;animation-delay:${sec(R4+1.5)}">${fox("petitpois")}</div><div class="fr-gf" style="left:68%;animation-delay:${sec(R4+1.7)}">${fox("mitaine",{pose:"sit"})}</div>
-    <div class="fr-gf" style="left:84%;animation-delay:${sec(R4+1.9)}">${fox("luciole",{pose:"sit"})}</div>
-    <div class="fr-wild" style="left:41%;bottom:30%;width:15%;animation-delay:${sec(R4+2.4)}">${fox("aurore",{pose:"eat"})}</div>
-    <div class="fr-wild fr-wl" style="left:14%;bottom:35%;width:13%;animation-delay:${sec(R4+2.9)}">${fox("somnus",{pose:"sit"})}</div>
+    <div class="fr-gf" style="left:50%;animation-delay:${sec(R4+1.5)}">${fox("petitpois")}</div><div class="fr-gf" style="left:63%;animation-delay:${sec(R4+1.7)}">${fox("mitaine",{pose:"sit"})}</div>
+    <div class="fr-gf" style="left:75%;animation-delay:${sec(R4+1.9)}">${fox("luciole",{pose:"sit"})}</div>
+    ${[["yeti",FOX.yeti,"-8%","46%","13%","34%",14,"sit",R4+2.2],["radar",FOX.radar,"34%","39%","43%","30%",13,"eat",R4+2.8]].filter(w=>w[1]).map(([id,f,x0,y0,x1,y1,w,pose,t])=>`<div class="fr-wgo" style="--x0:${x0};--y0:${y0};--x1:${x1};--y1:${y1};width:${w}%;animation-delay:${sec(t)}"><div class="fr-wgo-w" style="animation-delay:${sec(t+1.8)}">${foxSVG(f,{pose:"walk",frame:1})}</div><div class="fr-wgo-s" style="animation-delay:${sec(t+1.8)}">${foxSVG(f,{pose})}</div></div>`).join("")}
     <div class="fr-bang" style="left:50%;animation-delay:${sec(R4+2.6)}">!</div>
     <div class="fr-walk" style="animation-delay:${sec(R4+.2)}">${fox("roussette",{pose:"walk",frame:1})}</div>
     <div class="fr-hearts">${[0,1,2].map(i=>`<i style="left:${26+i*9}%;animation-delay:${sec(R4+2.2+i*.2)}">♥</i>`).join("")}</div></div>`;
@@ -292,7 +304,7 @@ function frIntro(done){
   el.innerHTML=sc(0,facade,"Le Café Frimousse ouvre !",3.4)
     +sc(1,room,"Des clients gourmands à régaler",T[1]+.5)
     +sc(2,`<div class="fr-posts">${posts}</div>`,"Des cafés partout dans le monde",T[2]+.4)
-    +sc(3,`<div class="fr-fetes">${fetes}</div>`,"Des fêtes toute l'année",T[3]+.4)
+    +sc(3,`<div class="fr-fetes">${fetes}</div>`,"Des évènements toute l'année",T[3]+.4)
     +sc(4,home,"Et un refuge pour souffler",T[4]+.5)
     +`<div class="fr-s fr-s5" style="--d:${sec(T[5])}"><img src="icons/icon-512.png" alt=""><h2>Café Frimousse</h2><p>Touche pour commencer</p></div>
     <span class="fr-skip" style="animation-delay:${sec(T[5])}">Toucher pour passer</span>`;
