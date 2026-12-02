@@ -596,10 +596,21 @@ if(noelOn())$("scene").insertBefore(snowEl,$("phase"));
 // Boule-de-Neige (son rôle, 02/11/2026) : il vient au refuge dès que Noël commence (après la graine de Grelot) et propose
 // chaque jour une bataille de boules de neige ; +3 sucres d'orge la première victoire du jour
 if(noelOn()&&storyDone("grelot")&&!R.res.bouleneige){R.res.bouleneige={at:Date.now(),h:0,pet:""};save()}
+// il se présente d'abord (02/12/2026, Joffray : « il est là sans dialogue, et le toucher lance une bataille, pourquoi ? ») :
+// un « ! » au-dessus de lui tant qu'on ne lui a pas parlé ; ensuite une bataille par jour, puis de simples câlins
+const bnHello=()=>noelOn()&&!!R.res.bouleneige&&!R.bnHi&&!gardenCleared()&&!(R.beat.balafre>0)&&!storyDone("balafre");
+const BN_HI=()=>[
+  ["bouleneige","joy",`Coucou ! Moi, c'est Boule-de-Neige. Je suis arrivé du Grand Nord avec Grelot, pour voir pousser son sapin.`,()=>actTrick("bouleneige","boing")],
+  ["me","surprise","Tu es… fait de neige ?",()=>actEmote("me","?")],
+  ["bouleneige","joy","De la tête à la queue ! Et je ne fonds jamais, promis.",()=>actEmote("bouleneige","coeur")],
+  ["bouleneige","open","Le 18, je tente le record du monde de la plus grosse boule de neige. Il me faudra toute la clairière !",()=>actEmote("bouleneige","!")],
+  ["bouleneige","joy","En attendant, je m'entraîne. Une bataille de boules de neige par jour, ça te dit ? Touche-moi quand tu veux jouer.",()=>actTrick("bouleneige","salto")],
+  ["me","joy","Avec plaisir !"]];
 function snowballTap(f){if(f.id!=="bouleneige"||!noelOn()||gameOn)return false;
-  if(gardenCleared()){bubble(f,`pousse sa boule : « Record du monde ! Encore ${Math.max(1,Math.ceil(24-recordH()))} h et elle sera géante ! »`);return true}const done=R.snowDay===today();
-  talk(done?[["bouleneige","joy","Encore une bataille ? Pour le plaisir, alors ! (Les sucres d'orge, c'est une fois par jour.)"]]
-    :[["bouleneige","joy",`${ME()} ! Une bataille de boules de neige ? Touche ceux qui sortent la tête… mais pas moi, je suis fait de neige !`],["me","joy","C'est parti !"]],
+  if(gardenCleared()){bubble(f,`pousse sa boule : « Record du monde ! Encore ${Math.max(1,Math.ceil(24-recordH()))} h et elle sera géante ! »`);return true}
+  if(bnHello()){talk(BN_HI(),()=>{R.bnHi=1;save();setBadge(f)});return true}
+  if(R.snowDay===today())return false; // bataille du jour déjà gagnée : un câlin comme les autres
+  talk([["bouleneige","joy",`${ME()} ! On fait notre bataille de boules de neige ? Touche ceux qui sortent la tête… mais pas moi, je suis fait de neige !`],["me","joy","C'est parti !"]],
     ()=>playGame({k:"snowball",n:10},()=>{if(R.snowDay!==today()){R.snowDay=today();const b=bourse();b.sucres=(b.sucres||0)+3;putBourse(b);save();toast("Bataille gagnée ! +3 sucres d'orge")}else toast("Bien joué !")}));
   return true}
 // la bande repart après ses adieux (histoire « adieux », du 31 décembre au 6 janvier) ou, si on ne les a pas faits, à la fin de Noël ;

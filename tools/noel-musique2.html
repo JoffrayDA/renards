@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noël : nouvelles musiques</title>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5b4250;--bg:#f6f1ea;--card:#fffaf2;--acc:#e0505a;--vert:#4f9a6a}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic",sans-serif;padding:16px;font-size:16px}
+h1{font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:22px;margin:8px 0 4px}
+h2{font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:17px;margin:22px 0 8px}
+p{margin:0 0 14px;line-height:1.45}
+.list{display:grid;gap:10px;max-width:520px}
+button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2.4px solid var(--ink);border-radius:18px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button b{display:block;font-size:16px}button span{font-size:14px;opacity:.8}
+button i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--vert);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
+.svc button i{background:var(--acc)}
+button.on{background:#ffe9e4}
+.stop{justify-content:center;max-width:520px;margin-top:14px}
+</style></head><body>
+<h1>Noël : 11 nouvelles musiques</h1>
+<p>Touche une musique pour l'écouter, elle tourne en boucle. Choisis-en une pour la carte de Noël et une pour le service des Nuits (ou deux pour le service, une nuit sur deux).</p>
+<h2>Calmes (la carte du chalet)</h2>
+<div class="list">
+<button data-t="xm1"><i>1</i><div><b>Le chalet de Barbe-Neige</b><span>Valse douce, accordéon et boîte à musique. Originale.</span></div></button>
+<button data-t="xm2"><i>2</i><div><b>Chocolat chaud</b><span>Jazz tranquille au piano, près du feu. Originale.</span></div></button>
+<button data-t="xm3"><i>3</i><div><b>Mon beau sapin</b><span>Le chant connu, harpe et boîte à musique.</span></div></button>
+<button data-t="xm4"><i>4</i><div><b>Flocons qui dansent</b><span>Pizzicati et clochettes, léger. Originale.</span></div></button>
+<button data-t="xm5"><i>5</i><div><b>Le grand sapin s'illumine</b><span>Lent, boîte à musique qui scintille et flûte. Originale.</span></div></button>
+</div>
+<h2>Rythmées (pendant le service)</h2>
+<div class="list svc">
+<button data-t="xm6"><i>6</i><div><b>Carol of the Bells</b><span>Les clochettes qui tournent, tambours, cuivres.</span></div></button>
+<button data-t="xm7"><i>7</i><div><b>La course du traîneau</b><span>Galop avec grelots, cuivres et accordéon. Originale.</span></div></button>
+<button data-t="xm8"><i>8</i><div><b>God Rest Ye Merry Gentlemen</b><span>Chant anglais en mineur, version qui bouge.</span></div></button>
+<button data-t="xm9"><i>9</i><div><b>Jingle Bells en swing</b><span>Couplet et refrain, swing doux à la flûte, sans grosse caisse.</span></div></button>
+<button data-t="xm10"><i>10</i><div><b>L'atelier des lutins</b><span>Funky, marimba et grelots, comme Coup de feu. Originale.</span></div></button>
+<button data-t="xm11"><i>11</i><div><b>Patins sur la mare</b><span>Valse rapide, on glisse sur la glace. Originale.</span></div></button>
+</div>
+<h2>Pour comparer</h2>
+<div class="list svc"><button data-t="noel"><i>!</i><div><b>L'actuelle (Jingle Bells du Café)</b><span>Celle qui « brise la tête ».</span></div></button></div>
+<button class="stop" data-t="">Arrêter</button>
+<script src="../js/music.js"></script>
+<script>
+document.querySelectorAll("button[data-t]").forEach(b=>b.onclick=()=>{MUSIC.setOn(true);const t=b.dataset.t;
+  document.querySelectorAll("button[data-t]").forEach(x=>x.classList.toggle("on",x===b&&!!t));if(t)MUSIC.want(t);else MUSIC.stop()});
+</script>
+</body></html>

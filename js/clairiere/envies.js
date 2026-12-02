@@ -122,7 +122,7 @@ function envieGoal(){const c=envCur();if(!c)return false;const f=envFox(c.step==
 const DOTS=`<svg viewBox="0 0 24 14" aria-hidden="true"><circle cx="5" cy="7" r="2.4"/><circle cx="12" cy="7" r="2.4"/><circle cx="19" cy="7" r="2.4"/></svg>`;
 function envBadge(id){const c=envCur();return !!c&&((c.step==="ask"&&c.id===id)||(c.step==="go"&&c.friend===id))}
 function setBadge(f){const B=f.badge;B.innerHTML="";if(f.wild)return;
-  if(isTarget(f.id))B.innerHTML=`<i class="mark">!</i>`;
+  if(isTarget(f.id)||(f.id==="bouleneige"&&typeof bnHello==="function"&&bnHello()))B.innerHTML=`<i class="mark">!</i>`;
   else if(envBadge(f.id))B.innerHTML=`<i class="envie">${DOTS}</i>`;
   else if(wantsHug(f.id)&&!hugLater(f.id))B.innerHTML=`<i class="want">${HEART}</i>`;
   // le signe se touche comme le renard (Joffray : il tapait sur le cœur et rien ne se passait)
