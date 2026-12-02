@@ -11,7 +11,7 @@ const MUSIC=(()=>{
     // l'accueil reste ouvert pendant qu'on joue : il peut tourner avec une ancienne liste de morceaux (téléphone pas redémarré
     // depuis la mise à jour). Un morceau qu'il ne connaît pas = silence (18/11/2026, Joffray : musique muette un jour sur deux) :
     // on prend alors son cousin, ou on garde ce qui joue.
-    const OLD={rush:"service",swing:"galop",xm5:"noel",xm9:"noel"};
+    const OLD={rush:"service",swing:"galop",xm5:"noel",xm9:"noel",jbA:"noel",jbB:"noel",jbC:"noel",jbD:"noel"};
     const fit=id=>!H.tracks||!id||H.tracks[id]||String(id).startsWith("jingle")?id:H.tracks[OLD[id]]?OLD[id]:H.current||"service";
     const paint=()=>document.querySelectorAll("[data-sound]").forEach(b=>{b.innerHTML=H.icon();b.setAttribute("aria-label",H.on?"Couper la musique":"Remettre la musique")});
     document.addEventListener("click",e=>{if(e.target.closest("[data-sound]")){H.setOn(!H.on);paint()}
@@ -104,6 +104,18 @@ const MUSIC=(()=>{
   /* ---------- morceaux ---------- */
   // mel : [note MIDI ou null, durée en temps] mesure par mesure
   function melody(inst,bars,bar,t0,beat,extra){let t=t0;for(const [m,d] of bars[bar])  {if(m!=null)inst(m,t,d*beat,extra);t+=d*beat}}
+  // Jingle Bells (domaine public) : couplet (« Dashing through the snow ») et refrain, et le groove des Nuits de Noël (noel),
+  // partagés par ses remix (jbA à jbD, 02/12/2026)
+  const JB_V=[[[55,1],[64,1],[62,1],[60,1]],[[55,3],[55,.5],[55,.5]],[[55,1],[64,1],[62,1],[60,1]],[[57,4]],[[57,1],[65,1],[64,1],[62,1]],[[59,4]],[[67,1],[67,1],[65,1],[62,1]],[[64,4]]],
+    JB_VC=[[48,52,55],[48,52,55],[48,52,55],[53,57,60],[50,53,57],[43,47,50],[43,47,50,53],[48,52,55]],
+    JB_C=[[[64,1],[64,1],[64,2]],[[64,1],[64,1],[64,2]],[[64,1],[67,1],[60,1.5],[62,.5]],[[64,4]],[[65,1],[65,1],[65,1.5],[65,.5]],[[65,1],[64,1],[64,1],[64,.5],[64,.5]],[[64,1],[62,1],[62,1],[64,1]],[[62,2],[67,2]]],
+    JB_CC=[[48,52,55],[48,52,55],[48,52,55],[48,52,55],[53,57,60],[48,52,55],[50,55,59],[55,59,62]];
+  function jbGroove(c,t,B,fill){
+    for(let i=0;i<8;i++)I.shaker(t+i*B/2,i%2?.035:.055);for(let i=0;i<4;i++)I.kick(t+i*B,.4);[1,3].forEach(x=>{I.snare(t+x*B,.1);I.clap(t+x*B,.05)});
+    for(let i=0;i<8;i++)I.openhat(t+i*B/2+B/4,.012);
+    [[0,0],[.5,12],[1,7],[1.5,12],[2,0],[2.5,12],[3,7],[3.5,12]].forEach(([x,o])=>I.bass(c[0]-12+o,t+x*B,B*.4,.2));
+    [.5,1.5,2.5,3.5].forEach(x=>I.stab(c.map(m=>m+12),t+x*B,.035));
+    if(fill)[3,3.25,3.5,3.75].forEach((x,i)=>I.snare(t+x*B,.05+i*.02))}
   const TRACKS={
     boite:{name:"Boîte à musique",bpm:96,beats:3,bars:8,
       ch:[[53,57,60],[50,53,57],[46,50,53],[48,52,55],[53,57,60],[50,53,57],[43,46,50],[48,52,55]],
@@ -513,8 +525,7 @@ const MUSIC=(()=>{
         melody((m,tt)=>{I.marimba(m+12,tt,.15);I.box(m+24,tt,.04,.6)},this.mel,b,t,B)}},
     // ---------- Noël, propositions du 02/12/2026 (Joffray : « l'actuelle me brise la tête », il en veut deux) ----------
     // à écouter sur tools/noel-musique2.html. Choix de Joffray : xm5 sur la carte (« ouf »), xm9 au service, en plus rapide ;
-    // xm12 à xm16 : nouvelles propositions rythmées, sans accordéon (« c'était bien pour Paris »). Les autres sont retirées.
-    // Originales, ou mélodies du domaine public (Jingle Bells, Deck the Halls)
+    // les autres propositions (xm1-xm16) n'ont pas plu et sont retirées. Jingle Bells est du domaine public
     xm5:{name:"Le grand sapin s'illumine",bpm:76,beats:4,bars:8,
       ch:[[48,52,55,59],[53,57,60,64],[45,48,52,55],[50,53,57,60],[48,52,55,59],[53,57,60,64],[50,53,57,60],[43,47,50,53]],
       mel:[[[79,2],[76,1],[79,1]],[[81,3],[77,1]],[[76,2],[72,1],[76,1]],[[74,4]],[[79,2],[83,1],[84,1]],[[86,3],[84,1]],[[81,1],[79,1],[77,1],[74,1]],[[79,4]]],
@@ -528,48 +539,25 @@ const MUSIC=(()=>{
         [1,3].forEach(x=>{c.forEach((m,i)=>I.keys(m+12,t+x*B+i*.01,.026,B*.6));I.snare(t+x*B,.03);I.jb(t+x*B,.016)});
         [0,.67,1,1.67,2,2.67,3,3.67].forEach((x,i)=>I.hat(t+x*B,i%2?.014:.024));
         melody((m,tt,d)=>{I.flute(m+12,tt,d*.85,.04,.01);I.box(m+12,tt,.06,.6)},this.mel,b,t,B)}},
-    xm12:{name:"Le disco des rennes",bpm:118,beats:4,bars:8,
-      ch:[[45,48,52,55],[50,53,57,60],[43,47,50,53],[48,52,55,59],[45,48,52,55],[50,53,57,60],[43,47,50,53],[40,44,47,50]],
-      mel:[[[76,.5],[79,.5],[81,.5],[79,.5],[81,1],[84,1]],[[81,.5],[79,.5],[77,.5],[76,.5],[74,2]],[[74,.5],[77,.5],[79,.5],[77,.5],[79,1],[83,1]],[[84,1.5],[83,.5],[79,2]],
-           [[76,.5],[79,.5],[81,.5],[79,.5],[81,1],[84,1]],[[86,.5],[84,.5],[81,.5],[79,.5],[77,1],[81,1]],[[79,.5],[77,.5],[76,.5],[74,.5],[71,1],[74,1]],[[76,3],[null,1]]],
-      bar(b,t,B){const c=this.ch[b],r=c[0]-12;for(let i=0;i<8;i++)I.bass(r+(i%2?12:0),t+i*B/2,B*.4,.2);
-        for(let i=0;i<4;i++)I.kick(t+i*B,.38);[1,3].forEach(x=>{I.clap(t+x*B,.05);I.snare(t+x*B,.06)});
-        for(let i=0;i<4;i++)I.openhat(t+i*B+B/2,.03);for(let i=0;i<16;i++)I.hat(t+i*B/4,i%2?.012:.022);
-        [1.5,3.5].forEach(x=>I.stab(c.map(m=>m+12),t+x*B,.04));for(let i=0;i<4;i++)I.jb(t+i*B+B/2,.012);
-        melody((m,tt,d)=>{I.box(m,tt,.13,.6);I.keys(m-12,tt,.05,d)},this.mel,b,t,B)}},
-    xm13:{name:"Le sprint de Ramure",bpm:172,beats:4,bars:8,
-      ch:[[50,54,57],[47,50,54],[43,47,50],[45,49,52]],
-      mel:[[[78,.5],[81,.5],[86,1],[85,.5],[86,.5],[88,1]],[[86,.5],[85,.5],[83,.5],[81,.5],[78,2]],[[79,.5],[83,.5],[86,1],[88,.5],[86,.5],[83,1]],[[81,1],[85,1],[88,2]],
-           [[90,.5],[88,.5],[86,1],[85,.5],[86,.5],[88,1]],[[86,.5],[83,.5],[78,.5],[83,.5],[86,2]],[[83,.5],[86,.5],[91,1],[90,.5],[88,.5],[86,.5],[85,.5]],[[86,2],[null,2]]],
-      bar(b,t,B){const c=this.ch[b%4];I.bass(c[0]-12,t,B*1.8,.22);I.bass(c[0]-12,t+2.5*B,B*1.3,.18);
-        [0,2.5].forEach(x=>I.kick(t+x*B,.4));[1,3].forEach(x=>{I.snare(t+x*B,.11);I.clap(t+x*B,.03)});I.snare(t+3.75*B,.04);
-        for(let i=0;i<8;i++)I.hat(t+i*B/2,i%2?.02:.03);for(let i=0;i<8;i++)I.jb(t+i*B/2,i%2?.009:.015);
-        [0,.75,1.5,2.5,3.25].forEach(x=>c.forEach(m=>I.pluck(m+12,t+x*B,.022,.15,3400)));
-        if(b===7)[2,2.25,2.5,2.75,3,3.25,3.5,3.75].forEach((x,i)=>I.snare(t+x*B,.03+i*.012));
-        melody((m,tt,d)=>{I.box(m,tt,.12,.5);I.pluck(m,tt,.05,Math.min(.5,d*B*2),4200)},this.mel,b,t,B)}},
-    xm14:{name:"Vive le vent, version électro",bpm:128,beats:4,bars:8,
-      ch:[[48,52,55],[48,52,55],[48,52,55],[48,52,55],[53,57,60],[48,52,55],[43,47,50,53],[48,52,55]],
-      mel:[[[76,1],[76,1],[76,2]],[[76,1],[76,1],[76,2]],[[76,1],[79,1],[72,1.5],[74,.5]],[[76,4]],[[77,1],[77,1],[77,1.5],[77,.5]],[[77,1],[76,1],[76,1],[76,.5],[76,.5]],[[79,1],[79,1],[77,1],[74,1]],[[72,4]]],
-      bar(b,t,B){const c=this.ch[b],r=c[0]-12;for(let i=0;i<4;i++){I.kick(t+i*B,.42);I.bass(r,t+i*B+B/2,B*.4,.24);I.stab(c.map(m=>m+12),t+i*B+B/2,.03)}
-        [1,3].forEach(x=>I.clap(t+x*B,.06));for(let i=0;i<16;i++)I.hat(t+i*B/4,i%4===2?.03:.014);for(let i=0;i<8;i++)I.jb(t+i*B/2,.012);
-        if(b===7)for(let i=0;i<8;i++)I.snare(t+2*B+i*B/4,.03+i*.012);
-        melody((m,tt,d)=>{I.brass(m+12,tt,Math.min(d*B*.9,.5),.04);I.box(m+12,tt,.1,.5)},this.mel,b,t,B)}},
-    xm15:{name:"Les lutins en fanfare",bpm:132,beats:4,bars:8,
-      ch:[[46,50,53],[46,50,53],[41,45,48,51],[46,50,53],[39,43,46],[46,50,53],[41,45,48,51],[46,50,53]],
-      mel:[[[70,.5],[74,.5],[77,1],[77,.5],[79,.5],[77,1]],[[74,.5],[77,.5],[82,1],[81,.5],[79,.5],[77,1]],[[75,.5],[77,.5],[79,1],[81,.5],[79,.5],[77,.5],[75,.5]],[[74,1],[70,1],[77,2]],
-           [[79,.5],[82,.5],[84,1],[82,.5],[79,.5],[75,1]],[[77,.5],[74,.5],[77,.5],[82,.5],[86,2]],[[84,.5],[82,.5],[81,.5],[79,.5],[77,.5],[75,.5],[72,1]],[[70,2],[null,1],[77,1]]],
-      bar(b,t,B){const c=this.ch[b];I.bass(c[0]-12,t,B*.7,.24);I.bass(c[2]-12,t+2*B,B*.7,.2);[0,2].forEach(x=>I.kick(t+x*B,.36));I.openhat(t,.04);
-        [1,3].forEach(x=>{I.stab(c.map(m=>m+12),t+x*B,.045);I.snare(t+x*B,.1)});[.75,1.5,2.75,3.5].forEach(x=>I.snare(t+x*B,.04));for(let i=0;i<4;i++)I.jb(t+i*B+B/2,.014);
-        if(b===7)[2,2.25,2.5,2.75].forEach((x,i)=>I.snare(t+x*B,.04+i*.02));
-        const harm=m=>{let h=null;for(let o=24;o<=48;o+=12)c.forEach(x=>{const n=x+o;if(n<m-2&&(h==null||n>h))h=n});return h};
-        melody((m,tt,d)=>{const dd=Math.min(d*B*.9,.7);I.brass(m,tt,dd,.05);const h=harm(m);if(h)I.brass(h,tt,dd,.03)},this.mel,b,t,B)}},
-    xm16:{name:"Deck the Halls, version rock",bpm:150,beats:4,bars:16,
-      ch:[[48,52,55],[48,52,55],[43,47,50],[48,52,55],[48,52,55],[48,52,55],[43,47,50],[48,52,55],[43,47,50],[48,52,55],[50,54,60],[43,47,50],[48,52,55],[48,52,55],[53,57,60],[48,52,55]],
-      mel:[[[67,1.5],[65,0.5],[64,1],[62,1]],[[60,1],[62,1],[64,1],[60,1]],[[62,0.5],[64,0.5],[65,0.5],[62,0.5],[64,1.5],[62,0.5]],[[60,1],[59,1],[60,2]],[[67,1.5],[65,0.5],[64,1],[62,1]],[[60,1],[62,1],[64,1],[60,1]],[[62,0.5],[64,0.5],[65,0.5],[62,0.5],[64,1.5],[62,0.5]],[[60,1],[59,1],[60,2]],[[62,1.5],[64,0.5],[65,1],[62,1]],[[64,1.5],[65,0.5],[67,1],[62,1]],[[64,0.5],[66,0.5],[67,1],[69,0.5],[71,0.5],[72,1]],[[71,1],[69,1],[67,2]],[[67,1.5],[65,0.5],[64,1],[62,1]],[[60,1],[62,1],[64,1],[60,1]],[[69,0.5],[69,0.5],[69,0.5],[69,0.5],[67,1.5],[65,0.5]],[[64,1],[62,1],[60,2]]],
-      bar(b,t,B){const c=this.ch[b],r=c[0]-12;for(let i=0;i<8;i++){I.bass(r,t+i*B/2,B*.4,.2);c.slice(0,2).forEach(m=>I.pluck(m,t+i*B/2,.03,.14,1800))}
-        [0,2,2.5].forEach(x=>I.kick(t+x*B,.38));[1,3].forEach(x=>{I.snare(t+x*B,.12);I.clap(t+x*B,.03)});for(let i=0;i<8;i++)I.hat(t+i*B/2,i%2?.02:.032);I.openhat(t,.035);
-        for(let i=0;i<4;i++)I.jb(t+i*B+B/2,.014);if(b%8===7)[3,3.25,3.5,3.75].forEach((x,i)=>I.snare(t+x*B,.05+i*.02));
-        melody((m,tt,d)=>{I.brass(m+12,tt,Math.min(d*B*.9,.7),.045);I.box(m+24,tt,.06,.5)},this.mel,b,t,B)}},
+    // remix du Jingle Bells des Nuits (02/12/2026, Joffray : « j'aime bien l'originale en vrai, il m'en faut une deuxième,
+    // retourne sur celle de base, tu la remixes un peu ») : même groove (jbGroove), à écouter sur tools/noel-musique2.html
+    jbA:{name:"Remix A · Avec le couplet",bpm:148,beats:4,bars:16,
+      ch:[...JB_VC,...JB_CC],mel:[...JB_V,...JB_C],
+      bar(b,t,B){jbGroove(this.ch[b],t,B,b===7||b===15);if(b<8)for(let i=0;i<8;i++)I.jb(t+i*B/2,i%2?.01:.016);
+        melody(b<8?(m,tt)=>{I.pluck(m+12,tt,.07,.35,4200);I.box(m+12,tt,.1,.7)}:(m,tt,d)=>{I.box(m+12,tt,.15,1);I.brass(m+12,tt,Math.min(d*.9,.8),.045)},this.mel,b,t,B)}},
+    jbB:{name:"Remix B · Qui monte d'un ton",bpm:146,beats:4,bars:16,
+      ch:[...JB_CC,...JB_CC.map(c=>c.map(m=>m+2))],mel:[...JB_C,...JB_C.map(bar=>bar.map(([m,d])=>[m==null?m:m+2,d]))],
+      bar(b,t,B){jbGroove(this.ch[b],t,B,b===7||b===15);if(b>=8)for(let i=0;i<4;i++)I.clap(t+i*B,.035);
+        melody((m,tt,d)=>{I.marimba(m+12,tt,.16);I.brass(m+(b>=8?24:12),tt,Math.min(d*.9,.8),.04)},this.mel,b,t,B)}},
+    jbC:{name:"Remix C · Gros groove",bpm:142,beats:4,bars:8,ch:JB_CC,mel:JB_C,
+      bar(b,t,B){const c=this.ch[b];[0,1.75,2.5].forEach(x=>I.kick(t+x*B,.44));I.snare(t+2*B,.14);I.clap(t+2*B,.06);
+        for(let i=0;i<16;i++)I.hat(t+i*B/4,i%4===2?.03:.012);I.bass(c[0]-12,t,B*1.6,.26);I.bass(c[0]-12,t+2.5*B,B*1.3,.22);
+        I.stab(c.map(m=>m+12),t,.045);I.stab(c.map(m=>m+12),t+2.75*B,.03);for(let i=0;i<4;i++)I.jb(t+i*B+B/2,.014);
+        if(b===7)[3,3.25,3.5,3.75].forEach((x,i)=>I.snare(t+x*B,.05+i*.02));
+        melody((m,tt,d)=>{I.keys(m+12,tt,.08,d*B);I.box(m+12,tt,.13,.8);I.box(m+24,tt+.75*B,.035,.5)},this.mel,b,t,B)}},
+    jbD:{name:"Remix D · Grelots à fond",bpm:160,beats:4,bars:16,ch:[...JB_CC,...JB_CC],mel:[...JB_C,...JB_C],
+      bar(b,t,B){jbGroove(this.ch[b],t,B,b===7||b===15);for(let i=0;i<16;i++)I.jb(t+i*B/4,i%4?.008:.018);
+        melody(b<8?(m,tt,d)=>{I.box(m+12,tt,.15,1);I.box(m+24,tt,.05,.6)}:(m,tt,d)=>{I.box(m+24,tt,.12,.8);I.brass(m+12,tt,Math.min(d*.9,.8),.05)},this.mel,b,t,B)}},
     fantomes:{name:"Petits fantômes",bpm:104,beats:4,bars:8,
       ch:[[57,60,64],[53,57,60],[50,53,57],[52,56,59],[57,60,64],[53,57,60],[50,53,57],[52,56,59]],
       mel:[[[76,.5],[77,.5],[76,.5],[75,.5],[76,1],[72,1]],[[77,1],[76,.5],[74,.5],[72,1],[69,1]],[[74,.5],[77,.5],[81,1],[80,.5],[81,.5],[77,1]],[[76,2],[68,1],[71,1]],
