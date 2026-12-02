@@ -42,17 +42,29 @@ function outsideIt(){
   st+=`<path d="M40 112 L96 86 L130 98 L176 74 L226 100 L262 90 L318 104 L372 80 L420 98 L470 84 L530 104 L600 92 V140 H40Z" fill="url(#vi-mt)"/>`
     +`<path d="M176 74 L166 84 L176 83 L182 89 L188 82 L196 85Z M372 80 L362 90 L372 89 L378 95 L384 88 L392 91Z" fill="#fff" opacity=".8"/>`;
   st+=vwMist(94,40,.7,"vi-mist");
-  // la colline lointaine et son village perché (à gauche) : rempart, maisons serrées, dôme et campanile, cyprès
-  // colline large à sommet plat : le village est posé dessus, il ne flotte plus au-dessus des montagnes (02/12/2026, Joffray)
-  // puis sans socle : les maisons descendent derrière la colline de devant, qui cache leur pied
-  st+=`<path d="M24 142 C52 118 76 110 102 109 L186 110 C214 112 240 118 262 128 V150 H24Z" fill="url(#vi-h0)"/>`;
-  st+=`<g transform="translate(0 15)">`;
-  {const hs=[[112,98,12,10,"#f1d9b4"],[124,94,10,13,"#f4c9a0"],[136,92,12,11,"#fbe3bc"],[150,93,10,12,"#f0caa6"],[162,95,12,10,"#f6dcb6"],[174,98,10,9,"#efc7a0"],[118,103,12,8,"#f4d2ac"],[168,103,12,8,"#fbe0b8"]];
-    st+=hs.map(([x,y,w,h,c])=>`<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h+30}" fill="${c}" ${l(1.1)}/><path d="M${x-w/2-1.5} ${y-h} L${x} ${y-h-4} L${x+w/2+1.5} ${y-h}Z" fill="#d9774e" ${l(1.1)}/><rect x="${x-1.6}" y="${y-h+3}" width="3.2" height="3.6" rx="1" fill="#8a6a54" opacity=".6"/>`).join("");
-    st+=`<rect x="141" y="66" width="8" height="26" fill="#f4dcb6" ${l(1.1)}/><path d="M140 66 L145 59 L150 66Z" fill="#d9774e" ${l(1.1)}/><rect x="143" y="70" width="4" height="4" rx="1.6" fill="#8a6a54" opacity=".6"/>`
-      +`<path d="M152 86 Q152 74 162 74 Q172 74 172 86Z" fill="#d97a52" ${l(1.1)}/><path d="M162 74 V70" ${l(1.1)}/><path d="M156 84 Q157 77 162 76 M168 84 Q167 77 162 76" stroke="#b85e3e" stroke-width=".8" fill="none"/><rect x="151" y="85" width="22" height="30" fill="#fbe3bc" ${l(1.1)}/>`;
-    st+=[[98,118,.34],[106,116,.3],[190,118,.32],[198,120,.3]].map(([x,y,k])=>vwPut(x,y,k,itCypress(0,0))).join("")}
-  st+=`</g>`;
+  // le petit village perché (refait le 02/12/2026, Joffray : il « flottait », puis « on dirait des grandes tours ») : une colline
+  // ronde, et chaque maison posée sur la pente (yH donne le sol sous elle) : murs bas, toits de tuiles presque plats qui
+  // débordent, volets verts, un campanile, une petite église à rosace, des cyprès et un chemin blanc qui monte
+  {const yH=x=>104+44*((x-160)/88)**2;
+    let pts="";for(let x=70;x<=250;x+=5)pts+=` L${x} ${vwF(yH(x))}`;
+    st+=`<path d="M70 152${pts} L250 152Z" fill="url(#vi-h0)" ${l(1.4)}/>`;
+    st+=`<path d="M128 150 Q146 140 136 132 Q126 124 142 118 Q152 114 150 108" fill="none" stroke="#f6ead2" stroke-width="3" stroke-linecap="round"/>`;
+    st+=[[96,.3],[104,.34],[214,.32],[222,.28],[232,.26]].map(([x,k])=>vwPut(x,yH(x)+2,k,itCypress(0,0))).join("");
+    const house=(x,w,h,c,dy,sh)=>{const y=yH(x)+dy;
+      return `<rect x="${vwF(x-w/2)}" y="${vwF(y-h)}" width="${w}" height="${vwF(h+3)}" fill="${c}" ${l(1)}/>`
+        +`<path d="M${vwF(x-w/2-1.6)} ${vwF(y-h+.4)} L${vwF(x-w/2+1)} ${vwF(y-h-3)} H${vwF(x+w/2-1)} L${vwF(x+w/2+1.6)} ${vwF(y-h+.4)}Z" fill="#d9774e" ${l(1)}/>`
+        +`<path d="M${vwF(x-w/2)} ${vwF(y-h+1.4)} H${vwF(x+w/2)}" stroke="#b85e3e" stroke-width=".7"/>`
+        +(sh?`<rect x="${vwF(x-1.6)}" y="${vwF(y-h+3.4)}" width="3.2" height="3.4" fill="#7fa05a" stroke="#5b4250" stroke-width=".5"/>`:`<rect x="${vwF(x-1.4)}" y="${vwF(y-h+3.6)}" width="2.8" height="3.2" rx="1.2" fill="#8a6a54" opacity=".65"/>`)};
+    // du haut vers le bas : ce qui est plus bas sur la pente passe devant
+    const hs=[[136,12,8,"#f4d2ac",0,1],[184,12,8,"#f6dcb6",0,0],[124,11,7,"#fbe3bc",1,0],[196,11,7,"#efc7a0",1,1],
+      [146,11,7,"#f0caa6",5,0],[174,12,7,"#fbe0b8",5,1],[112,10,6,"#f4c9a0",2,1],[208,10,6,"#f1d9b4",2,0],
+      [132,12,7,"#f6dcb6",11,1],[160,13,7,"#f4d2ac",9,0],[188,12,7,"#f0caa6",11,1],[118,10,6,"#fbe3bc",10,0],[202,10,6,"#f4c9a0",10,1]];
+    // le campanile et l'église, en haut du village
+    const cy=yH(152);
+    st+=`<rect x="149" y="${vwF(cy-24)}" width="7" height="25" fill="#f4dcb6" ${l(1)}/><path d="M148 ${vwF(cy-24)} L152.5 ${vwF(cy-30)} L157 ${vwF(cy-24)}Z" fill="#d9774e" ${l(1)}/><path d="M150.6 ${vwF(cy-20)} v-2.4 a1.9 1.9 0 0 1 3.8 0 v2.4" fill="#8a6a54" opacity=".6"/>`;
+    const ey=yH(166);
+    st+=`<rect x="158" y="${vwF(ey-12)}" width="16" height="13" fill="#fbe8c6" ${l(1)}/><path d="M156.6 ${vwF(ey-12)} L166 ${vwF(ey-18)} L175.4 ${vwF(ey-12)}Z" fill="#fbe8c6" ${l(1)}/><path d="M156 ${vwF(ey-11.6)} L166 ${vwF(ey-18.6)} L176 ${vwF(ey-11.6)}" fill="none" stroke="#d9774e" stroke-width="1.6"/><circle cx="166" cy="${vwF(ey-9)}" r="2" fill="#f2c45a" stroke="#5b4250" stroke-width=".6"/><path d="M164 ${vwF(ey+1)} v-4 a2 2 0 0 1 4 0 v4" fill="#8a6a54" opacity=".7"/>`;
+    st+=hs.sort((p,q)=>(yH(p[0])+p[4])-(yH(q[0])+q[4])).map(h=>house(...h)).join("");}
   // la tour qui penche, au milieu des champs (entre deux montants) : six étages d'arcades, le clocher
   {const tx=246,ty=156;let t=`<g transform="rotate(5 ${tx} ${ty})"><ellipse cx="${tx}" cy="${ty+1}" rx="16" ry="3" fill="#000" opacity=".1"/>`;
     for(let i=0;i<6;i++){const y=ty-(i+1)*12,w=i===0?24:22;t+=`<rect x="${tx-w/2}" y="${y}" width="${w}" height="12" fill="url(#vi-stone)" ${l(1.3)}/>`+Array.from({length:5},(_,j)=>`<path d="M${vwF(tx-w/2+2.6+j*(w-5)/4)} ${y+11} v-6 a1.3 1.3 0 0 1 2.6 0 v6" fill="#d8c7a6" stroke="#b9a483" stroke-width=".7"/>`).join("")+`<path d="M${tx-w/2-1.5} ${y} H${tx+w/2+1.5}" ${l(1.6)}/>`}

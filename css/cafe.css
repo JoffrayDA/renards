@@ -724,6 +724,13 @@ button.home{padding:0;cursor:pointer}
 @keyframes fr-pop{to{transform:translateX(-50%) scale(1)}}
 .fr-bat{animation:fr-bat 2.4s ease-in-out infinite alternate}
 .fr-fog{animation:fr-fog 7s ease-in-out infinite alternate}
+.fr-flyer{position:absolute;left:14%;top:4%;width:17%;transform:scale(0);animation:fr-pop2 .6s cubic-bezier(.3,1.6,.5,1) both}
+.fr-flyer>div{animation:fr-hover 2.6s ease-in-out infinite}
+.fr-flyer svg{display:block;width:100%}
+@keyframes fr-pop2{to{transform:scale(1)}}
+@keyframes fr-hover{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(14%,-12%) rotate(6deg)}}
+.fr-rays{animation:fr-rays 40s linear infinite}
+@keyframes fr-rays{to{transform:rotate(360deg)}}
 @keyframes fr-fog{to{transform:translateX(-30px)}}
 @keyframes fr-bat{to{transform:translate(-18px,8px)}}
 .fr-snow{animation:fr-snow 4s linear infinite}

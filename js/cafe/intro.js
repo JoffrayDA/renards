@@ -28,7 +28,11 @@ function frIntro(done){
 
   // 0. la façade du café, le matin
   const front=(()=>{const r=rng(9);
-    let s=`<defs><linearGradient id="ff-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93cdef"/><stop offset=".65" stop-color="#d6eef6"/><stop offset="1" stop-color="#fdebd3"/></linearGradient>
+    let s=`<defs><linearGradient id="ff-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fbbea"/><stop offset=".45" stop-color="#a9dcf3"/><stop offset=".8" stop-color="#e3f3f4"/><stop offset="1" stop-color="#fde6cc"/></linearGradient>
+      <linearGradient id="ff-hl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6c4"/><stop offset="1" stop-color="#b3d4a8"/></linearGradient>
+      <linearGradient id="ff-hl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d48e"/><stop offset="1" stop-color="#86bd72"/></linearGradient>
+      <linearGradient id="ff-trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a6a48"/><stop offset="1" stop-color="#74492e"/></linearGradient>
+      <radialGradient id="ff-tr2" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#b8e29a"/><stop offset=".6" stop-color="#7fbc68"/><stop offset="1" stop-color="#5a9650"/></radialGradient>
       <linearGradient id="ff-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ea"/><stop offset="1" stop-color="#f1d9bd"/></linearGradient>
       <linearGradient id="ff-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee8c72"/><stop offset="1" stop-color="#c95f52"/></linearGradient>
       <linearGradient id="ff-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset="1" stop-color="#f7bc6c"/></linearGradient>
@@ -37,13 +41,30 @@ function frIntro(done){
       <radialGradient id="ff-sun"><stop offset="0" stop-color="#fff6cf"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient>
       <radialGradient id="ff-tree" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a6d68c"/><stop offset="1" stop-color="#5f9a5a"/></radialGradient></defs>
       <rect width="400" height="480" fill="url(#ff-sky)"/><circle cx="338" cy="62" r="70" fill="url(#ff-sun)"/><circle cx="338" cy="62" r="20" fill="#fff6d0" ${L(2)}/>`;
-    const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#fff" ${L(2)}><path d="M-34 8 Q-38 -6 -22 -8 Q-18 -24 0 -20 Q14 -30 26 -14 Q42 -14 38 8Z"/></g>`;
-    s+=`<g class="fr-cloud">${cloud(70,60,1)}${cloud(250,34,.7)}</g>`;
-    // arbres de chaque côté, derrière la maison
-    [[18,300,58],[384,290,62],[352,330,40]].forEach(([x,y,R])=>s+=`<path d="M${x-5} ${y+R*.6} V${y+R+90}" stroke="#8a5a3a" stroke-width="12"/><circle cx="${x}" cy="${y}" r="${R}" fill="url(#ff-tree)" ${L(2.2)}/><path d="M${x-R*.5} ${y-R*.3} q${R*.2} ${-R*.25} ${R*.45} ${-R*.2}" fill="none" stroke="#c8ebb0" stroke-width="3" stroke-linecap="round"/>`);
+    // le soleil et ses rayons qui tournent doucement, des nuages moelleux ombrés dessous, des oiseaux
+    s+=`<g class="fr-rays" style="transform-origin:338px 62px">${Array.from({length:12},(_,i)=>`<path d="M338 62 L${f1(338+Math.cos(i*Math.PI/6-.06)*110)} ${f1(62+Math.sin(i*Math.PI/6-.06)*110)} L${f1(338+Math.cos(i*Math.PI/6+.06)*110)} ${f1(62+Math.sin(i*Math.PI/6+.06)*110)}Z" fill="#fff8d8" opacity=".22"/>`).join("")}</g>`;
+    const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-40 10 Q-46 -6 -28 -8 Q-26 -26 -6 -22 Q6 -36 24 -22 Q44 -26 44 -6 Q56 -2 50 10Z" fill="#fff" ${L(2)}/><path d="M-38 8 Q-10 14 48 8 Q40 2 30 6 Q10 0 -10 6 Q-26 2 -38 8Z" fill="#dcebf7"/><circle cx="-16" cy="-12" r="4" fill="#fff" opacity=".9"/></g>`;
+    s+=`<g class="fr-cloud">${cloud(66,58,1)}${cloud(232,30,.62)}</g>`;
+    s+=[[120,110,1],[140,100,.8],[260,96,.7]].map(([x,y,k])=>`<path d="M${x-6*k} ${y} q${3*k} ${-4*k} ${6*k} 0 q${3*k} ${-4*k} ${6*k} 0" fill="none" stroke="${I}" stroke-width="1.6" stroke-linecap="round"/>`).join("");
+    // deux collines au loin, des arbres ronds et une petite maison dessus
+    s+=`<path d="M-10 330 Q60 270 150 292 Q230 310 300 276 Q360 250 410 286 V480 H-10Z" fill="url(#ff-hl1)"/>`;
+    s+=[[30,300],[52,292],[300,282],[326,276],[384,280]].map(([x,y])=>`<path d="M${x} ${y+10} V${y}" stroke="#8fae84" stroke-width="2"/><circle cx="${x}" cy="${y-4}" r="7" fill="#9cc78e"/>`).join("");
+    s+=`<path d="M-10 360 Q80 318 170 340 Q260 362 330 332 Q380 314 410 330 V480 H-10Z" fill="url(#ff-hl2)"/>`;
+    // arbres de chaque côté, derrière la maison : feuillage en grappes ombrées, reflets, quelques fleurs
+    const tree=(x,y,R,fl)=>{let t=`<path d="M${x-7} ${y+R+110} Q${x-4} ${y+R*.4} ${x} ${y} L${x+6} ${y} Q${x+4} ${y+R*.4} ${x+7} ${y+R+110}Z" fill="url(#ff-trunk)" ${L(2)}/><path d="M${x} ${y+R*.5} Q${x+R*.4} ${y+R*.2} ${x+R*.5} ${y-R*.1}" fill="none" stroke="#74492e" stroke-width="4" stroke-linecap="round"/>`;
+      const bl=[[-.55,.15,.6],[.55,.12,.62],[0,-.35,.72],[-.3,.45,.55],[.32,.45,.55],[0,.15,.75]];
+      t+=bl.map(([a,b,k])=>`<circle cx="${f1(x+a*R)}" cy="${f1(y+b*R)}" r="${f1(k*R)}" fill="url(#ff-tr2)" ${L(2.2)}/>`).join("");
+      t+=bl.map(([a,b,k])=>`<circle cx="${f1(x+a*R)}" cy="${f1(y+b*R)}" r="${f1(k*R-1.2)}" fill="url(#ff-tr2)"/>`).join("");
+      t+=[[-.4,-.4],[.2,-.7],[.5,-.1]].map(([a,b])=>`<path d="M${f1(x+a*R-6)} ${f1(y+b*R)} q5 -5 11 -3" fill="none" stroke="#e2f5cc" stroke-width="2.6" stroke-linecap="round"/>`).join("");
+      if(fl)t+=[[-.5,.3],[.1,-.2],[.45,.4],[-.15,.6],[.6,-.15],[-.6,-.1]].map(([a,b])=>`<circle cx="${f1(x+a*R)}" cy="${f1(y+b*R)}" r="3.2" fill="${fl}" stroke="${I}" stroke-width="1"/>`).join("");
+      return t};
+    s+=tree(14,290,50,"#f6a5b4")+tree(390,282,52,"#fff0a8")+tree(350,330,32,"");
     // cheminée, puis le toit à deux pentes et le pignon à colombages
     s+=`<rect x="270" y="58" width="30" height="70" fill="#d9a184" ${L()}/><rect x="264" y="52" width="42" height="12" rx="3" fill="#c98a6e" ${L()}/>`;
+    // le mur monte jusque sous le toit : avant, le ciel passait entre le pignon et le mur (02/12/2026, Joffray : « un grand trait bleu »)
+    s+=`<path d="M48 192 V166 L200 50 L352 166 V192Z" fill="url(#ff-wall)"/>`;
     s+=`<path d="M64 168 L200 64 L336 168Z" fill="url(#ff-wall)" ${L()}/>`;
+    s+=`<path d="M42 186 L200 62 L358 186 L352 192 L200 70 L48 192Z" fill="#3d2a35" opacity=".1"/>`;
     s+=`<path d="M130 116 V168 M270 116 V168 M200 64 V96 M98 142 L130 116 M302 142 L270 116" stroke="#8a5a3a" stroke-width="6" stroke-linecap="round"/>`;
     s+=`<circle cx="200" cy="124" r="22" fill="url(#ff-glass)" ${L(2.6)}/><path d="M200 102 V146 M178 124 H222" stroke="#8a5a3a" stroke-width="4"/><circle cx="200" cy="124" r="22" fill="none" stroke="#8a5a3a" stroke-width="5"/>`;
     s+=`<path d="M22 182 L200 36 L378 182 L358 186 L200 62 L42 186Z" fill="url(#ff-roof)" ${L(2.8)}/>`;
@@ -53,11 +74,18 @@ function frIntro(done){
     s+=`<rect x="48" y="184" width="304" height="242" fill="url(#ff-wall)" ${L()}/>`;
     s+=`<path d="M48 190 H352" stroke="#8a5a3a" stroke-width="10"/><path d="M54 190 V400 M346 190 V400" stroke="#8a5a3a" stroke-width="9"/>`;
     s+=`<rect x="48" y="398" width="304" height="28" fill="#d9cbb8" ${L()}/>`+[56,92,128,248,284,320].map((x,i)=>`<rect x="${x}" y="${i%2?404:402}" width="30" height="${i%2?16:18}" rx="6" fill="#e9ddcc" stroke="#b7a690" stroke-width="1.6"/>`).join("");
+    // des roses grimpantes le long du poteau de droite
+    s+=`<path d="M348 398 Q340 370 350 344 Q358 318 346 292 Q338 270 350 246 Q356 232 348 214" fill="none" stroke="#5f9a54" stroke-width="2.4" stroke-linecap="round"/>`
+      +[[342,380],[354,356],[344,330],[356,306],[342,282],[354,258],[346,232]].map(([x,y],i)=>`<path d="M${x} ${y} q${i%2?6:-6} -4 ${i%2?10:-10} 2 q${i%2?-6:6} 4 ${i%2?-10:10} -2Z" fill="#7fbc68" stroke="${I}" stroke-width="1"/><circle cx="${x+(i%2?-4:4)}" cy="${y-6}" r="4.2" fill="${i%3?"#f47f9a":"#fff"}" stroke="${I}" stroke-width="1.2"/><circle cx="${x+(i%2?-4:4)}" cy="${y-6}" r="1.5" fill="${i%3?"#d2546e":"#f7d77a"}"/>`).join("");
     // l'enseigne en bois, suspendue à la poutre
     s+=`<path d="M120 194 V206 M280 194 V206" stroke="${I}" stroke-width="2"/><rect x="98" y="204" width="204" height="44" rx="12" fill="#8a5a3a" ${L(2.6)}/><rect x="104" y="209" width="192" height="34" rx="9" fill="#fff3df" stroke="#d9b48a" stroke-width="2"/>
       <text x="200" y="233" text-anchor="middle" font-family="Mochiy Pop One,sans-serif" font-size="19" fill="#5b4250">Café Frimousse</text>`;
     // les vitrines, leurs stores rayés et leurs jardinières ; dedans, un gâteau et des tasses
     const win=(x)=>{let w=`<rect x="${x}" y="276" width="82" height="80" rx="6" fill="url(#ff-glass)" ${L(2.6)}/>`;
+      // dedans : le mur du fond, une étagère à bocaux et à tasses, une suspension qui luit
+      w+=`<rect x="${x+3}" y="279" width="76" height="22" rx="3" fill="#f5c98c" opacity=".55"/><path d="M${x+4} 300 H${x+78}" stroke="#a9785a" stroke-width="2.4"/>`
+        +[[10,"#f6a5b4"],[20,"#a9d68f"],[30,"#f7d77a"],[52,"#9ec3ef"],[62,"#f6a5b4"],[72,"#c9a8ec"]].map(([dx,c],i)=>i%3===1?`<path d="M${x+dx-4} 293 H${x+dx+4} Q${x+dx+4} 299 ${x+dx} 299 Q${x+dx-4} 299 ${x+dx-4} 293Z" fill="#fff" stroke="${I}" stroke-width="1"/>`:`<rect x="${x+dx-3.4}" y="290" width="6.8" height="9" rx="2" fill="${c}" stroke="${I}" stroke-width="1"/><rect x="${x+dx-3}" y="288" width="6" height="2.6" rx="1" fill="#d9a184" stroke="${I}" stroke-width=".8"/>`).join("")
+        +`<path d="M${x+(x<200?64:18)} 276 V286" stroke="${I}" stroke-width="1.2"/><circle cx="${x+(x<200?64:18)}" cy="292" r="9" fill="#fff4c0" opacity=".55"/><path d="M${x+(x<200?58:12)} 291 Q${x+(x<200?64:18)} 282 ${x+(x<200?70:24)} 291Z" fill="#f2c45a" stroke="${I}" stroke-width="1.2"/>`;
       w+=x<200?`<ellipse cx="${x+41}" cy="340" rx="22" ry="4" fill="#fff" ${L(1.6)}/><rect x="${x+39}" y="326" width="4" height="12" fill="#fff" ${L(1.4)}/><path d="M${x+22} 326 Q${x+22} 306 ${x+41} 304 Q${x+60} 306 ${x+60} 326Z" fill="#f6a5c8" ${L(1.8)}/><path d="M${x+24} 314 q8 6 17 0 q9 6 17 0" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="${x+41}" cy="301" r="4" fill="#e2445e" ${L(1.4)}/>`
         :[18,41,64].map((d,i)=>`<path d="M${x+d-8} 326 H${x+d+8} Q${x+d+8} 340 ${x+d} 340 Q${x+d-8} 340 ${x+d-8} 326Z" fill="${["#fff","#9ec3ef","#fff"][i]}" ${L(1.6)}/><path d="M${x+d-3} 320 q-2 -4 0 -8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`).join("");
       w+=`<path d="M${x+41} 276 V356 M${x} 312 H${x+82}" stroke="#8a5a3a" stroke-width="4" opacity=".85"/><path d="M${x+8} 284 L${x+30} 284 L${x+8} 306Z" fill="#fff" opacity=".45"/>`;
@@ -78,15 +106,15 @@ function frIntro(done){
     for(let y=432;y<480;y+=12)for(let x=(y/12%2)*14-10;x<410;x+=28)s+=`<rect x="${x}" y="${y}" width="24" height="9" rx="4" fill="#f4e8d6" stroke="#cdb898" stroke-width="1.2"/>`;
     [[28,450,"#f47f9a"],[372,450,"#c9a8ec"]].forEach(([x,y,c])=>s+=`<path d="M${x-16} ${y-20} H${x+16} L${x+12} ${y+6} H${x-12}Z" fill="#d9915a" ${L(2.2)}/><circle cx="${x}" cy="${y-34}" r="18" fill="url(#ff-tree)" ${L(2)}/>`+[[-8,-40],[6,-46],[9,-30],[-6,-26]].map(([dx,dy])=>`<circle cx="${x+dx}" cy="${y+dy}" r="4.4" fill="${c}" ${L(1.2)}/>`).join(""));
     // la petite terrasse à gauche de la porte (02/12/2026, Joffray : « ça fait un peu vide ») : table ronde à nappe festonnée,
-    // deux chaises de bistrot, une tasse qui fume, une part de gâteau et une fleur
+    // deux chaises de bistrot vues de côté (dossier rembourré entier), une tasse qui fume, une part de gâteau et une fleur
     s+=`<g transform="translate(102 472) scale(1.15) translate(-102 -472)">`;
-    {const tx=102,chair=x=>`<path d="M${x-7} 448 L${x-9} 466 M${x+7} 448 L${x+9} 466" stroke="#6b4a3a" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M${x-11} 447 V421 Q${x-11} 403 ${x} 403 Q${x+11} 403 ${x+11} 421 V447" fill="#fff3e6" fill-opacity=".35" stroke="#8a5a3a" stroke-width="3.4" stroke-linejoin="round"/>
-        <path d="M${x-11} 431 H${x+11}" stroke="#8a5a3a" stroke-width="2.2"/><path d="M${x} 423 c-1.6 -3 -6 -2 -5 1.4 c.6 2 3.2 3.6 5 4.8 c1.8 -1.2 4.4 -2.8 5 -4.8 c1 -3.4 -3.4 -4.4 -5 -1.4Z" fill="#f47f9a" stroke="${I}" stroke-width="1"/>
-        <ellipse cx="${x}" cy="461" rx="11" ry="2.4" fill="none" stroke="#8a5a3a" stroke-width="2"/>
-        <path d="M${x-11} 449 L${x-13} 471 M${x+11} 449 L${x+13} 471" stroke="#8a5a3a" stroke-width="3.2" stroke-linecap="round"/>
-        <ellipse cx="${x}" cy="448" rx="14" ry="5" fill="#f6a5b4" ${L(2)}/><ellipse cx="${x}" cy="446.4" rx="9.6" ry="2.4" fill="#ffd0da"/>`;
-      s+=`<ellipse cx="${tx}" cy="472" rx="50" ry="6" fill="#3d2a35" opacity=".12"/>`+chair(tx-36)+chair(tx+36);
+    {const tx=102,chair=(x,d)=>{const bx=x-11*d,fx=x+11*d;
+        return `<path d="M${bx} 449 L${bx-2*d} 471 M${fx} 449 L${fx+2*d} 471" stroke="#8a5a3a" stroke-width="3.2" stroke-linecap="round"/><path d="M${bx-1*d} 462 H${fx+1*d}" stroke="#8a5a3a" stroke-width="2"/>
+        <path d="M${bx} 449 Q${bx-3*d} 428 ${bx-4*d} 404 Q${bx+4*d} 397 ${bx+6*d} 409 Q${bx+5*d} 428 ${bx+2*d} 446Z" fill="#f6a5b4" stroke="#8a5a3a" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M${bx+1*d} 412 Q${bx+2.6*d} 424 ${bx+1*d} 436" fill="none" stroke="#ffd0da" stroke-width="2" stroke-linecap="round"/><circle cx="${bx+1.4*d}" cy="425" r="1.4" fill="#e07890"/>
+        <path d="M${bx-1*d} 449 H${fx+1*d}" stroke="#8a5a3a" stroke-width="3.4" stroke-linecap="round"/>
+        <rect x="${x-13}" y="441" width="26" height="7" rx="3.5" fill="#f6a5b4" ${L(2)}/><path d="M${x-8} 443.6 H${x+8}" stroke="#ffd0da" stroke-width="1.8" stroke-linecap="round"/>`};
+      s+=`<ellipse cx="${tx}" cy="472" rx="50" ry="6" fill="#3d2a35" opacity=".12"/>`+chair(tx-36,1)+chair(tx+36,-1);
       s+=`<path d="M${tx} 436 V468" stroke="#6b4a3a" stroke-width="4"/><ellipse cx="${tx}" cy="470" rx="13" ry="3.4" fill="#6b4a3a" ${L(1.8)}/>`;
       s+=`<path d="M${tx-29} 428 Q${tx} 420 ${tx+29} 428 L${tx+29} 436 ${Array.from({length:6},(_,i)=>`Q${f1(tx+29-i*9.67-4.8)} 444 ${f1(tx+29-(i+1)*9.67)} 436`).join(" ")}Z" fill="#fff" ${L(2.2)}/>`
         +Array.from({length:5},(_,i)=>`<circle cx="${f1(tx-20+i*10)}" cy="${432+(i%2)*3}" r="2" fill="#f47f9a"/>`).join("")
@@ -123,10 +151,13 @@ function frIntro(done){
     <div class="fr-me">${fox("roussette")}</div></div>`;
 
   // 2. les cartes postales des quartiers
-  const post=(f,name,host,t)=>{let o;try{o=f()}catch(e){return ""}
-    return `<div class="fr-post" style="animation-delay:${sec(t)}"><svg viewBox="60 0 480 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pre(`<defs>${o.defs}</defs>${o.st}${o.an}`)}</svg>
+  // dans le jeu, la guirlande de Kyoto tient aux montants de la vitre ; sur la carte postale, deux poteaux rouges la portent
+  // (02/12/2026, Joffray : elle « flotte dans le ciel »)
+  const KY_POLES=[406,518].map(x=>`<rect x="${x-3}" y="24" width="6" height="168" rx="2" fill="#d2483a" stroke="${I}" stroke-width="1.6"/><rect x="${x-5}" y="20" width="10" height="6" rx="2" fill="#3a3030" stroke="${I}" stroke-width="1.4"/><rect x="${x-4.4}" y="176" width="8.8" height="16" rx="2" fill="#3a3030" stroke="${I}" stroke-width="1.4"/>`).join("");
+  const post=(f,name,host,t,add="")=>{let o;try{o=f()}catch(e){return ""}
+    return `<div class="fr-post" style="animation-delay:${sec(t)}"><svg viewBox="60 0 480 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pre(`<defs>${o.defs}</defs>${o.st}${o.an}`)}${add}</svg>
       <em>${name}</em><div class="fr-host">${fox(host)}</div></div>`};
-  const posts=post(outsideIt,"Petite Italie","lorenzo",T[2]+.2)+post(outsidePa,"Paris","anatole",T[2]+1)+post(outsideKy,"Kyoto","yuzu",T[2]+1.8);
+  const posts=post(outsideIt,"Petite Italie","lorenzo",T[2]+.2)+post(outsidePa,"Paris","anatole",T[2]+1)+post(outsideKy,"Kyoto","yuzu",T[2]+1.8,KY_POLES);
 
   // 3. les fêtes : la Nuit des citrouilles, puis Noël, chacune avec ses invités
   const R=rng(7);
@@ -178,9 +209,11 @@ function frIntro(done){
   const xmSVG=(()=>{let o;try{o=outsideNoel()}catch(e){return ""}
     return `<svg viewBox="96 6 408 204" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pre(`<defs>${o.defs}</defs>${o.st}${o.an}`)}</svg>`})();
   // le nom de la fête est au-dessus de sa tuile, pas dans l'image (02/12/2026, Joffray : « ça prend de la place »)
-  const fete=(svg,name,ids,t)=>`<div class="fr-fw" style="animation-delay:${sec(t)}"><em>${name}</em><div class="fr-fete">${svg}
-    ${(k=>k.map((id,i)=>{const sp=k.length>3?17.5:22,w=k.length>3?16:19;return `<div class="fr-ff" style="left:${f1(50+(i-(k.length-1)/2)*sp)}%;width:${w}%;animation-delay:${sec(t+.5+i*.15)}">${fox(id)}</div>`}).join(""))(ids.filter(id=>FOX[id]))}</div></div>`;
-  const fetes=fete(hwSVG,"Halloween",["feufollet","mirabelle","paille"],T[3]+.2)+fete(xmSVG,"Noël",["ramure","grelot","barbeneige","paillette","guimauve"],T[3]+1.9);
+  const fete=(svg,name,ids,fly,t)=>`<div class="fr-fw" style="animation-delay:${sec(t)}"><em>${name}</em><div class="fr-fete">${svg}
+    ${FOX[fly]?`<div class="fr-flyer" style="animation-delay:${sec(t+.4)}"><div>${fox(fly)}</div></div>`:""}
+    ${(k=>k.map((id,i)=>`<div class="fr-ff" style="left:${f1(50+(i-(k.length-1)/2)*24)}%;animation-delay:${sec(t+.5+i*.15)}">${fox(id)}</div>`).join(""))(ids.filter(id=>FOX[id]))}</div></div>`;
+  // un invité vole dans le ciel de chaque fête (02/12/2026, Joffray) : Feu Follet en fantôme, Ramure en renne du traîneau
+  const fetes=fete(hwSVG,"Halloween",["croquignol","osselet","paille"],"feufollet",T[3]+.2)+fete(xmSVG,"Noël",["barbeneige","paillette"],"ramure",T[3]+1.9);
 
   // 4. le refuge, le soir : ciel du couchant, forêt sur trois rangées dans la brume, maison en rondins, mare, lanternes, lucioles
   const g=rng(5),R4=T[4];
