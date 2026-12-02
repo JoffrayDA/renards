@@ -104,7 +104,8 @@ def own_it(day):
     return own
 
 
-# 01/12/2026 (Joffray : « la nuit 1 est beaucoup trop simple », « j'ai toutes les améliorations direct ») : départ au jour 5, et aucune amélioration
+# 01/12/2026 (Joffray : « la nuit 1 est beaucoup trop simple », « j'ai toutes les améliorations direct ») : départ au jour 5 ;
+# depuis le 02/12/2026, l'équipement de l'atelier de Noël prévu à chaque nuit (NOEL_KIT, noelnuits.js)
 NOEL_BASES = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 26, 28, 30, 32, 34, 37, 40]
 CALIB = "--calibrer" in sys.argv
 STARS = "--etoiles" in sys.argv
@@ -232,10 +233,16 @@ with sync_playwright() as p:
         print("const GOALS=[" + ",".join(map(str, goals)) + "];")
         browser.close(); sys.exit()
     if NOEL:
+        NOEL_KIT = [tuple(x) for x in page.evaluate("() => NOEL_KIT")]
+        NOEL_UP = page.evaluate("() => NOEL_UP")
+        su = cost = 0
         # Nuits de Noël : 24 nuits sur le rythme de jours de référence de plus en plus loin (graines 60 à 79), même règle que --nuits
         out = []
         for n, base in enumerate(NOEL_BASES, 1):
-            noel_own = {k: 1 for k, d in RECIPES.items() if d < base}  # les recettes seulement, sans équipement
+            noel_own = {k: 1 for k, d in RECIPES.items() if d < base}  # les recettes, et l'équipement de l'atelier prévu à cette nuit (NOEL_KIT)
+            for kk, lvl, nd in NOEL_KIT:
+                if nd <= n:
+                    noel_own[kk] = max(noel_own.get(kk, 0), lvl)
             ref = page.evaluate(BOT, [base, noel_own, PERFECT, None])[0]
             best = None
             for k in range(60, 80):
@@ -247,7 +254,14 @@ with sync_playwright() as p:
             _, k, e, g = best
             goal = round(min(e / STAR3, g / PASS))
             out.append(f"{{base:{base},seed:{k},goal:{goal}}}")
-            print(f"nuit {n} (jour {base}) : référence {ref}, graine {k} -> parfait {e}, bon {g}, objectif {goal}", file=sys.stderr, flush=True)
+            # sucres d'orge du bon joueur au premier passage (2 par étoile, +5 à ★★★) face au prix des achats prévus (NOEL_UP),
+            # et le bon joueur sans aucun achat : il doit galérer (02/12/2026, Joffray : « il faut qu'il y ait de la difficulté »)
+            st = 3 if g >= goal * 1.7 else 2 if g >= goal * 1.35 else 1 if g >= goal else 0
+            su += 2 * st + (5 if st == 3 else 0)
+            cost += sum(NOEL_UP[kk][lvl - 1] for kk, lvl, nd in NOEL_KIT if nd == n)
+            bare = {kk: 1 for kk, d in RECIPES.items() if d < base}
+            g0 = page.evaluate(BOT, [base, bare, GOOD, k])[0]
+            print(f"nuit {n} (jour {base}) : référence {ref}, graine {k} -> parfait {e}, bon {g} ({'★' * st}), bon sans achat {g0} ({g0 / goal:.2f}), objectif {goal} ; sucres gagnés {su}, kit {cost}", file=sys.stderr, flush=True)
         print("const NOEL_NIGHTS=[" + ",".join(out) + "];")
         browser.close(); sys.exit()
     if NUITS:

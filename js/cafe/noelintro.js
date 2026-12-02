@@ -23,9 +23,11 @@ function noelIntro(done){
   let gifts="";
   for(let i=0;i<16;i++)gifts+=`<div class="hi-candy ni-gift" style="left:${f2(4+r()*88)}%;width:${f2(6+r()*4)}vmin;animation-delay:${f2(6+r()*.9)}s;--rot:${Math.round(r()*540-270)}deg">${i%3?gift(["#e0505a","#7fb06a","#9ec3ef","#c9a8ec"][i%4],["#f2c45a","#fffaf2"][i%2]):sucreSVG}</div>`;
 
-  // le traîneau : patins dorés à volute, caisse rouge à filets d'or, hotte de cadeaux, rênes jusqu'à Ramure
+  // le traîneau : patins dorés à volute, caisse rouge à filets d'or, hotte de cadeaux, rênes jusqu'à Ramure ;
+  // Barbe-Neige est dessiné avant la caisse, assis dedans (02/12/2026, Joffray : il était « clairement en dehors, devant »)
   const sleigh=`<div class="ni-sleigh"><div class="ni-sl-in">
     <div class="ni-sl-fox ni-ram">${foxSVG(FOX.ramure,{pose:"walk",frame:1})}</div>
+    <div class="ni-sl-fox ni-bn">${foxSVG(FOX.barbeneige,{pose:"happy"})}</div>
     <svg class="ni-sl-body" viewBox="0 0 140 76" overflow="visible" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round">
       <path d="M20 34 Q4 36 -14 46" fill="none" stroke="${I}" stroke-width="3.4"/><path d="M20 34 Q4 36 -14 46" fill="none" stroke="#c0453f" stroke-width="1.6"/>
       <path d="M38 50 V64 M104 50 V64" stroke="${I}" stroke-width="5"/><path d="M38 50 V64 M104 50 V64" stroke="#e0b040" stroke-width="2.4"/>
@@ -38,7 +40,7 @@ function noelIntro(done){
       <path d="M24 46 H126" stroke="#f2c45a" stroke-width="2.6"/><path d="M24 30 Q36 34 54 34 H104 Q116 32 122 20" fill="none" stroke="#f2c45a" stroke-width="2"/>
       <path d="M44 40 q6 -6 12 0 q-6 4 -12 0Z M86 40 q6 -6 12 0 q-6 4 -12 0Z" fill="#f2c45a" stroke="${I}" stroke-width="1.2"/><circle cx="71" cy="40" r="3" fill="#f2c45a" stroke="${I}" stroke-width="1.2"/>
       <path d="M118 28 Q122 40 120 50" fill="none" stroke="#a8303a" stroke-width="2"/></g></svg>
-    <div class="ni-sl-fox ni-bn">${foxSVG(FOX.barbeneige,{pose:"happy"})}</div></div>
+    </div>
     <div class="ni-trail"></div>${[0,1,2,3,4,5].map(i=>`<i class="ni-spark" style="left:${100+i*13}%;top:${55+(i%2?10:-6)+i*2}%;animation-delay:${f2(i*.12)}s"></i>`).join("")}</div>`;
 
   // un sapin : trois étages, la neige sur chaque étage ; sans contour au loin, avec contour devant

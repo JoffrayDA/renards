@@ -49,7 +49,7 @@ $("open-menu").onclick=openMap;
 // ouvre la boutique sur le coin de l'amélioration conseillée, qui clignote
 function upGo(id){shopTab="equip";upSide=upSideOf(id);upFocus=id;shop()}
 function onAct(a){
-  if(a==="shop")shop();else if(a==="carnet")carnet();else if(a==="hw")hwSheet();else if(a==="noel")openNoelWorld();else if(a==="refuge")goRefuge();else if(a==="noelmap")openNoelMap();else if(a==="noelcarnet")noelCarnet();else if(a==="noelintro"){closeSheet();noelIntro(openNoelMap)}else if(a==="costumes")costumesSheet();else if(a==="hwintro"){closeSheet();hwIntro(hwSheet)}else if(a==="quests")questsSheet();
+  if(a==="shop")shop();else if(a==="carnet")carnet();else if(a==="hw")hwSheet();else if(a==="noel")openNoelWorld();else if(a==="refuge")goRefuge();else if(a==="noelmap")openNoelMap();else if(a==="noelcarnet")noelCarnet();else if(a==="noelshop")noelShop();else if(a==="noelintro"){closeSheet();noelIntro(openNoelMap)}else if(a==="costumes")costumesSheet();else if(a==="hwintro"){closeSheet();hwIntro(hwSheet)}else if(a==="quests")questsSheet();
   else if(a==="map")openMap();else if(a==="worlds")openWorlds();
   else if(a==="rename")renameSheet();else if(a==="italie")goWorld("italie");else if(a==="paris")goWorld("paris");else if(a==="kyoto")goWorld("kyoto");else if(a==="yuzu")kyCarnet();else if(a==="yuzuintro")yuzuIntro();else if(a==="kyparade"){closeSheet();kyParade(kyCarnet)}else if(a==="kyreset")openSheet(`<h2>Recommencer Kyoto ?</h2><p class="sub">Tu repars du jour 1 du quartier : journées, étoiles, recettes, équipement du Shokudō et scènes. Tes pièces, tes clochettes et les autres mondes ne bougent pas.</p><div class="col"><button class="btn big wide" data-act="kyreset2" type="button">Oui, recommencer</button><button class="btn ghost wide" data-act="yuzu" type="button">Non, garder ma partie</button></div>`);else if(a==="kyreset2")kyReset();else if(a==="anatole")paCarnet();else if(a==="anatoleintro")anatoleIntro();else if(a==="finale")paFinaleSheet();else if(a==="monde1")goWorld("");else if(a==="lorenzo")itCarnet();else if(a==="lorenzointro")lorenzoIntro();else if(a==="nonno")nonnoSheet();
   else if(a==="resume"){closeSheet();G.paused=0}
@@ -84,6 +84,7 @@ $("sheet").addEventListener("click",e=>{
   if(b.dataset.nnplay){closeSheet();newNoel(+b.dataset.nnplay);return}
   if(b.dataset.night){nightSheet(+b.dataset.night);return}
   if(b.dataset.nplay){closeSheet();newNight(+b.dataset.nplay);return}
+  if(b.dataset.nbuy){noelBuy(b.dataset.nbuy);return}
   if(b.dataset.buy){const id=b.dataset.buy,u=ALLUP.find(x=>x.id===id),n=lv(id),nx=u.lv[n];if(!nx||S.coins<upPrice(nx)||upLocked(nx))return;S.coins-=upPrice(nx);OWN()[id]=n+1;fillQuests();save();renderDecor();renderHud();renderKitchen();bip("buy");toast(n?`${u.name} : niveau ${n+1} !`:`${u.name} : acheté !`);shop.y=$("sheet-in").scrollTop;if(id==="serveur"){serveurTalk();return}shop();return} // le compagnon explique ce qu'il fait (tuto.js)
   if(b.dataset.sbuy||b.dataset.style){const [k,id]=(b.dataset.sbuy||b.dataset.style).split(":"),it=STYLE[k].items.find(x=>x.id===id),key=`st-${k}-${id}`;
     if(b.dataset.sbuy){if(it.cb){if(S.candy<it.cb)return;S.candy-=it.cb}else{if(S.coins<it.c)return;S.coins-=it.c}S.own[key]=1;toast(`${it.name} : acheté !`)}

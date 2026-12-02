@@ -10,12 +10,13 @@ const bip=(k,n)=>{try{MUSIC.sfx(k,n)}catch(e){}},endFx=st=>bip(st?"win":"lose");
 let WORLD="";
 const WORLDS={};
 const WD=()=>WORLDS[WORLD];
-// le monde de Noël se joue sans aucune amélioration, avec toutes les recettes (01/12/2026, Joffray : « j'ai toutes les améliorations
+// le monde de Noël se joue avec toutes les recettes et son propre équipement (l'atelier de Noël, en sucres d'orge) (01/12/2026, Joffray : « j'ai toutes les améliorations
 // direct », monde ouvert à tous) : noelLv vaut 1 pendant la préparation d'une nuit (newNoel), puis G.noel prend le relais
 let noelLv=0;
 const noelNow=()=>!!(noelLv||(typeof G!=="undefined"&&G&&G.noel&&!WORLD));
 let noelOwnC=null;
-const noelOwn=()=>noelOwnC||(noelOwnC=Object.fromEntries([...Object.keys(REC),...Object.keys(OPTS)].map(k=>[k,1])));
+// toutes les recettes, plus l'équipement de l'atelier de Noël (S.noelOwn, noelnuits.js, 02/12/2026) ; noelOwnC est vidé à chaque achat
+const noelOwn=()=>noelOwnC||(noelOwnC={...Object.fromEntries([...Object.keys(REC),...Object.keys(OPTS)].map(k=>[k,1])),...(S.noelOwn||{})});
 const OWN=()=>noelNow()?noelOwn():WORLD?WD().sv().own:S.own;
 // journée où une recette ou une option se gagne, dans le monde affiché (0 = dès le départ)
 const IT_DAY={the:2,cookie:5,choco:8,smoothie:13,chantilly:16,gateau:18,lait:0};

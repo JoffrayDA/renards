@@ -5,8 +5,8 @@
    thé de Noël, pain d'épice, sucre d'orge, chocolat cannelle, lait de poule, bûche ; la clé, le prix et la cuisson ne changent pas.
    Les VIP sont les invités de Noël (NOELF), qui donnent un sucre d'orge ; les nouvelles étoiles paient en sucres d'orge.
    Réussir la dernière garde Guimauve au café toute l'année (S.noelKeep). Étoiles dans S.noelStars. */
-// recalculées le 01/12/2026 sans aucune amélioration, départ au jour 5 (python tools/balance-bot.py --noel)
-const NOEL_NIGHTS=[{base:5,seed:68,goal:103},{base:6,seed:71,goal:94},{base:7,seed:71,goal:139},{base:8,seed:60,goal:127},{base:9,seed:65,goal:154},{base:10,seed:68,goal:171},{base:11,seed:62,goal:179},{base:12,seed:63,goal:176},{base:13,seed:78,goal:161},{base:14,seed:79,goal:180},{base:15,seed:66,goal:195},{base:16,seed:78,goal:186},{base:17,seed:60,goal:258},{base:18,seed:64,goal:217},{base:20,seed:79,goal:229},{base:22,seed:75,goal:231},{base:24,seed:66,goal:217},{base:26,seed:75,goal:222},{base:28,seed:72,goal:278},{base:30,seed:78,goal:270},{base:32,seed:75,goal:254},{base:34,seed:62,goal:279},{base:37,seed:69,goal:306},{base:40,seed:70,goal:308}];
+// recalculées le 02/12/2026 avec l'équipement de l'atelier prévu à chaque nuit (NOEL_KIT), départ au jour 5 (python tools/balance-bot.py --noel)
+const NOEL_NIGHTS=[{base:5,seed:68,goal:103},{base:6,seed:62,goal:123},{base:7,seed:76,goal:138},{base:8,seed:60,goal:142},{base:9,seed:61,goal:157},{base:10,seed:68,goal:176},{base:11,seed:71,goal:212},{base:12,seed:65,goal:209},{base:13,seed:60,goal:209},{base:14,seed:68,goal:253},{base:15,seed:61,goal:246},{base:16,seed:63,goal:257},{base:17,seed:76,goal:277},{base:18,seed:62,goal:293},{base:20,seed:61,goal:343},{base:22,seed:71,goal:388},{base:24,seed:63,goal:353},{base:26,seed:77,goal:358},{base:28,seed:60,goal:349},{base:30,seed:73,goal:401},{base:32,seed:61,goal:484},{base:34,seed:64,goal:409},{base:37,seed:71,goal:416},{base:40,seed:60,goal:404}];
 const NOEL_NAMES=["Nuit des premiers flocons","Nuit des guirlandes","Nuit des bougies","Nuit du pain d'épice","Nuit des lutins","Nuit des clochettes","Nuit des marrons chauds","Nuit des étoiles filantes",
   "Nuit du chocolat chaud","Nuit des bonhommes de neige","Nuit des aurores","Nuit des cadeaux","Nuit du gui","Nuit des lanternes de glace","Nuit des chants","Nuit du traîneau",
   "Nuit des rennes","Nuit du grand froid","Nuit des biscuits","Nuit des souhaits","Nuit des sucres d'orge","Nuit de la bûche","Nuit des lumières","Grande nuit de Noël"];
@@ -14,8 +14,41 @@ const NOELF=FOXES.filter(f=>f.event==="noel");
 S.noelStars=S.noelStars||{};
 // ouvert à tous (01/12/2026, choix de Joffray) : plus besoin d'avoir réussi le jour de référence, seulement la nuit précédente
 const noelNightOpen=n=>xmasDay()>0&&(n===1||(S.noelStars[n-1]||0)>0);
-// pas d'équipement dans le monde de Noël : l'objectif ne bouge plus
-const noelGoal=n=>NOEL_NIGHTS[n-1].goal;
+/* ---------- l'atelier de Noël ---------- */
+// le monde de Noël a son propre équipement, payé en sucres d'orge (02/12/2026, Joffray : « on va pas faire un vin chaud par un
+// vin chaud, il faut qu'il y ait de la difficulté ») : S.noelOwn, lu par noelOwn (data.js) pendant une nuit. Avant, aucune
+// amélioration (01/12/2026 : avec celles du café, « j'ai toutes les améliorations direct »). Prix par niveau (NOEL_UP) ;
+// les achats des dernières saisons s'ouvrent aux nuits 12 et 18 (NOEL_FROM). NOEL_KIT : les achats prévus à chaque nuit,
+// avec lesquels python tools/balance-bot.py --noel calcule les objectifs ; chaque niveau en plus relève l'objectif de 3 %
+// (25 % au plus), seulement tant que la nuit n'est pas réussie, comme equipBonus au café
+const NOEL_UP={plantes:[2,7],double:[3,9],comptoir1:[4,7],fourpro:[4,9],guirlande:[3,9],plateau:[4,9],barista:[5,8,12],coussins:[4,8],disque:[5],machines:[8],four2:[12],fauteuils:[8],lanternes:[10]};
+const NOEL_FROM={21:12,31:18};
+const NOEL_KIT=[["double",1,2],["plantes",1,3],["comptoir1",1,4],["fourpro",1,5],["plateau",1,6],["guirlande",1,7],["barista",1,9],["coussins",1,10],["double",2,12],["comptoir1",2,13],["machines",1,14],["disque",1,15],["plantes",2,17],["plateau",2,19],["fourpro",2,20],["barista",2,22]];
+S.noelOwn=S.noelOwn||{};
+const nlv=id=>+S.noelOwn[id]||0;
+const noelBest=()=>Math.max(0,...Object.keys(S.noelStars).filter(k=>S.noelStars[k]>0).map(Number));
+const nupLocked=nx=>!!nx.from&&noelBest()<NOEL_FROM[nx.from]-1;
+function noelBonus(n){if((S.noelStars[n]||0)>0)return 0;let c=0;
+  for(const u of ALLUP){const k=Math.max(0,...NOEL_KIT.filter(x=>x[0]===u.id&&x[2]<=n).map(x=>x[1]));c+=Math.max(0,nlv(u.id)-k)}
+  return Math.min(.25,EQUIP*c)}
+const noelGoal=n=>Math.round(NOEL_NIGHTS[n-1].goal*(1+noelBonus(n)));
+// le prochain achat prévu qui manque (conseil de la fiche d'une nuit)
+const noelMiss=n=>NOEL_KIT.find(([id,l,d])=>d<=n&&nlv(id)<l);
+const nupCan=()=>ALLUP.some(u=>{const n=nlv(u.id),nx=u.lv[n];return nx&&NOEL_UP[u.id]&&!nupLocked(nx)&&sucresN()>=NOEL_UP[u.id][n]});
+function noelShop(){
+  const row=u=>{const P=NOEL_UP[u.id];if(!P)return "";const n=nlv(u.id),max=Math.min(u.lv.length,P.length),nx=n<max?u.lv[n]:null,early=nx&&nupLocked(nx);
+    const dots=max>1?`<span class="lvd">${u.lv.slice(0,max).map((_,i)=>`<i${i<n?' class="on"':""}></i>`).join("")}</span>`:"";
+    const desc=nx?(n?`<b>Niv. ${n+1} :</b> ${nx.d}`:nx.d)+(early?` <b>Se débloque à la nuit ${NOEL_FROM[nx.from]}.</b>`:""):lvDesc(u,n);
+    return `<div class="it" data-uid="${u.id}"><span class="ic">${icon((nx||u.lv[n-1]).ic||u.id)}</span><span class="tx"><strong>${u.name}${dots}</strong><span>${desc}</span></span><span class="side">${nx?`<span class="price">${sucreSVG}${P[n]}</span>${early?`<span class="owned">Nuit ${NOEL_FROM[nx.from]}</span>`:`<button class="btn" data-nbuy="${u.id}" type="button" ${sucresN()>=P[n]?"":"disabled"}>Acheter</button>`}`:`<span class="owned">Au max</span>`}</span></div>`};
+  openSheet(`<div class="shophd"><h2>L'atelier de Noël</h2><div class="wallet"><span>${sucreSVG}<b>${sucresN()}</b></span></div></div>
+  <div class="hwbox">${foxSVG(FOX.grelot,{pose:"happy"})}<p><b>Grelot bricole le chalet.</b> Ses améliorations ne servent que pendant les nuits de Noël, et se paient en sucres d'orge : chaque nouvelle étoile en rapporte.</p></div>
+  <p class="sub" style="margin:8px 0 4px"><b>Au comptoir</b> · préparer plus vite</p><div class="shop">${UPG.equip.map(row).join("")}</div>
+  <p class="sub" style="margin:8px 0 4px"><b>Dans la salle</b> · patience, pourboires, VIP</p><div class="shop">${UPG.deco.map(row).join("")}</div>`);
+  const sc=$("sheet-in");if(noelShop.y!=null){sc.scrollTop=noelShop.y;noelShop.y=null}
+}
+function noelBuy(id){const u=ALLUP.find(x=>x.id===id),n=nlv(id),nx=u&&u.lv[n],p=nx&&NOEL_UP[id]&&NOEL_UP[id][n];
+  if(!p||nupLocked(nx)||sucresN()<p)return;addSucres(-p);S.noelOwn[id]=n+1;noelOwnC=null;save();bip("buy");toast(n?`${u.name} : niveau ${n+1} !`:`${u.name} : installé au chalet !`);
+  noelShop.y=$("sheet-in").scrollTop;noelShop();if(typeof renderNoelMap==="function"&&!$("nmap").hidden)renderNoelMap()}
 function addSucres(n){const b=bourse();b.sucres=(b.sucres||0)+n;putBourse(b)}
 
 /* ---------- la carte de Noël ---------- */
@@ -77,6 +110,7 @@ function noelNightSheet(n){
   openSheet(`<h2>${NOEL_NAMES[n-1]}</h2><div class="stars" style="font-size:30px">${"★".repeat(st)}<em>${"★".repeat(3-st)}</em></div>
   <p class="sub">Nuit ${n} sur ${NOEL_NIGHTS.length}. ${c.c} clients${c.max>1?`, jusqu'à ${c.max} articles par commande`:""}. Les VIP sont les invités de Noël.</p>
   <p class="sub" style="margin-bottom:6px">À la carte : ${menu.map(k=>VAR.noel[k][0]).join(", ")}.</p>
+  ${noelMiss(n)?`<p class="sub" style="background:#fde8ea;border-radius:12px;padding:8px 10px">Il manque des améliorations pour cette nuit (${ALLUP.find(u=>u.id===noelMiss(n)[0]).name}…). <button class="btn ghost" data-act="noelshop" type="button">L'atelier</button></p>`:""}
   <p class="sub" style="margin-bottom:6px">Objectif de recette (en pièces)</p><div class="goals"><span><em>★</em>${g}</span><span><em>★★</em>${Math.ceil(g*1.35)}</span><span><em>★★★</em>${Math.ceil(g*1.7)}</span></div>
   ${st<3?itRow(sucreSVG,"Hotte de sucres d'orge","Chaque nouvelle étoile rapporte 2 sucres d'orge, et ★★★ ouvre la grande hotte (+5)."):""}
   ${n===NOEL_NIGHTS.length&&!S.noelKeep?itRow(foxSVG(FOX.guimauve,{pose:"happy"}),"Récompense : Guimauve","Réussis cette nuit et elle restera au café toute l'année.","background:#fde8ea"):""}

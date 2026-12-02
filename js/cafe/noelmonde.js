@@ -209,7 +209,7 @@ function renderNoelMap(){
   // ceux qui sont au chalet à ce moment de l'histoire ; Guimauve ouvre le carnet, les autres bavardent (nmChat)
   h+=nmPresent().map(id=>`<button class="nmguim" style="left:${(NM_SPOT[id]/NM_W*100).toFixed(2)}%;top:${((H-10)/H*100).toFixed(3)}%" data-nmf="${id}"${id==="guimauve"?' data-act="noelcarnet"':""} type="button" aria-label="${FOX[id].name}">${foxSVG(FOX[id],{pose:"happy"})}</button>`).join("");
   const w=m.querySelector(".mwrap");w.style.aspectRatio=`${NM_W}/${H}`;w.innerHTML=h;
-  m.querySelector(".nm-st").textContent=`★ ${tot}`;m.querySelector(".nm-su").textContent=sucresN();
+  m.querySelector(".nm-st").textContent=`★ ${tot}`;m.querySelector(".nm-su").textContent=sucresN();m.querySelector(".nm-shop").classList.toggle("hasdot",nupCan());
   m.querySelector(".mtt span").textContent=`${Object.values(S.noelStars).filter(x=>x).length} / ${NOEL_NIGHTS.length} nuits · jusqu'au 6 janvier`;
 }
 function openNoelMap(){
@@ -219,7 +219,7 @@ function openNoelMap(){
   if(!m){m=document.createElement("div");m.className="map nmap";m.id="nmap";
     m.innerHTML=`<div class="mtop"><button class="home" data-act="worlds" type="button" aria-label="Retour aux mondes"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M13 4l-6 6 6 6" fill="none" stroke="#5b4250" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mtt"><b>Noël</b><span></span></div><span class="pill mst nm-st"></span><div class="coin" title="Sucres d'orge">${sucreSVG}<span class="nm-su">0</span></div><button class="snd" data-sound type="button"></button></div>
       <div class="mscroll"><div class="mwrap"></div></div>
-      <div class="mbar"><button class="btn ghost" data-act="noelcarnet" type="button">Carnet de Noël</button><button class="btn ghost" data-act="shop" type="button">Boutique</button><button class="btn ghost" data-act="quests" type="button">Quêtes</button></div>`;
+      <div class="mbar"><button class="btn ghost" data-act="noelcarnet" type="button">Carnet de Noël</button><button class="btn ghost nm-shop" data-act="noelshop" type="button">Atelier</button><button class="btn ghost" data-act="quests" type="button">Quêtes</button></div>`;
     document.body.insertBefore(m,$("sheet"));
     m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.noelnight){bip("tap");noelNightSheet(+b.dataset.noelnight)}else if(b.dataset.act)onAct(b.dataset.act);else if(b.dataset.nmf){bip("pop");nmChat(b.dataset.nmf)}});
     if(MUSIC.paint)MUSIC.paint()}

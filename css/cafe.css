@@ -416,8 +416,8 @@ button.ts.arm{border-color:var(--bad);background:#ffe9e6;animation:fidget .4s in
 .ni-sl-in svg{display:block;width:100%;overflow:visible}
 .ni-ram{flex:none;width:32%;margin-right:4%;transform:scaleX(-1)}
 .ni-ram svg{animation:hi-bounce .28s ease-in-out infinite alternate}
-.ni-sl-body{flex:none;width:64%}
-.ni-bn{position:absolute;right:16%;bottom:36%;width:33%}
+.ni-sl-body{flex:none;width:64%;position:relative;z-index:1}
+.ni-bn{position:absolute;right:22%;bottom:50%;width:31%;z-index:0}
 .ni-trail{position:absolute;left:94%;top:66%;width:80%;height:5px;border-radius:6px;background:linear-gradient(90deg,#fff6c0,rgba(255,246,192,0));box-shadow:0 0 10px 3px rgba(255,240,170,.45)}
 .ni-spark{position:absolute;width:6px;height:6px;margin:-3px;background:#fff7c4;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:ni-spk .7s ease-in-out infinite alternate}
 .ni-title{top:calc(3% + min(26vmin,170px) + 6px)}
