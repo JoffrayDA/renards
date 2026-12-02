@@ -664,10 +664,12 @@ button.home{padding:0;cursor:pointer}
 .fr-s5{padding:16px;gap:18px;animation:fr-in .6s ease-out var(--d) both}
 @keyframes fr-show{0%{opacity:0;transform:scale(.98)}6%{opacity:1;transform:none}94%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes fr-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-/* la légende juste sous l'image, en couleur (02/12/2026, Joffray : « tout en bas et gris ») */
-.fr-cap{position:relative;margin:clamp(14px,3vh,26px) auto 0;width:min(92vw,620px);text-align:center;font:400 clamp(25px,7.4vw,40px)/1.2 "Mochiy Pop One",sans-serif;color:#e0607a;opacity:0;animation:fr-in .6s ease-out both;
-  text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 5px 0 rgba(91,66,80,.18)}
-.fr-s1 .fr-cap{color:#e88a3a}.fr-s2 .fr-cap{color:#3f8fc9}.fr-s3 .fr-cap{color:#8a5ac0}.fr-s4 .fr-cap{color:#4f9a5e}
+/* comme les captures du Play Store (02/12/2026, idée de Joffray) : un fond de couleur à pois blancs par scène, la légende
+   en haut, en blanc cerné d'encre */
+.fr-cap{position:relative;margin:0 auto clamp(14px,3vh,26px);width:min(92vw,620px);text-align:center;font:400 clamp(25px,7.4vw,40px)/1.2 "Mochiy Pop One",sans-serif;color:#fff;opacity:0;animation:fr-in .6s ease-out both;
+  text-shadow:3px 0 0 #5b4250,-3px 0 0 #5b4250,0 3px 0 #5b4250,0 -3px 0 #5b4250,2px 2px 0 #5b4250,-2px 2px 0 #5b4250,2px -2px 0 #5b4250,-2px -2px 0 #5b4250,0 6px 0 rgba(91,66,80,.25)}
+.fr-s{background-color:var(--bg);background-image:radial-gradient(rgba(255,255,255,.42) 3px,transparent 3.6px);background-size:34px 34px}
+.fr-s0{--bg:#f6b6a6}.fr-s1{--bg:#f7d77a}.fr-s2{--bg:#9ec3ef}.fr-s3{--bg:#c9b6ef}.fr-s4{--bg:#a9d68f}.fr-s5{--bg:#f5a8bd}
 .fr-card{position:relative;border-radius:24px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px #5b4250,0 12px 26px rgba(91,66,80,.2)}
 .fr-card>svg{position:absolute;inset:0;width:100%;height:100%}
 /* 0. la façade */

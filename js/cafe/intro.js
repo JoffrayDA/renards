@@ -302,7 +302,7 @@ function frIntro(done){
     <div class="fr-hearts">${[0,1,2].map(i=>`<i style="left:${26+i*9}%;animation-delay:${sec(R4+2.2+i*.2)}">♥</i>`).join("")}</div></div>`;
 
   const cap=(t,txt)=>`<p class="fr-cap" style="animation-delay:${sec(t)}">${txt}</p>`;
-  const sc=(i,body,txt,ct)=>`<div class="fr-s fr-s${i}" style="--d:${sec(T[i])};--l:${sec(T[i+1]-T[i]+.1)}">${body}${cap(ct,txt)}</div>`;
+  const sc=(i,body,txt,ct)=>`<div class="fr-s fr-s${i}" style="--d:${sec(T[i])};--l:${sec(T[i+1]-T[i]+.1)}">${cap(ct,txt)}${body}</div>`;
   el.innerHTML=sc(0,facade,"Le Café Frimousse ouvre !",3.4)
     +sc(1,room,"Des clients gourmands à régaler",T[1]+.5)
     +sc(2,`<div class="fr-posts">${posts}</div>`,"Des cafés partout dans le monde",T[2]+.4)

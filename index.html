@@ -44,6 +44,9 @@ a.game.side img{aspect-ratio:16/6}
 a.game.side .tx{padding:10px 14px 12px}
 a.game.side .tx strong{font-size:17px}
 a.game.locked img{filter:grayscale(.75) brightness(.95)}
+a.game.fresh{animation:clfresh 2s ease-in-out infinite}
+@keyframes clfresh{0%,55%,100%{transform:none}65%{transform:translateY(-8px) rotate(-1deg)}75%{transform:none}83%{transform:translateY(-4px) rotate(1deg)}90%{transform:none}}
+@media (prefers-reduced-motion:reduce){a.game.fresh{animation:none}}
 a.game.locked .go{background:#b9a9b0;box-shadow:0 3px 0 #9b8a92}
 a.game.nope{animation:nope .4s}
 @keyframes nope{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
@@ -216,7 +219,8 @@ function hide(){frame.hidden=true;load("about:blank");M("boite");try{clLock()}ca
 function switchGame(url){load(url);try{clLock()}catch(e){}}
 // la Clairière s'ouvre quand le jour 1 du Café est réussi (ou si on y a déjà joué)
 function clOpen(){const C=rd("cafe-renards-v1")||{};return !!localStorage.getItem("clairiere-renards-v2")||(C.day||0)>=2||!!C.clInv}
-function clLock(){const lk=!clOpen(),c=document.getElementById("clcard");c.classList.toggle("locked",lk);
+// la carte du refuge sautille tant qu'il est ouvert mais jamais visité (02/12/2026) : le nouveau joueur remarque le deuxième jeu
+function clLock(){const lk=!clOpen(),c=document.getElementById("clcard");c.classList.toggle("locked",lk);c.classList.toggle("fresh",!lk&&!localStorage.getItem("clairiere-renards-v2"));
   document.getElementById("cltx").innerHTML=lk?`<svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true" style="vertical-align:-1px"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M7 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg> Réussis le jour 1 du Café pour l'ouvrir.`:"Ton refuge : dépense ici ce que tu gagnes au Café."}
 function closeGame(){if(frame.hidden)return;hide();if(history.state&&history.state.game)history.back()}
 addEventListener("popstate",()=>{if(!frame.hidden)hide()});
