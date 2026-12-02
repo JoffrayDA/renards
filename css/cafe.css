@@ -660,11 +660,14 @@ button.home{padding:0;cursor:pointer}
    les légendes en bas de l'écran ; chaque carte tient dans la hauteur de l'écran, la légende en dessous */
 #frintro{position:fixed;inset:0;z-index:45;overflow:hidden;background:#fbeedd;background-image:radial-gradient(#f3dcc4 2px,transparent 2.6px);background-size:26px 26px;cursor:pointer;animation:hi-in .4s ease-out}
 #frintro.fr-out{opacity:0;transition:opacity .35s}
-.fr-s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 12px calc(clamp(25px,7.4vw,40px)*2.4 + max(22px,4vh));opacity:0;animation:fr-show var(--l) linear var(--d) both}
+.fr-s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 12px 20px;opacity:0;animation:fr-show var(--l) linear var(--d) both}
 .fr-s5{padding:16px;gap:18px;animation:fr-in .6s ease-out var(--d) both}
 @keyframes fr-show{0%{opacity:0;transform:scale(.98)}6%{opacity:1;transform:none}94%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes fr-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-.fr-cap{position:absolute;left:0;right:0;bottom:max(22px,4vh);margin:0 auto;width:min(92vw,620px);text-align:center;font:400 clamp(25px,7.4vw,40px)/1.2 "Mochiy Pop One",sans-serif;color:#5b4250;opacity:0;animation:fr-in .6s ease-out both;text-shadow:0 2px 0 #fff}
+/* la légende juste sous l'image, en couleur (02/12/2026, Joffray : « tout en bas et gris ») */
+.fr-cap{position:relative;margin:clamp(14px,3vh,26px) auto 0;width:min(92vw,620px);text-align:center;font:400 clamp(25px,7.4vw,40px)/1.2 "Mochiy Pop One",sans-serif;color:#e0607a;opacity:0;animation:fr-in .6s ease-out both;
+  text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 5px 0 rgba(91,66,80,.18)}
+.fr-s1 .fr-cap{color:#e88a3a}.fr-s2 .fr-cap{color:#3f8fc9}.fr-s3 .fr-cap{color:#8a5ac0}.fr-s4 .fr-cap{color:#4f9a5e}
 .fr-card{position:relative;border-radius:24px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px #5b4250,0 12px 26px rgba(91,66,80,.2)}
 .fr-card>svg{position:absolute;inset:0;width:100%;height:100%}
 /* 0. la façade */

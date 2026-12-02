@@ -279,7 +279,12 @@ function frIntro(done){
     +`<div class="fr-s fr-s5" style="--d:${sec(T[5])}"><img src="icons/icon-512.png" alt=""><h2>Café Frimousse</h2><p>Touche pour commencer</p></div>
     <span class="fr-skip" style="animation-delay:${sec(T[5])}">Toucher pour passer</span>`;
   document.body.appendChild(el);
-  try{MUSIC.jingle("frintro")}catch(e){}
+  // la musique part quand l'intro est vraiment affichée, et toutes les animations repartent de zéro au même instant :
+  // sur téléphone, dessiner les décors prend du temps, et le jingle avait de l'avance sur l'image (02/12/2026, Joffray)
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!el.isConnected)return;
+    el.getAnimations({subtree:true}).forEach(a=>{try{a.currentTime=0}catch(e){}});
+    el.querySelectorAll("svg").forEach(v=>{try{v.setCurrentTime&&v.setCurrentTime(0)}catch(e){}});
+    try{MUSIC.jingle("frintro")}catch(e){}}));
   let gone=false;const end=()=>{if(gone)return;gone=true;clearTimeout(auto);try{MUSIC.jingleEnd()}catch(e){}el.classList.add("fr-out");setTimeout(()=>{el.remove();done&&done()},380)};
   const auto=setTimeout(end,45000);
   // un toucher trop tôt (celui qui vient d'entrer) ne doit pas tout passer
