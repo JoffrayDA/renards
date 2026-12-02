@@ -16,27 +16,25 @@ button i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ver
 button.on{background:#ffe9e4}
 .stop{justify-content:center;max-width:520px;margin-top:14px}
 </style></head><body>
-<h1>Noël : 11 nouvelles musiques</h1>
-<p>Touche une musique pour l'écouter, elle tourne en boucle. Choisis-en une pour la carte de Noël et une pour le service des Nuits (ou deux pour le service, une nuit sur deux).</p>
-<h2>Calmes (la carte du chalet)</h2>
+<h1>Noël : les musiques</h1>
+<p>Touche une musique pour l'écouter, elle tourne en boucle.</p>
+<h2>Choisies (déjà dans le jeu)</h2>
 <div class="list">
-<button data-t="xm1"><i>1</i><div><b>Le chalet de Barbe-Neige</b><span>Valse douce, accordéon et boîte à musique. Originale.</span></div></button>
-<button data-t="xm2"><i>2</i><div><b>Chocolat chaud</b><span>Jazz tranquille au piano, près du feu. Originale.</span></div></button>
-<button data-t="xm3"><i>3</i><div><b>Mon beau sapin</b><span>Le chant connu, harpe et boîte à musique.</span></div></button>
-<button data-t="xm4"><i>4</i><div><b>Flocons qui dansent</b><span>Pizzicati et clochettes, léger. Originale.</span></div></button>
-<button data-t="xm5"><i>5</i><div><b>Le grand sapin s'illumine</b><span>Lent, boîte à musique qui scintille et flûte. Originale.</span></div></button>
+<button data-t="xm5"><i>5</i><div><b>Le grand sapin s'illumine</b><span>La carte de Noël. Originale.</span></div></button>
 </div>
-<h2>Rythmées (pendant le service)</h2>
+<div class="list svc" style="margin-top:10px">
+<button data-t="xm9"><i>9</i><div><b>Jingle Bells en swing, plus rapide</b><span>Le service des Nuits de Noël.</span></div></button>
+</div>
+<h2>Nouvelles propositions rythmées</h2>
 <div class="list svc">
-<button data-t="xm6"><i>6</i><div><b>Carol of the Bells</b><span>Les clochettes qui tournent, tambours, cuivres.</span></div></button>
-<button data-t="xm7"><i>7</i><div><b>La course du traîneau</b><span>Galop avec grelots, cuivres et accordéon. Originale.</span></div></button>
-<button data-t="xm8"><i>8</i><div><b>God Rest Ye Merry Gentlemen</b><span>Chant anglais en mineur, version qui bouge.</span></div></button>
-<button data-t="xm9"><i>9</i><div><b>Jingle Bells en swing</b><span>Couplet et refrain, swing doux à la flûte, sans grosse caisse.</span></div></button>
-<button data-t="xm10"><i>10</i><div><b>L'atelier des lutins</b><span>Funky, marimba et grelots, comme Coup de feu. Originale.</span></div></button>
-<button data-t="xm11"><i>11</i><div><b>Patins sur la mare</b><span>Valse rapide, on glisse sur la glace. Originale.</span></div></button>
+<button data-t="xm12"><i>12</i><div><b>Le disco des rennes</b><span>Disco, basse en octaves, cordes. Originale.</span></div></button>
+<button data-t="xm13"><i>13</i><div><b>Le sprint de Ramure</b><span>Très rapide, batterie qui court, grelots. Originale.</span></div></button>
+<button data-t="xm14"><i>14</i><div><b>Vive le vent, version électro</b><span>Le refrain sur un rythme de boîte de nuit.</span></div></button>
+<button data-t="xm15"><i>15</i><div><b>Les lutins en fanfare</b><span>Cuivres à deux voix et caisse claire. Originale.</span></div></button>
+<button data-t="xm16"><i>16</i><div><b>Deck the Halls, version rock</b><span>« Fa la la la la » avec batterie rock.</span></div></button>
 </div>
 <h2>Pour comparer</h2>
-<div class="list svc"><button data-t="noel"><i>!</i><div><b>L'actuelle (Jingle Bells du Café)</b><span>Celle qui « brise la tête ».</span></div></button></div>
+<div class="list svc"><button data-t="noel"><i>!</i><div><b>L'ancienne (Jingle Bells du Café)</b><span>Celle qui « brise la tête ».</span></div></button></div>
 <button class="stop" data-t="">Arrêter</button>
 <script src="../js/music.js"></script>
 <script>

@@ -32,7 +32,7 @@ Object.assign(ICON,{
 
 /* ---------- jouer une nuit ---------- */
 function newNoel(n){const N=NOEL_NIGHTS[n-1];noelLv=1;try{newDay(N.base)}finally{noelLv=0}G.rng=rng(N.base*7919+N.seed+1);G.noel=n;G.cfg={...G.cfg,goal:noelGoal(n)};G.replay=(S.noelStars[n]||0)>0;
-  SEA="hiver";renderDecor();dirty=true;MUSIC.want("noel")} // le dehors est sous la neige, quelle que soit la saison du jour de référence
+  SEA="hiver";renderDecor();dirty=true;MUSIC.want("xm9")} // le dehors est sous la neige, quelle que soit la saison du jour de référence
 function endNoel(){
   const n=G.noel,g=G.cfg.goal,e=G.earned,st=e>=g*1.7?3:e>=g*1.35?2:e>=g?1:0,prev=S.noelStars[n]||0;
   G.run=0;

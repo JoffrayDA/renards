@@ -24,32 +24,39 @@ const NOEL_HELLO=()=>[
   ["guimauve","open","Chaque hiver, on prépare ici le goûter de la grande tournée : vin chaud, pain d'épice, sucres d'orge… Il y a du monde à servir !"],
   ["grelot","joy","Et moi, c'est Grelot, le lutin ! Gling-gling ! Je m'occupe du grand sapin."],
   ["grelot","surprise","Enfin… il n'y a pas encore de sapin. Mais j'ai un plan !"],
+  ["bouleneige","joy","Et moi, c'est Boule-de-Neige ! Un jour, je roulerai la plus grosse boule de neige du monde. Record du monde !"],
   ["guimauve","joy","Vingt-quatre nuits jusqu'à Noël. Suis le chemin dans la neige : chaque nuit réussie ouvre la suivante."]];
 // chaque scène a sa nuit et sa date (d = jour de décembre, xmasDay) : l'histoire du Café suit le calendrier de la Clairière
 // (01/12/2026, Joffray : « on voit déjà Ramure au deuxième jour », il arrive le 8 à la Clairière). Grelot le 1er, Ramure le 8,
 // Paillette le 15, la bande le 19, Barbe-Neige le 24 : chacun part du chalet quelques jours avant d'arriver chez le joueur.
 // Une nuit réussie avant la date garde sa scène pour plus tard (noelPending, jouée à l'entrée de la carte).
-// 10 scènes en tout (01/12/2026, Joffray : « 16 c'est presque une histoire par niveau, 10 c'est bien »)
+// 10 scènes en tout (01/12/2026, Joffray : « 16 c'est presque une histoire par niveau, 10 c'est bien »), plus la disparition
+// de Boule-de-Neige à la nuit 6 (02/12/2026, Joffray) : il file s'entraîner au record du monde et arrive le 3 chez le joueur
+// (BN_DAY, noel.js de la Clairière) ; la scène 18 devient sa lettre : le record commence
 const NOEL_SCENES={
   1:{d:1,l:()=>[["grelot","open","Il nous faut une graine de sapin magique. J'en ai senti une, au sud, du côté d'une clairière."],
     ["guimauve","sad","Grelot, il neige fort… Tu reviens avant la nuit ?"],["grelot","joy","Promis ! Gling-gling !"]]},
   4:{d:3,l:()=>[["guimauve","surprise","Une chouette a vu un petit lutin planter une graine devant une maison en rondins…"],
     ["guimauve","joy",`Et voilà une lettre de Grelot ! « Je suis chez ${ME()}, la graine a germé. Je reste veiller sur le petit sapin. »`],
     ["guimauve","sad","Veiller sur un sapin… Et la tournée, alors ? Barbe-Neige a besoin de lui ici."]]},
+  6:{d:3,l:()=>[["guimauve","surprise","Quelqu'un a vu Boule-de-Neige ? Son coin près de la fenêtre est vide…"],
+    ["barbeneige","open","Il a laissé un mot sur la porte : « Parti m'entraîner pour le record du monde. Ici la neige est trop molle. Je fonds jamais, promis. »"],
+    ["guimauve","sad","S'entraîner ? Tout seul, dans la forêt, avec ce froid ?"],
+    ["barbeneige","joy",`Pour un bonhomme de neige, le froid, c'est des vacances ! Ses petites traces rondes partent vers le sud… vers ta clairière, ${ME()}, je parie.`]]},
   8:{d:6,l:()=>[["ramure","open","Je vais chercher Grelot et le ramener. Je connais la forêt mieux que personne."],
     ["guimauve","surprise","Ramure, la mare est gelée par là-bas. Toi et la glace…"],["ramure","shy","Je… marcherai doucement."]]},
   10:{d:8,l:()=>[["guimauve","surprise",`Des traces de sabots jusqu'à une mare gelée… Ramure a glissé, c'est sûr. Encore du côté de ta clairière, ${ME()}.`]]},
   12:{d:13,l:()=>[["paillette","joy","Bonsoir ! Je suis Paillette. Je suis tombée d'un sapin il y a très longtemps… depuis, je roule."],
     ["paillette","open","Moi, je brille : on me verra de très loin. Je vais retrouver Ramure !"],
     ["guimauve","sad","Et me voilà toute seule au chalet…"],
-    ["bouleneige","joy","Pas toute seule ! Je suis Boule-de-Neige. Je reste avec toi. Et je fonds jamais, promis."]]},
-  14:{d:15,l:()=>[["bouleneige","surprise","Quelqu'un a allumé des lanternes dans la forêt. Paillette adore les lumières : elle a dû les suivre."]]},
+    ["barbeneige","joy","Pas toute seule, Guimauve ! Il te reste ton vieux chef. Oh oh oh !"]]},
+  14:{d:15,l:()=>[["barbeneige","surprise","Quelqu'un a allumé des lanternes dans la forêt. Paillette adore les lumières : elle a dû les suivre."]]},
   16:{d:16,l:()=>[["balafre","open","C'est ici, le goûter ? Les biscuits, c'est pour nous. C'est le tribut."],
     ["filou","joy","Ouais ouais, bien vu chef !"],["radar","shy","Et… le chocolat chaud aussi ?"],
-    ["guimauve","surprise","Hé ! C'est pour la tournée !"],["bouleneige","sad","Trop tard, ils sont partis avec le panier…"]]},
-  18:{d:18,l:()=>[["bouleneige","open","Ils avaient surtout l'air d'avoir froid. Ils sont partis vers ta clairière."],
-    ["bouleneige","joy","Et là-bas, on peut rouler une boule de neige géante… Un record du monde ! Il faut que j'y aille !"],
-    ["guimauve","sad","Toi aussi ?…"]]},
+    ["guimauve","surprise","Hé ! C'est pour la tournée !"],["barbeneige","sad","Trop tard, ils sont partis avec le panier…"]]},
+  18:{d:18,l:()=>[["guimauve","joy",`Une lettre de Boule-de-Neige ! « Entraînement fini. Demain, je roule la plus grosse boule du monde, devant la maison de ${ME()} ! »`],
+    ["guimauve","surprise","« P.-S. : j'ai vu passer trois renards frigorifiés avec un panier de biscuits. Ils allaient par ici. »"],
+    ["barbeneige","open","La bande au panier ! Ils avaient surtout l'air d'avoir froid…"]]},
   20:{d:22,l:()=>[["barbeneige","open","Plus de lutin, plus de renne, plus de boule… La tournée, c'est dans deux nuits !"],
     ["barbeneige","joy","Je pars les chercher moi-même. En traîneau !"],
     ["guimauve","surprise","Sans Ramure pour le tirer ? Chef…"],["barbeneige","joy","Tout est calculé !"]]},
@@ -57,6 +64,7 @@ const NOEL_SCENES={
     ["barbeneige","joy","Oh oh oh ! On est rentrés, Guimauve !"],
     ["grelot","joy","Le sapin a poussé, Ramure a retrouvé ses sabots, et Paillette brille sur la plus haute branche !"],
     ["ramure","shy","J'ai… un peu glissé."],["paillette","joy","On a vu le chalet de loin, tout illuminé !"],
+    ["bouleneige","joy","Et moi, j'ai battu le record du monde ! Trois mètres et quart !"],
     ["balafre","shy","On… rapporte le panier. Il manque quelques biscuits."],["radar","joy","Mais on a gardé du chocolat chaud pour toi !"],
     ["guimauve","joy","Tout le monde est là… C'est le plus beau des Noëls."],
     ["barbeneige","joy",`${ME()}, tu as tenu le chalet vingt-quatre nuits. Guimauve viendra au Café toute l'année !`]]}};
@@ -214,7 +222,7 @@ function openNoelMap(){
     document.body.insertBefore(m,$("sheet"));
     m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.noelnight){bip("tap");noelNightSheet(+b.dataset.noelnight)}else if(b.dataset.act)onAct(b.dataset.act);else if(b.dataset.nmf){bip("pop");nmChat(b.dataset.nmf)}});
     if(MUSIC.paint)MUSIC.paint()}
-  m.hidden=false;document.body.style.overflow="hidden";MUSIC.want("noel");
+  m.hidden=false;document.body.style.overflow="hidden";MUSIC.want("xm5");
   if(!G||!G.run){SEA="hiver";renderDecor();dirty=true}
   renderNoelMap();
   const sc=m.querySelector(".mscroll"),n=m.querySelector(".node.cur")||m.querySelector(`.node[data-noelnight="${noelCur()}"]`);
@@ -236,7 +244,7 @@ $("sheet").addEventListener("click",e=>{const b=e.target.closest("[data-nsc]");i
    temps, deux d'entre eux échangent une ou deux phrases dans de petites bulles (NM_CHAT) ; toucher l'un d'eux en lance une. ---------- */
 function nmPresent(){const R=S.noelRead;
   if(R[NOEL_NIGHTS.length])return ["guimauve","barbeneige","grelot","ramure","paillette","bouleneige"];
-  const l=["guimauve"];if(!R[1])l.push("grelot");if(!R[8])l.push("ramure");if(R[12]&&!R[18])l.push("bouleneige");if(!R[20])l.push("barbeneige");return l}
+  const l=["guimauve"];if(!R[1])l.push("grelot");if(!R[6])l.push("bouleneige");if(!R[8])l.push("ramure");if(!R[20])l.push("barbeneige");return l}
 // place de chacun devant le chalet (x sur la carte), Guimauve toujours à gauche
 const NM_SPOT={guimauve:40,barbeneige:360,ramure:300,grelot:100,bouleneige:150,paillette:250};
 // 10 échanges en tout (Joffray : « 16 c'est beaucoup trop, 10 c'est bien »)

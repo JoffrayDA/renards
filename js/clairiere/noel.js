@@ -593,18 +593,24 @@ function drawSnow(){const n=noelOn()?(scn.rain?90:28):0;if(n===snowN)return;snow
 if(noelOn())$("scene").insertBefore(snowEl,$("phase"));
 
 // les invités de Noël repartent dans le Nord après le 6 janvier (ils reviendront l'hiver suivant)
-// Boule-de-Neige (son rôle, 02/11/2026) : il vient au refuge dès que Noël commence (après la graine de Grelot) et propose
-// chaque jour une bataille de boules de neige ; +3 sucres d'orge la première victoire du jour
-if(noelOn()&&storyDone("grelot")&&!R.res.bouleneige){R.res.bouleneige={at:Date.now(),h:0,pet:""};save()}
+// Boule-de-Neige (son rôle, 02/11/2026) : il propose chaque jour une bataille de boules de neige ; +3 sucres d'orge la première
+// victoire du jour. Il arrive le 3 décembre (02/12/2026, Joffray : « qu'il arrive le 3-4 et qu'il se présente »), après la graine
+// de Grelot : il sort de la forêt en courant et se présente (au Café, il a quitté le chalet pour s'entraîner au record du monde)
+const BN_DAY=3;
+function bnTick(){if(!noelOn()||gameOn||!$("talk").hidden||!$("sheet").hidden)return;
+  if(!R.res.bouleneige){if(!storyDone("grelot")||noelDay()<BN_DAY)return;actArrive("bouleneige",230,380);setTimeout(bnTick,2600);return}
+  if(bnHello()&&!bnAsked&&sF("bouleneige")){bnAsked=1;talk(BN_HI(),()=>{R.bnHi=1;save();const f=sF("bouleneige");if(f)setBadge(f)},true)}}
+let bnAsked=0;setTimeout(bnTick,4000);setInterval(bnTick,30000);
 // il se présente d'abord (02/12/2026, Joffray : « il est là sans dialogue, et le toucher lance une bataille, pourquoi ? ») :
 // un « ! » au-dessus de lui tant qu'on ne lui a pas parlé ; ensuite une bataille par jour, puis de simples câlins
 const bnHello=()=>noelOn()&&!!R.res.bouleneige&&!R.bnHi&&!gardenCleared()&&!(R.beat.balafre>0)&&!storyDone("balafre");
 const BN_HI=()=>[
-  ["bouleneige","joy",`Coucou ! Moi, c'est Boule-de-Neige. Je suis arrivé du Grand Nord avec Grelot, pour voir pousser son sapin.`,()=>actTrick("bouleneige","boing")],
+  ["bouleneige","joy",`Ouf, j'ai couru depuis le chalet de Barbe-Neige ! Moi, c'est Boule-de-Neige.`,()=>actTrick("bouleneige","boing")],
+  ["bouleneige","shy","Je suis parti sans prévenir… Chut, ne le dis pas à Guimauve. Je voulais voir le sapin de Grelot, et surtout ta neige !",()=>actEmote("bouleneige","note")],
   ["me","surprise","Tu es… fait de neige ?",()=>actEmote("me","?")],
   ["bouleneige","joy","De la tête à la queue ! Et je ne fonds jamais, promis.",()=>actEmote("bouleneige","coeur")],
-  ["bouleneige","open","Le 18, je tente le record du monde de la plus grosse boule de neige. Il me faudra toute la clairière !",()=>actEmote("bouleneige","!")],
-  ["bouleneige","joy","En attendant, je m'entraîne. Une bataille de boules de neige par jour, ça te dit ? Touche-moi quand tu veux jouer.",()=>actTrick("bouleneige","salto")],
+  ["bouleneige","open","Au chalet, la neige est trop molle. Ici, elle est parfaite ! Le 18, je tente le record du monde de la plus grosse boule de neige. Il me faudra toute la clairière !",()=>actEmote("bouleneige","!")],
+  ["bouleneige","joy","En attendant, je m'entraîne ici. Une bataille de boules de neige par jour, ça te dit ? Touche-moi quand tu veux jouer.",()=>actTrick("bouleneige","salto")],
   ["me","joy","Avec plaisir !"]];
 function snowballTap(f){if(f.id!=="bouleneige"||!noelOn()||gameOn)return false;
   if(gardenCleared()){bubble(f,`pousse sa boule : « Record du monde ! Encore ${Math.max(1,Math.ceil(24-recordH()))} h et elle sera géante ! »`);return true}

@@ -160,7 +160,7 @@ function openMap(){
   if(inNoel&&xmasDay())return openNoelMap(); // dans le monde de Noël (noelmonde.js), la carte, c'est la sienne
   if(WORLD)return openMapIt(); // la Petite Italie (italie.js)
   document.querySelector(".mtt b").textContent="Les saisons";
-  MUSIC.want(HW?"fantomes":xmasDay()?"noel":"ukulele");
+  MUSIC.want(HW?"fantomes":xmasDay()?"xm5":"ukulele");
   closeSheet();$("map").hidden=false;document.body.style.overflow="hidden";
   if(!G||!G.run){const se=chapOf(curDay()).sea;if(se!==SEA){SEA=se;renderDecor();dirty=true}}
   renderMap();renderHud();

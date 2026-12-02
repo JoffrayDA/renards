@@ -76,7 +76,7 @@ function mondeArtKy(){
 const wScope=(svg,p)=>svg.replace(/id="([^"]+)"/g,`id="${p}$1"`).replace(/url\(#([^)]+)\)/g,`url(#${p}$1)`).replace(/href="#([^"]+)"/g,`href="#${p}$1"`);
 function openWorlds(){
   closeSheet();closeMap();$("worlds").hidden=false;document.body.style.overflow="hidden";
-  MUSIC.want(HW?"fantomes":xmasDay()?"noel":"ukulele");
+  MUSIC.want(HW?"fantomes":xmasDay()?"xm5":"ukulele");
   inNoel=false;
   // le monde de Noël (noelmonde.js) n'apparaît que du 1er décembre au 6 janvier
   $("wlist").innerHTML=MONDES.filter(m=>!m.show||m.show()).map(m=>{const ok=m.open(),f=FOX[m.host],st=m.stars(),mx=m.max();
