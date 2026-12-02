@@ -29,7 +29,7 @@ const NOEL_HELLO=()=>[
 // chaque scène a sa nuit et sa date (d = jour de décembre, xmasDay) : l'histoire du Café suit le calendrier de la Clairière
 // (01/12/2026, Joffray : « on voit déjà Ramure au deuxième jour », il arrive le 8 à la Clairière). Grelot le 1er, Ramure le 8,
 // Paillette le 15, la bande le 19, Barbe-Neige le 24 : chacun part du chalet quelques jours avant d'arriver chez le joueur.
-// Une nuit réussie avant la date garde sa scène pour plus tard (noelPending, jouée à l'entrée de la carte).
+// Les dates ne bloquent plus rien depuis le 02/12/2026 : chaque scène se joue dès sa nuit réussie (noelReady).
 // 10 scènes en tout (01/12/2026, Joffray : « 16 c'est presque une histoire par niveau, 10 c'est bien »), plus la disparition
 // de Boule-de-Neige à la nuit 6 (02/12/2026, Joffray) : il file s'entraîner au record du monde et arrive le 3 chez le joueur
 // (BN_DAY, noel.js de la Clairière) ; la scène 18 devient sa lettre : le record commence
@@ -68,9 +68,10 @@ const NOEL_SCENES={
     ["balafre","shy","On… rapporte le panier. Il manque quelques biscuits."],["radar","joy","Mais on a gardé du chocolat chaud pour toi !"],
     ["guimauve","joy","Tout le monde est là… C'est le plus beau des Noëls."],
     ["barbeneige","joy",`${ME()}, tu as tenu le chalet vingt-quatre nuits. Guimauve viendra au Café toute l'année !`]]}};
-const noelDate=d=>d>31?`${d-31} janvier`:`${d===1?"1er":d} décembre`;
 // une scène est prête quand sa nuit est réussie et que sa date est arrivée
-const noelReady=n=>{const sc=NOEL_SCENES[n];return !!sc&&!S.noelRead[n]&&(S.noelStars[n]||0)>0&&xmasDay()>=sc.d};
+// plus d'attente de la date (02/12/2026, Joffray : « je veux que les histoires s'enchaînent », les jours exacts, c'est à la
+// Clairière) : la scène se joue dès la nuit réussie ; d ne sert plus qu'à l'ordre du récit
+const noelReady=n=>{const sc=NOEL_SCENES[n];return !!sc&&!S.noelRead[n]&&(S.noelStars[n]||0)>0};
 function noelScene(n,done){if(!noelReady(n)){done();return}S.noelRead[n]=1;save();noelTalk(NOEL_SCENES[n].l(),done)}
 // les scènes en attente (nuit réussie avant leur date), jouées dans l'ordre en arrivant sur la carte
 function noelPending(){const n=Object.keys(NOEL_SCENES).map(Number).find(noelReady);if(n)noelScene(n,()=>{renderNoelMap();setTimeout(noelPending,250)})}
@@ -202,7 +203,7 @@ function renderNoelMap(){
   let h=nmSVG();
   NOEL_NIGHTS.forEach((N,i)=>{const n=i+1,p=nmPt(n),op=noelNightOpen(n),st=S.noelStars[n]||0;
     const cls=!op?"lock":st===3?"gold":st?"done":n===cur?"cur":"";
-    h+=`<button class="node ${cls}${n===NOEL_NIGHTS.length?" nbig":""}" style="left:${(p.x/NM_W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(3)}%" data-noelnight="${n}" type="button" aria-label="${NOEL_NAMES[i]}, ${st} étoile${st>1?"s":""}${op?"":", verrouillée"}"><b>${n}</b>${NOEL_SCENES[n]&&!S.noelRead[n]&&op?(xmasDay()>=NOEL_SCENES[n].d?`<span class="nb nscene">!</span>`:`<span class="nsoon">suite le ${noelDate(NOEL_SCENES[n].d)}</span>`):""}<span class="nst">${[0,1,2].map(k=>`<i${k<st?' class="on"':""}>★</i>`).join("")}</span></button>`});
+    h+=`<button class="node ${cls}${n===NOEL_NIGHTS.length?" nbig":""}" style="left:${(p.x/NM_W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(3)}%" data-noelnight="${n}" type="button" aria-label="${NOEL_NAMES[i]}, ${st} étoile${st>1?"s":""}${op?"":", verrouillée"}"><b>${n}</b>${NOEL_SCENES[n]&&!S.noelRead[n]&&op?`<span class="nb nscene">!</span>`:""}<span class="nst">${[0,1,2].map(k=>`<i${k<st?' class="on"':""}>★</i>`).join("")}</span></button>`});
   const pc=noelNightOpen(cur)?nmPt(cur):{x:200,y:H-130};
   h+=`<div class="mfox" style="left:${(pc.x/NM_W*100).toFixed(2)}%;top:${(pc.y/H*100).toFixed(3)}%">${foxSVG({...FOX.roussette,acc:styleOf("acc").id||undefined},{pose:"happy"})}</div>`;
   // ceux qui sont au chalet à ce moment de l'histoire ; Guimauve ouvre le carnet, les autres bavardent (nmChat)
