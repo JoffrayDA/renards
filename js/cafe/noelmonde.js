@@ -39,7 +39,7 @@ const NOEL_SCENES={
   1:{d:1,l:()=>[["guimauve","surprise",`${ME()}… Grelot a laissé un mot. « Parti planter une graine de sapin. Je reviens vite. Gling. »`],
     ["guimauve","sad","Si le chef l'apprend, plus de tournée ! Vite, aide-moi."],
     ["nar","l-grelot","Guimauve pose un bonhomme de neige avec une clochette au cou, à la place de Grelot."],
-    ["barbeneige","joy","<i>(le papier collant enroulé autour de la barbe)</i> J'ai inventé une nouvelle technique d'emballage. On s'emballe soi-même : comme ça, on est prêt.",{over:"tape"}],
+    ["barbeneige","joy","<i>(enroulé dans du papier collant)</i> J'ai inventé une nouvelle technique d'emballage. On s'emballe soi-même : comme ça, on est prêt.",{over:"tape"}],
     ["barbeneige","open","<i>(sans regarder)</i> Grelot ! Tu as blanchi !",{over:"tape"}],
     ["guimauve","shy","C'est… le froid, chef.",{behind:"l-grelot"}],
     ["barbeneige","joy","Ah, le froid. Couvre-toi, mon petit. Ou emballe-toi !",{over:"tape"}],
@@ -123,8 +123,8 @@ const NOEL_SCENES={
     ["barbeneige","joy",`${ME()}, tu as tenu le chalet avec Guimauve. Elle viendra au Café toute l'année ! OH OH OH !`]]}};
 // la nouvelle histoire remplace l'ancienne : on la reprend du début (l'accueil, puis les scènes des nuits déjà réussies)
 if(S.noelV!==2){S.noelV=2;S.noelRead={};S.noelHello=0}
-// ce qu'on dessine par-dessus un portrait (itTalk, {over:k}) : le papier collant enroulé autour de la barbe de Barbe-Neige (nuit 1)
-const NM_OVER={tape:`<g transform="translate(0 -9)"><g stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"><path d="M31 67 Q60 77 88 64 L89 72 Q60 85 31 75Z" fill="#f6e7b0" fill-opacity=".9"/><path d="M36 80 Q60 88 83 77 L82 84 Q60 94 38 87Z" fill="#f6e7b0" fill-opacity=".9"/><path d="M88 66 Q99 70 98 78" fill="none" stroke-width="6"/><path d="M88 66 Q99 70 98 78" fill="none" stroke="#f6e7b0" stroke-width="3.6"/><circle cx="98" cy="84" r="7" fill="#f6e7b0"/><circle cx="98" cy="84" r="3.2" fill="#c9a46a"/></g><path d="M40 71 Q52 76 64 75 M44 84 Q54 88 64 87" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/></g>`};
+// ce qu'on dessine par-dessus un portrait (itTalk, {over:k}) : le papier collant enroulé autour de Barbe-Neige (nuit 1) : deux tours, plis sur les côtés là où il passe derrière (Joffray : sinon « on dirait qu'il lui scotche la bouche »)
+const NM_OVER={tape:`<g stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"><path d="M21 63 Q60 74 99 62 L100 70 Q60 82 20 71Z" fill="#f6e7b0" fill-opacity=".92"/><path d="M21 63 L17 66 L18 73 L20 71Z M99 62 L103 64 L103 72 L100 70Z" fill="#c9b27a"/><path d="M24 76 Q60 87 96 75 L96 81 Q60 93 25 82Z" fill="#f6e7b0" fill-opacity=".92"/><path d="M24 76 L21 78 L22 84 L25 82Z M96 75 L99 77 L99 83 L96 81Z" fill="#c9b27a"/><path d="M103 68 Q110 74 107 82" fill="none" stroke-width="6"/><path d="M103 68 Q110 74 107 82" fill="none" stroke="#f6e7b0" stroke-width="3.6"/><circle cx="107" cy="88" r="7" fill="#f6e7b0"/><circle cx="107" cy="88" r="3.2" fill="#c9a46a"/></g><path d="M30 67 Q45 72 60 72 M32 80 Q46 85 60 85" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>`};
 // les leurres de Guimauve : dessin dans le repère des renards (viewBox 0 -16 120 116, sol vers y = 96)
 const NM_DECOY={"l-grelot":{name:"Faux Grelot",of:"grelot"},"l-boule":{name:"Fausse Boule-de-Neige",of:"bouleneige"},"l-ramure":{name:"Faux Ramure",of:"ramure"},"l-paillette":{name:"Fausse Paillette",of:"paillette"}};
 function nmDecoy(id){const I=INK,L=(w=3)=>`stroke="${I}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;let s=`<ellipse cx="60" cy="97" rx="34" ry="6" fill="#5b4250" opacity=".14"/>`;
