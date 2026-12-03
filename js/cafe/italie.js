@@ -316,7 +316,9 @@ function itTalk(lines,done){
     // xo.behind : le renard parle caché derrière un leurre de Noël, son portrait dépasse (Guimauve qui répond à la place des absents)
     const bh=xo&&xo.behind&&typeof nmDecoy==="function";
     const pic=nar?(expr&&typeof nmDecoy==="function"?nmDecoy(expr):""):pg?pageSVG:bh?`<div class="pk pk-${xo.behind}"><div class="pk-f">${foxArt(f,{expr,portrait:1})}</div><div class="pk-d">${nmDecoy(xo.behind)}</div></div>`:foxArt(f,{expr,portrait:1,spy:xo&&xo.spy?(right?"r":1):0}).replace(/<\/svg>\s*$/,(xo&&xo.over&&typeof NM_OVER!=="undefined"&&NM_OVER[xo.over]||"")+"</svg>");
-    vn.innerHTML=`<div class="vn-who${right?" r":""}${nar?" nar":""}" aria-hidden="true">${pic}</div>
+    // xo.fx : un petit effet sur le portrait (« zzz » qui s'échappent, sursaut au réveil : Barbe-Neige, nuit 14 de Noël)
+    const fx=xo&&xo.fx?` fx-${xo.fx}`:"",zz=xo&&xo.fx==="zzz"?`<span class="vn-zzz"><i>z</i><i>z</i><i>Z</i><i>z</i></span>`:"";
+    vn.innerHTML=`<div class="vn-who${right?" r":""}${nar?" nar":""}${fx}" aria-hidden="true">${pic}${zz}</div>
     <div class="vn-box${nar?" nar":""}">${nar?"":`<b class="vn-name${right?" r":""}">${pg?"Le carnet de Nonno":f.name}</b>`}<p>${pg?`<i>« ${txt} »</i>`:nar?`<i>${txt}</i>`:txt}</p><small>${end?"Touche pour fermer":"Touche pour continuer"} <span>▼</span></small></div>`;
     vn.querySelector(".vn-who").classList.add("in")};
   vn.onclick=()=>{if(++i<lines.length)show();else{vn.remove();if(done)done()}};
