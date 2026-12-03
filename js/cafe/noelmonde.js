@@ -93,8 +93,6 @@ const nmPt=n=>({x:200+105*Math.sin((n-1)*.85),y:NM_H-NM_BOT-(n-1)*NM_GAP});
 const nmFir=(x,y,s,c="#2f7050")=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="${(2.6/s).toFixed(2)}" stroke-linejoin="round"><rect x="-4" y="6" width="8" height="10" fill="#7a4a2e"/><path d="M0 -72 L17 -44 H9 L25 -18 H14 L31 8 H-31 L-14 -18 H-25 L-9 -44 H-17Z" fill="${c}"/>`
   +`<path d="M0 -72 L7 -61 Q0 -57 -7 -61Z M-17 -44 Q0 -37 17 -44 L12 -51 Q0 -46 -12 -51Z M-25 -18 Q0 -9 25 -18 L19 -26 Q0 -19 -19 -26Z M-31 8 Q0 17 31 8 L25 0 Q0 8 -25 0Z" fill="#f4f8ff" stroke="none"/></g>`;
 const nmLamp=(x,y)=>`<g transform="translate(${x} ${y})"><circle cy="-40" r="14" fill="#ffe08a" opacity=".3"/><g stroke="${INK}" stroke-width="2"><path d="M0 0 V-34" stroke-width="4"/><path d="M0 0 V-34" stroke="#3d4560" stroke-width="2"/><rect x="-6" y="-46" width="12" height="13" rx="2" fill="#ffe08a"/><path d="M-8 -46 H8 L4 -51 H-4Z" fill="#3d4560"/></g><ellipse cy="-52" rx="6" ry="2.2" fill="#f8fbff"/></g>`;
-const nmGift=(x,y,c,b,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="2" stroke-linejoin="round"><rect x="-8" y="-12" width="16" height="12" rx="1.5" fill="${c}"/><path d="M0 -12 V0" stroke="${b}" stroke-width="3"/><path d="M0 -12 q-6 -6 -7 -1 q2 2 7 1 q6 -6 7 -1 q-2 2 -7 1Z" fill="${b}" stroke-width="1.4"/></g>`;
-const nmSnowman=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="2.4"><circle cy="-14" r="14" fill="#f8fbff"/><circle cy="-36" r="10" fill="#f8fbff"/><circle cx="-3.6" cy="-38" r="1.3" fill="${INK}" stroke="none"/><circle cx="3.6" cy="-38" r="1.3" fill="${INK}" stroke="none"/><path d="M0 -34 l8 2 -8 2Z" fill="#f0903a" stroke-width="1.2"/><path d="M-9 -28 Q0 -24 9 -28" stroke="#e0505a" stroke-width="4.4" fill="none"/></g>`;
 // le grand chalet de Barbe-Neige (01/12/2026, Joffray : « le chalet faut qu'il en impose, c'est celui du père Noël ») : soubassement de
 // pierre, deux ailes et un grand corps central à étage, toits lourds de neige et de glaçons, clocheton à grelot d'or, deux cheminées
 // qui fument, balcon à l'enseigne, grande porte cintrée à clous dorés et couronne, lanternes, sucres d'orge géants, cadeaux.
@@ -152,52 +150,7 @@ function nmBigTree(cx,by,lit){const L=["#ffe08a","#ff9aae","#a8e2ff","#b8f0a0"];
   return `<g transform="translate(${cx} ${by}) scale(2.2)">${lit?`<circle cy="-80" r="20" fill="#fff3a8" opacity=".35"/>`:""}<g stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"><rect x="-5" y="6" width="10" height="12" fill="#7a4a2e"/><path d="M0 -72 L17 -44 H9 L25 -18 H14 L31 8 H-31 L-14 -18 H-25 L-9 -44 H-17Z" fill="#2f7050"/></g>
     <path d="M0 -72 L7 -61 Q0 -57 -7 -61Z M-17 -44 Q0 -37 17 -44 L12 -51 Q0 -46 -12 -51Z M-25 -18 Q0 -9 25 -18 L19 -26 Q0 -19 -19 -26Z M-31 8 Q0 17 31 8 L25 0 Q0 8 -25 0Z" fill="#f4f8ff"/>${b}
     <path d="M0 -88 l2.5 5.2 5.7.8 -4.1 4 1 5.6 -5.1 -2.7 -5.1 2.7 1 -5.6 -4.1 -4 5.7 -.8z" fill="${lit?"#ffe680":"#d8d2c0"}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/></g>`}
-// les étapes de l'histoire sur le chemin (dessinées du côté libre du chemin)
-function nmMarks(){const side=n=>nmPt(n).x>200?95:305,y=n=>nmPt(n).y;let s="";
-  // un panneau vers la clairière (nuit 4)
-  s+=`<g transform="translate(${side(4)} ${y(4)+20})" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"><path d="M0 0 V-40" stroke-width="4"/><path d="M0 0 V-40" stroke="#8a5a3a" stroke-width="2"/><path d="M-34 -48 H24 L32 -40 L24 -32 H-34Z" fill="#e8c08a"/><text x="-4" y="-36.5" text-anchor="middle" font-family="'Zen Maru Gothic',sans-serif" font-weight="900" font-size="9" fill="#5b4250" stroke="none">Clairière</text><path d="M-30 -48 q8 -6 16 0 q8 -6 16 0" fill="none" stroke="#f8fbff" stroke-width="4" stroke-linecap="round"/></g>`;
-  // la mare gelée et les traces de sabots (nuit 9)
-  { const x=side(9),Y=y(9)+10;s+=`<ellipse cx="${x}" cy="${Y}" rx="54" ry="20" fill="#bfe3f5" stroke="${INK}" stroke-width="2.4"/><path d="M${x-30} ${Y-6} l16 0 M${x+6} ${Y+4} l20 0 M${x-10} ${Y-12} l10 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`
-    +[0,1,2,3].map(i=>`<path d="M${x-62+i*-12} ${Y+22+i*10} q2 -5 4 0 M${x-56+i*-12} ${Y+24+i*10} q2 -5 4 0" stroke="#8fa2c8" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join("")}
-  // une rangée de lanternes (nuit 14)
-  s+=[0,1,2].map(i=>nmLamp(side(14)-34+i*34,y(14)+28-i*6)).join("");
-  // le panier renversé de la bande et ses biscuits (nuit 16)
-  { const x=side(16),Y=y(16)+20;s+=`<g stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"><path d="M${x-20} ${Y} L${x-14} ${Y-20} H${x+14} L${x+20} ${Y}Z" fill="#d8a46a" transform="rotate(-70 ${x} ${Y})"/>${[[18,4],[30,-2],[40,6]].map(([d,e])=>`<circle cx="${x+d}" cy="${Y+e}" r="5" fill="#c8844a"/>`).join("")}</g>`
-    +[0,1,2,3,4].map(i=>`<g fill="#9aa8c6"><circle cx="${x+50+i*14}" cy="${Y-8-i*12}" r="2.4"/><circle cx="${x+46+i*14}" cy="${Y-13-i*12}" r="1.3"/><circle cx="${x+51+i*14}" cy="${Y-15-i*12}" r="1.3"/><circle cx="${x+55+i*14}" cy="${Y-12-i*12}" r="1.3"/></g>`).join("")}
-  // la boule de neige géante du record (nuit 18)
-  { const x=side(18),Y=y(18)+24;s+=`<ellipse cx="${x}" cy="${Y+2}" rx="40" ry="7" fill="#c7d3ec"/><circle cx="${x}" cy="${Y-30}" r="34" fill="#f8fbff" stroke="${INK}" stroke-width="2.6"/><path d="M${x-22} ${Y-44} q8 -12 22 -14" stroke="#dbe5f6" stroke-width="6" fill="none" stroke-linecap="round"/>`}
-  // le traîneau planté dans la neige (nuit 22)
-  { const x=side(22),Y=y(22)+20;s+=`<g transform="translate(${x} ${Y}) rotate(-24) scale(.62)" stroke-linejoin="round" stroke-linecap="round"><path d="M16 66 H120 Q134 66 134 54 M16 66 Q4 66 4 57 Q4 48 12 50" fill="none" stroke="${INK}" stroke-width="7"/><path d="M16 66 H120 Q134 66 134 54 M16 66 Q4 66 4 57 Q4 48 12 50" fill="none" stroke="#f2c45a" stroke-width="3.6"/><path d="M22 52 Q16 32 22 22 Q36 30 54 30 H104 Q118 28 124 12 Q138 30 128 52Z" fill="#d9414b" stroke="${INK}" stroke-width="3"/><path d="M24 46 H126" stroke="#f2c45a" stroke-width="2.6"/></g><path d="M${x-60} ${Y+16} Q${x} ${Y+2} ${x+60} ${Y+18}" fill="#f8fbff" stroke="${INK}" stroke-width="2.2"/>`
-    +[0,1,2].map(i=>`<path d="M${x+20+i*10} ${Y-40-i*8} l3 -3 m-3 0 l3 3" stroke="#ffe08a" stroke-width="2" stroke-linecap="round"/>`).join("")}
-  return s}
-function nmSVG(){const r=rng(1225),H=NM_H,P=[];for(let n=1;n<=NOEL_NIGHTS.length;n++)P.push(nmPt(n));
-  const start={x:200,y:H-400},end={x:200,y:NM_TOP-110},all=[start,...P,end];
-  let d=`M${all[0].x} ${all[0].y}`;for(let i=1;i<all.length;i++){const a=all[i-1],b=all[i];d+=` C${a.x} ${(a.y+b.y)/2} ${b.x} ${(a.y+b.y)/2} ${b.x} ${b.y}`}
-  const near=(x,y,m)=>all.some(p=>Math.hypot(p.x-x,p.y-y)<m)||P.some((p,i)=>{const q=P[i+1];if(!q)return false;const t=.5,mx=(p.x+q.x)/2,my=(p.y+q.y)/2;return Math.hypot(mx-x,my-y)<m});
-  let stars="";for(let i=0;i<50;i++)stars+=`<circle cx="${(r()*400).toFixed(1)}" cy="${(r()*220).toFixed(1)}" r="${(.6+r()*1.3).toFixed(1)}" fill="#fff8e0" opacity="${(.5+r()*.5).toFixed(2)}"/>`;
-  // sapins et décor tirés au hasard, jamais sur le chemin ni sur une étape
-  const MK=[4,9,14,16,18,22].map(n=>({x:nmPt(n).x>200?95:305,y:nmPt(n).y}));
-  let deco=[];for(let i=0;i<220&&deco.length<70;i++){const x=10+r()*380,y=NM_TOP-40+r()*(H-NM_TOP-470);if(near(x,y,62)||MK.some(m=>Math.hypot(m.x-x,m.y-y)<75)||deco.some(o=>Math.hypot(o.x-x,o.y-y)<34))continue;deco.push({x,y,k:r()})}
-  deco.sort((a,b)=>a.y-b.y);
-  const dHTML=deco.map(o=>o.k<.72?nmFir(o.x.toFixed(1),o.y.toFixed(1),(.55+o.k*.5).toFixed(2),o.k<.36?"#2f7050":"#356f54"):o.k<.82?nmSnowman(o.x.toFixed(1),o.y.toFixed(1),.8):o.k<.92?nmGift(o.x.toFixed(1),o.y.toFixed(1),["#e0505a","#7fb06a","#9ec3ef","#c9a8ec"][Math.floor(o.k*40)%4],"#f2c45a"):`<ellipse cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" rx="20" ry="6" fill="#dbe4f5"/>`).join("");
-  // des réverbères au bord du chemin, jamais dessus
-  let lamps="";for(let n=2;n<=NOEL_NIGHTS.length;n+=3){const p=nmPt(n),x=p.x>200?p.x-62:p.x+62;lamps+=nmLamp(x.toFixed(1),(p.y+26).toFixed(1))}
-  // tout le monde est rentré une fois la scène de la Grande nuit jouée (le 25 au plus tôt)
-  const lit=!!S.noelRead[NOEL_NIGHTS.length];
-  // autour du grand sapin, les amis perdus : en silhouette tant que la Grande nuit n'est pas réussie
-  const gang=[["grelot",-120,-6],["ramure",-74,14],["paillette",74,14],["barbeneige",120,-6]].map(([id,dx,dy])=>`<g transform="translate(${200+dx-26} ${NM_TOP-78+dy}) scale(.44)">${foxArt(FOX[id],lit?{pose:"happy"}:{pose:"sit",sil:true}).replace("<svg ",'<svg width="120" height="116" ')}</g>`).join("");
-  return `<svg viewBox="0 0 ${NM_W} ${H}" aria-hidden="true"><defs><linearGradient id="nm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a4a"/><stop offset=".7" stop-color="#3d4a92"/><stop offset="1" stop-color="#8a8cc8"/></linearGradient>
-      <linearGradient id="nm-aur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cf2c0" stop-opacity="0"/><stop offset=".6" stop-color="#7cf2c0" stop-opacity=".45"/><stop offset="1" stop-color="#7cf2c0" stop-opacity="0"/></linearGradient>
-      <linearGradient id="nm-snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3eaf8"/><stop offset=".5" stop-color="#f4f7fd"/><stop offset="1" stop-color="#eaf0fa"/></linearGradient></defs>
-    <rect width="${NM_W}" height="260" fill="url(#nm-sky)"/>${stars}<path d="M-20 90 Q100 30 200 80 Q300 130 420 60 L420 140 Q300 200 200 150 Q100 110 -20 170Z" fill="url(#nm-aur)"/>
-    <circle cx="330" cy="54" r="26" fill="#fff6d0" opacity=".2"/><circle cx="330" cy="54" r="18" fill="#fff8dc"/>
-    <path d="M-10 230 L60 150 L120 210 L190 130 L260 205 L330 140 L410 220 V280 H-10Z" fill="#5a64a4"/><path d="M60 150 L75 168 L66 166 L55 172Z M190 130 L206 150 L196 147 L184 154Z M330 140 L346 158 L336 156 L325 162Z" fill="#dfe6ff"/>
-    <path d="M0 240 Q100 210 200 236 Q300 210 400 240 V${H} H0Z" fill="url(#nm-snow)"/>
-    ${[...Array(9)].map((_,i)=>nmFir(10+i*48,262+(i%2)*8,.5,"#2f4a78")).join("")}
-    <path d="${d}" fill="none" stroke="#c7d3ec" stroke-width="34" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fbfdff" stroke-width="25" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c9d4ea" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"/>
-    ${nmMarks()}${dHTML}${lamps}
-    ${nmBigTree(200,NM_TOP-40,lit)}${gang}
-    ${nmFir(24,H-170,.9)}${nmFir(378,H-170,.9)}${nmLodge(200,H-36,1.12)}</svg>`}
+// la carte elle-même (nmSVG) est dans noelcarte.js, chargé juste après
 function renderNoelMap(){
   const m=$("nmap"),cur=noelCur(),tot=Object.values(S.noelStars).reduce((a,b)=>a+b,0),H=NM_H;
   let h=nmSVG();
