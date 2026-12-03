@@ -330,14 +330,17 @@ const NM_CHAT=[
   [["bouleneige","Chef, je peux rouler une boule plus grosse que le chalet ?"],["barbeneige","Après la tournée ! … Ou pendant. On verra."]],
   [["paillette","Tu as encore glissé, Ramure ?"],["ramure","Un tout petit peu."]],
   [["barbeneige","Grelot, passe-moi le ruban."],["l-grelot","…"],["barbeneige","Merci, mon petit !"]],
-  [["barbeneige","Boule-de-Neige, tu as encore grossi ?"],["guimauve","C'est l'entraînement, chef."]],
+  [["barbeneige","Boule-de-Neige, tu as encore grossi ?"],["l-boule","…"],["guimauve","C'est l'entraînement, chef."]],
   [["barbeneige","Ramure, tiens-toi droit !"],["l-ramure","…"],["guimauve","Il a mal au dos, chef."]],
   [["barbeneige","Paillette, tu ne dis plus rien ?"],["l-paillette","…"],["barbeneige","Elle boude. Comme le balai."]],
   [["barbeneige","Où sont mes lunettes ?"],["guimauve","Sur votre tête, chef."]],
   [["ramure","J'ai vraiment l'air d'un balai ?"],["paillette","Un peu."]],
   [["barbeneige","Guimauve, mes lunettes ?"],["guimauve","Sur Ramure, chef."]]];
 // quand personne n'a de quoi répondre
-const NM_SOLO={guimauve:[()=>`Plus que ${Math.max(0,25-xmasDay())} nuits avant Noël !`,"Il n'a toujours rien vu…","Je garde une tasse au chaud pour chacun.","Bon. On est entre nous, les balais."],
+// Guimauve dit ce qui va avec le moment de l'histoire (il ne « voit rien » que jusqu'à la nuit 20, elle attend seule après la 24)
+const NM_SOLO={guimauve:()=>{const R=S.noelRead,d=xmasDay(),l=["Je garde une tasse au chaud pour chacun."];
+    if(d<24)l.push(`Plus que ${25-d} nuits avant Noël !`);if(!R[20])l.push("Il n'a toujours rien vu…");
+    if(R[24]&&!R[25])l.push("Bon. On est entre nous, les balais.","Le feu est allumé. Ils vont rentrer.");if(R[25])l.push("Tout le monde est rentré !");return l},
   barbeneige:["4 811… 4 812 ! … Non, 13. Zut.","Où sont mes lunettes ?","Tout est calculé !","OH OH OH !"],grelot:["Gling-gling !"],ramure:["Doucement, la glace…"],
   bouleneige:["Je fonds jamais, promis."],paillette:["Je brille, je brille !"],"l-grelot":["…"],"l-boule":["…"],"l-ramure":["…"],"l-paillette":["…"]};
 let nmChatOn=false;
@@ -349,7 +352,7 @@ function nmChat(who){
   const P=nmPresent(),ok=NM_CHAT.filter(c=>c.every(([id])=>P.includes(id))&&(!who||c.some(([id])=>id===who)));
   let lines;
   if(ok.length)lines=ok[Math.floor(Math.random()*ok.length)];
-  else{const id=who||P[Math.floor(Math.random()*P.length)],L=NM_SOLO[id]||[];if(!L.length)return;lines=[[id,L[Math.floor(Math.random()*L.length)]]]}
+  else{const id=who||P[Math.floor(Math.random()*P.length)],S0=NM_SOLO[id],L=(typeof S0==="function"?S0():S0)||[];if(!L.length)return;lines=[[id,L[Math.floor(Math.random()*L.length)]]]}
   nmChatOn=true;lines.forEach(([id,t],i)=>setTimeout(()=>{nmSay(id,t,2600);if(i===lines.length-1)setTimeout(()=>nmChatOn=false,2600)},i*2000));
 }
 // une conversation toutes les 20 à 35 s environ, tant que la carte de Noël est ouverte
