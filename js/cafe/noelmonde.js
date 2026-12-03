@@ -36,7 +36,7 @@ const NOEL_HELLO=()=>[
   ["barbeneige","joy","<i>(il lit)</i> « Pas d'équipe complète, pas de tournée. » C'est moi qui l'ai écrite. Elle est excellente."]];
 // une scène par nuit réussie (la première fois), jouée avant les résultats ; d = ordre du récit (jour de décembre)
 const NOEL_SCENES={
-  1:{d:1,l:()=>[["guimauve","surprise",`${ME()}… Grelot a laissé un mot. « Parti planter une graine de sapin. Je reviens vite. Gling. »`],
+  1:{d:1,l:()=>[["guimauve","surprise",`${ME()}… Grelot a laissé un mot. « Parti planter une graine de sapin. Je reviens vite. Gling. »`,{over:"note"}],
     ["guimauve","sad","Si le chef l'apprend, plus de tournée ! Vite, aide-moi."],
     ["nar","l-grelot","Guimauve pose un bonhomme de neige avec une clochette au cou, à la place de Grelot."],
     ["barbeneige","joy","<i>(enroulé dans du papier collant)</i> J'ai inventé une nouvelle technique d'emballage. On s'emballe soi-même : comme ça, on est prêt.",{over:"tape"}],
@@ -44,12 +44,12 @@ const NOEL_SCENES={
     ["guimauve","shy","C'est… le froid, chef.",{behind:"l-grelot"}],
     ["barbeneige","joy","Ah, le froid. Couvre-toi, mon petit. Ou emballe-toi !",{over:"tape"}],
     ["guimauve","open","<i>(à toi, tout bas)</i> De toute façon, il n'y voit plus rien depuis des années. Avec ou sans lunettes."]]},
-  3:{d:3,l:()=>[["guimauve","surprise","Boule-de-Neige aussi ! « Parti m'entraîner pour le record du monde. La neige d'ici est trop molle. »"],
+  3:{d:3,l:()=>[["guimauve","surprise","Boule-de-Neige aussi ! « Parti m'entraîner pour le record du monde. La neige d'ici est trop molle. »",{over:"note"}],
     ["guimauve","open","Bon. Celui-là, c'est facile."],
     ["nar","l-boule","Elle roule une boule de neige et la pose à sa place."],
     ["paillette","open","… C'est juste une boule."],
     ["guimauve","joy","Exactement. Personne ne verra la différence."],
-    ["nar",null,"Un sac de lettres tombe par la cheminée."],
+    ["nar","l-sac","Un sac de lettres tombe par la cheminée."],
     ["barbeneige","surprise","DU COURRIER ! <i>(il cherche ses lunettes et les trouve dans le sac)</i> Ah, elles m'attendaient."],
     ["barbeneige","joy","<i>(il lit)</i> « Un poney. » « Un poney. » « Un dinosaure qui fait poney. » … Les enfants sont fous. J'adore."],
     ["barbeneige","open","Boule-de-Neige, tu es bien sage aujourd'hui. Tiens, trie-moi ça. <i>(il pose le sac sur la boule)</i>"]]},
@@ -124,7 +124,10 @@ const NOEL_SCENES={
 // la nouvelle histoire remplace l'ancienne : on la reprend du début (l'accueil, puis les scènes des nuits déjà réussies)
 if(S.noelV!==2){S.noelV=2;S.noelRead={};S.noelHello=0}
 // ce qu'on dessine par-dessus un portrait (itTalk, {over:k}) : le papier collant enroulé autour de Barbe-Neige (nuit 1) : deux tours, plis sur les côtés là où il passe derrière (Joffray : sinon « on dirait qu'il lui scotche la bouche »)
-const NM_OVER={tape:`<g stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"><path d="M21 63 Q60 74 99 62 L100 70 Q60 82 20 71Z" fill="#f6e7b0" fill-opacity=".92"/><path d="M21 63 L17 66 L18 73 L20 71Z M99 62 L103 64 L103 72 L100 70Z" fill="#c9b27a"/><path d="M24 76 Q60 87 96 75 L96 81 Q60 93 25 82Z" fill="#f6e7b0" fill-opacity=".92"/><path d="M24 76 L21 78 L22 84 L25 82Z M96 75 L99 77 L99 83 L96 81Z" fill="#c9b27a"/><path d="M103 68 Q110 74 107 82" fill="none" stroke-width="6"/><path d="M103 68 Q110 74 107 82" fill="none" stroke="#f6e7b0" stroke-width="3.6"/><circle cx="107" cy="88" r="7" fill="#f6e7b0"/><circle cx="107" cy="88" r="3.2" fill="#c9a46a"/></g><path d="M30 67 Q45 72 60 72 M32 80 Q46 85 60 85" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>`};
+const NM_OVER={
+  // le mot qu'elle lit (nuits 1 et 3) : une feuille griffonnée tenue devant elle
+  note:`<g transform="rotate(-8 60 66)"><rect x="40" y="50" width="40" height="34" rx="2" fill="#fffaf0" stroke="${INK}" stroke-width="1.8"/><path d="M40 56 h40" stroke="#e8b0b8" stroke-width="1"/><path d="M45 60 q4 -2 8 0 t8 0 t8 0 M45 66 q4 -2 8 0 t8 0 t10 0 M45 72 q4 -2 8 0 t8 0" stroke="#7a8ac8" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M68 76 q4 -4 8 0" stroke="#e0505a" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="64" rx="5" ry="4.4" fill="#fff6ee" stroke="${INK}" stroke-width="1.8"/><ellipse cx="82" cy="64" rx="5" ry="4.4" fill="#fff6ee" stroke="${INK}" stroke-width="1.8"/></g>`,
+  tape:`<g stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"><path d="M21 63 Q60 74 99 62 L100 70 Q60 82 20 71Z" fill="#f6e7b0" fill-opacity=".92"/><path d="M21 63 L17 66 L18 73 L20 71Z M99 62 L103 64 L103 72 L100 70Z" fill="#c9b27a"/><path d="M24 76 Q60 87 96 75 L96 81 Q60 93 25 82Z" fill="#f6e7b0" fill-opacity=".92"/><path d="M24 76 L21 78 L22 84 L25 82Z M96 75 L99 77 L99 83 L96 81Z" fill="#c9b27a"/><path d="M103 68 Q110 74 107 82" fill="none" stroke-width="6"/><path d="M103 68 Q110 74 107 82" fill="none" stroke="#f6e7b0" stroke-width="3.6"/><circle cx="107" cy="88" r="7" fill="#f6e7b0"/><circle cx="107" cy="88" r="3.2" fill="#c9a46a"/></g><path d="M30 67 Q45 72 60 72 M32 80 Q46 85 60 85" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>`};
 // les leurres de Guimauve : dessin dans le repère des renards (viewBox 0 -16 120 116, sol vers y = 96)
 const NM_DECOY={"l-grelot":{name:"Faux Grelot",of:"grelot"},"l-boule":{name:"Fausse Boule-de-Neige",of:"bouleneige"},"l-ramure":{name:"Faux Ramure",of:"ramure"},"l-paillette":{name:"Fausse Paillette",of:"paillette"}};
 function nmDecoy(id){const I=INK,L=(w=3)=>`stroke="${I}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;let s=`<ellipse cx="60" cy="97" rx="34" ry="6" fill="#5b4250" opacity=".14"/>`;
@@ -133,13 +136,18 @@ function nmDecoy(id){const I=INK,L=(w=3)=>`stroke="${I}" stroke-width="${w}" str
     <circle cx="54" cy="37" r="2.2" fill="${I}"/><circle cx="66" cy="37" r="2.2" fill="${I}"/><path d="M60 42 l12 3 -12 3Z" fill="#f0903a" ${L(1.4)}/>
     <path d="M45 53 Q60 60 75 53" stroke="${I}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M45 53 Q60 60 75 53" stroke="#e0505a" stroke-width="5" fill="none" stroke-linecap="round"/>
     <path d="M54 58 Q60 52 66 58 L67 67 H53Z" fill="#f2c45a" ${L(2.2)}/><circle cx="60" cy="69" r="2" fill="${I}"/><circle cx="60" cy="78" r="2" fill="${I}"/><circle cx="60" cy="87" r="2" fill="${I}"/>`;
-  else if(id==="l-boule")s+=`<g ${L()}><circle cx="60" cy="70" r="27" fill="#f8fbff"/></g><path d="M42 58 q8 -12 22 -14" stroke="#dbe5f6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M48 86 q12 6 26 0" stroke="#dbe5f6" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  else if(id==="l-boule")s+=`<g ${L()}><circle cx="60" cy="70" r="27" fill="#f8fbff"/></g><path d="M58 64 L80 69 L58 73Z" fill="#f0903a" ${L(2)}/><path d="M64 66.5 l2 3 M70 68 l1.4 2.4" stroke="#c0602a" stroke-width="1.2" stroke-linecap="round"/><path d="M42 58 q8 -12 22 -14" stroke="#dbe5f6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M48 86 q12 6 26 0" stroke="#dbe5f6" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   else if(id==="l-ramure")s+=`<path d="M60 22 Q50 8 40 6 M47 11 Q44 3 38 0 M60 22 Q70 8 80 6 M73 11 Q76 3 82 0" stroke="#8a5a34" stroke-width="3.4" fill="none" stroke-linecap="round"/>
     <g ${L()}><path d="M57 20 H63 V72 H57Z" fill="#c08a58"/><path d="M50 70 H70 L78 96 H42Z" fill="#e8c86a"/></g><path d="M50 78 L46 96 M56 78 L54 96 M64 78 L66 96 M70 78 L74 96" stroke="#b8923a" stroke-width="1.8"/><path d="M49 72 H71" stroke="#c0453f" stroke-width="3"/>
     <rect x="46" y="30" width="28" height="22" rx="3" fill="#fffaf2" ${L(2.2)} transform="rotate(-4 60 41)"/><circle cx="54" cy="39" r="1.8" fill="${I}"/><circle cx="66" cy="38" r="1.8" fill="${I}"/><path d="M53 47 Q60 42 67 46" stroke="${I}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
   else if(id==="l-paillette")s+=`<path d="M60 22 V30" ${L(2.4)}/><path d="M54 14 a6 6 0 0 1 12 0" fill="none" ${L(2.4)}/><g ${L()}><circle cx="60" cy="66" r="30" fill="#c8484e"/><rect x="51" y="30" width="18" height="10" rx="2" fill="#e0b040"/></g>
     <circle cx="50" cy="60" r="2.6" fill="#1d1820"/><circle cx="70" cy="59" r="2.6" fill="#1d1820"/><path d="M47 70 Q52 80 60 77 Q69 80 73 68" stroke="#1d1820" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M44 54 l3 -3 M76 53 l-3 -3" stroke="#1d1820" stroke-width="2" stroke-linecap="round"/>`;
-  return `<svg viewBox="0 -16 120 116" aria-hidden="true">${s}</svg>`}
+  else if(id==="l-sac"){
+    // le sac de lettres tombé par la cheminée : il tombe, rebondit, et des lettres s'envolent quelques secondes (CSS .nm-sac, .nm-env)
+    let env="";const R=rng(31);
+    for(let i=0;i<12;i++)env+=`<g class="nm-env" style="--dx:${Math.round(R()*130-65)}px;--dy:${Math.round(-60-R()*70)}px;--r:${Math.round(R()*160-80)}deg;animation-delay:${(.5+i*.16).toFixed(2)}s"><g transform="translate(54 48)"><rect width="13" height="9" rx="1" fill="#fffaf0" ${L(1.4)}/><path d="M0 0 L6.5 5 L13 0" fill="none" ${L(1.2)}/><circle cx="6.5" cy="5" r="1.6" fill="#e0505a"/></g></g>`;
+    s=`<ellipse class="nm-sacsh" cx="60" cy="97" rx="30" ry="6" fill="#5b4250" opacity=".14"/><g class="nm-sac"><g ${L()}><path d="M36 94 Q30 70 44 56 L48 50 H72 L76 56 Q90 70 84 94Z" fill="#c09060"/><path d="M46 52 Q60 58 74 52" fill="none" stroke-width="2.4"/></g><path d="M44 60 Q60 66 76 60" stroke="#8a5a34" stroke-width="3" fill="none"/><path d="M44 60 Q60 66 76 60" stroke="#e0505a" stroke-width="1.6" fill="none"/><path d="M42 74 l6 2 M70 82 l7 -1 M50 88 l5 -2" stroke="#9a6e44" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(52 40) rotate(-12)"><rect width="12" height="9" rx="1" fill="#fffaf0" ${L(1.3)}/><path d="M0 0 L6 5 L12 0" fill="none" ${L(1.1)}/></g><g transform="translate(60 38) rotate(14)"><rect width="12" height="9" rx="1" fill="#fff2d8" ${L(1.3)}/><path d="M0 0 L6 5 L12 0" fill="none" ${L(1.1)}/></g></g>${env}`}
+  return `<svg viewBox="0 -16 120 116" overflow="visible" aria-hidden="true">${s}</svg>`}
 // une scène est prête quand sa nuit est réussie et que sa date est arrivée
 // plus d'attente de la date (02/12/2026, Joffray : « je veux que les histoires s'enchaînent », les jours exacts, c'est à la
 // Clairière) : la scène se joue dès la nuit réussie ; d ne sert plus qu'à l'ordre du récit

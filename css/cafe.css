@@ -468,8 +468,17 @@ button.ts.arm{border-color:var(--bad);background:#ffe9e6;animation:fidget .4s in
 .vn-box small span{display:inline-block;animation:vnnext 1s ease-in-out infinite}
 .vn-name{position:absolute;top:-17px;left:18px;font-family:var(--display);font-weight:400;font-size:15px;background:var(--coral);color:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:3px 14px;box-shadow:0 3px 0 var(--ink)}
 .vn-name.r{left:auto;right:18px;background:#7fb48a}
-.vn-who.nar{align-self:center;margin:0 0 -18px;width:min(40vw,170px)}.vn-who.nar:empty{display:none}.vn-box.nar{padding-top:14px}.vn-box.nar p{color:var(--ink-soft)}
+.vn-who.nar{align-self:center;margin:0 0 -6px;width:min(40vw,170px)}.vn-who.nar:empty{display:none}.vn-box.nar{padding-top:14px}.vn-box.nar p{color:var(--ink-soft)}
 .nmguim.nmdecoy{animation:none}
+/* le sac de lettres de la nuit 3 (nmDecoy("l-sac")) : il tombe, s'écrase un peu, et les lettres s'envolent */
+.nm-sac{transform-box:fill-box;transform-origin:50% 100%;animation:nm-fall .5s cubic-bezier(.5,0,1,.6) both,nm-squash .35s .5s ease-out}
+.nm-sacsh{transform-box:fill-box;transform-origin:center;animation:nm-shadow .5s ease-in both}
+@keyframes nm-fall{from{transform:translateY(-120px)}to{transform:none}}
+@keyframes nm-squash{30%{transform:scale(1.14,.86)}65%{transform:scale(.95,1.05)}}
+@keyframes nm-shadow{from{transform:scale(.3);opacity:0}}
+.nm-env{opacity:0;animation:nm-env 2.4s ease-out both}
+@keyframes nm-env{0%{opacity:0;transform:translate(0,0) scale(.5)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.nm-sac,.nm-sacsh,.nm-env{animation:none}.nm-env{opacity:0}}
 /* Guimauve cachée derrière un leurre (itTalk, xo.behind) : elle dépasse sur le côté, un peu penchée */
 .vn-who .pk{position:relative}.vn-who .pk-d{position:relative;z-index:1}
 .vn-who .pk-f{position:absolute;width:62%;left:36%;top:10%;transform:rotate(14deg);transform-origin:30% 90%}
