@@ -103,31 +103,30 @@ const NOEL_SCENES={
     ["guimauve","shy","C'est la théière, chef. Moi, je suis là."],
     ["barbeneige","joy","Ah. Bonsoir, madame la théière.",{over:"crack"}]]},
   20:{d:22,l:()=>[["guimauve","shy","<i>(à toi, tout bas)</i> J'ai tout recollé. Il n'a rien vu."],
-    ["barbeneige","joy","FINI ! 4 812 cadeaux ! Je lève la tête pour la première fois depuis un mois. Câlin d'équipe !"],
+    ["barbeneige","joy","FINI ! 4 812 cadeaux ! Câlin d'équipe !"],
     ["nar",null,"Le balai tombe, la boule roule sous le comptoir, la boule de sapin rebondit, le nain tombe la tête la première."],
-    ["barbeneige","surprise","…"],
     ["barbeneige","open","<i>(il met ses lunettes rafistolées au papier collant, les retire, les remet)</i> Depuis quand ?",{over:"fix"}],
     ["guimauve","shy","… Le premier décembre."],
-    ["barbeneige","sad","J'ai fait l'appel à un balai pendant douze jours."],
-    ["barbeneige","sad","<i>(il enlève ses lunettes)</i> Ils sont tous partis… et je ne les ai même pas vus partir. J'avais le nez dans ma liste."],
-    ["barbeneige","open","Une équipe, ça ne se compte pas. Ça se regarde. Je vais les chercher moi-même."],
-    ["barbeneige","joy","Pas de renne ? Pas grave. Le traîneau volera tout seul. Je l'ai beaucoup encouragé."],
-    ["guimauve","surprise","Chef…"],
-    ["barbeneige","joy","TOUT EST CALCULÉ !"]]},
-  24:{d:25,l:()=>[["guimauve","surprise",`Hier soir, un grand BOUM du côté de ta clairière, ${ME()}… et ce matin, des grelots !`],
-    ["barbeneige","joy","Oh oh oh ! Atterrissage parfait. Le traîneau est un peu en accordéon, mais c'est la mode."],
-    ["barbeneige","open","Deux jours à tourner au-dessus de la forêt ! Sans renne, le traîneau ne sait pas où est la gauche."],
-    ["ramure","shy","… C'est pour ça qu'il y a un renne, chef."],
+    ["barbeneige","sad","<i>(il enlève ses lunettes)</i> Ils sont tous partis… et je ne les ai même pas vus partir."],
+    ["barbeneige","open","Très bien ! Qu'ils restent à la clairière. Je n'ai besoin de personne."],
+    ["guimauve","shy","<i>(à toi, tout bas)</i> Il dit ça… mais il dort avec la photo d'équipe sous son oreiller."]]},
+  // nuit 24 (03/12/2026, Joffray) : il part seul le 24, s'écrase à la clairière où sont les autres (histoire « La veille de Noël » de la Clairière)
+  24:{d:24,l:()=>[["guimauve","surprise","Chef ! Vous partez sans renne ?"],
+    ["barbeneige","joy","Ni renne, ni équipe ! J'ai fait cette tournée des centaines de fois."],
+    ["guimauve","open","Ramure l'a faite des centaines de fois. Vous, vous dormiez derrière."],
+    ["barbeneige","sad","<i>(tout bas, devant les leurres)</i> … C'est quand même moins drôle sans eux."],
+    ["nar",null,"Le traîneau décolle de travers, frôle le sapin, perd trois boulons et file vers la forêt."],
+    ["guimauve","joy",`Il fonce droit vers ta clairière, ${ME()}, là où sont les autres. Cours vite chez toi !`]]},
+  // le retour, à partir du 25 (après la tournée partie de la Clairière) : joué en ouvrant le monde de Noël, pas après une nuit
+  25:{d:25,back:1,l:()=>[["guimauve","surprise","Des grelots ! Ils rentrent… TOUS !"],
+    ["barbeneige","joy","Oh oh oh ! Le traîneau est un peu en accordéon, mais tout était calculé."],
     ["ramure","surprise","<i>(devant le balai)</i> C'est censé être moi ?"],
     ["grelot","surprise","Il a ma clochette !"],
-    ["bouleneige","joy","<i>(devant la boule)</i> Lui, il est très bien. Très bien roulé."],
+    ["bouleneige","joy","<i>(devant la boule)</i> Lui, il est très bien roulé."],
     ["paillette","sad","Pourquoi je suis mate ?"],
     ["balafre","shy","On rapporte votre nain. Il parlait pas beaucoup."],
-    ["radar","joy","On l'aimait bien quand même."],
-    ["barbeneige","surprise","<i>(il cherche ses lunettes pour lire la liste des retours : Ramure les porte sur ses bois)</i> Ramure ! Tu les as trouvées ! Tu es un héros !"],
-    ["ramure","joy","C'est un cadeau de notre part, chef : des lunettes toutes neuves. Les vieilles avaient plus de papier collant que de verre."],
-    ["barbeneige","sad","24 nuits sans rien remarquer… L'an prochain, je fais la liste en novembre."],
-    ["guimauve","joy","Vous dites ça tous les ans."],
+    ["ramure","joy","Chef, un cadeau de notre part à tous : des lunettes toutes neuves !"],
+    ["barbeneige","surprise","<i>(il les met)</i> Oh ! Je vous vois ! Vous êtes magnifiques. Même le balai."],
     ["barbeneige","joy",`${ME()}, tu as tenu le chalet avec Guimauve. Elle viendra au Café toute l'année ! OH OH OH !`]]}};
 // la nouvelle histoire remplace l'ancienne : on la reprend du début (l'accueil, puis les scènes des nuits déjà réussies)
 if(S.noelV!==2){S.noelV=2;S.noelRead={};S.noelHello=0}
@@ -191,7 +190,7 @@ function nmDecoy(id){const I=INK,L=(w=3)=>`stroke="${I}" stroke-width="${w}" str
 // une scène est prête quand sa nuit est réussie et que sa date est arrivée
 // plus d'attente de la date (02/12/2026, Joffray : « je veux que les histoires s'enchaînent », les jours exacts, c'est à la
 // Clairière) : la scène se joue dès la nuit réussie ; d ne sert plus qu'à l'ordre du récit
-const noelReady=n=>{const sc=NOEL_SCENES[n];return !!sc&&!S.noelRead[n]&&(S.noelStars[n]||0)>0};
+const noelReady=n=>{const sc=NOEL_SCENES[n];return !!sc&&!S.noelRead[n]&&(sc.back?!!S.noelRead[24]&&xmasDay()>=25:(S.noelStars[n]||0)>0)};
 function noelScene(n,done){if(!noelReady(n)){done();return}S.noelRead[n]=1;save();noelTalk(NOEL_SCENES[n].l(),done)}
 // les scènes en attente (nuit réussie avant leur date), jouées dans l'ordre en arrivant sur la carte
 function noelPending(){const n=Object.keys(NOEL_SCENES).map(Number).find(noelReady);if(n)noelScene(n,()=>{renderNoelMap();setTimeout(noelPending,250)})}
@@ -308,7 +307,7 @@ function noelCarnet(){const tot=Object.values(S.noelStars).reduce((a,b)=>a+b,0),
   openSheet(`<h2>Le carnet de Noël</h2><div class="pthead" style="display:flex;gap:10px;align-items:center"><div style="width:84px;flex:none">${foxSVG(FOX.guimauve,{pose:"happy"})}</div><p class="sub" style="margin:0">Jusqu'au 6 janvier, le chalet de Barbe-Neige sert sa carte de Noël. Les invités de Noël passent en VIP. Chaque nouvelle étoile rapporte des sucres d'orge (tu en as <b>${sucresN()}</b>), et tout ce que tu gagnes ici reste à toi.</p></div>
   <p class="sub" style="margin:8px 0 6px"><b>${done} / ${NOEL_NIGHTS.length} nuits</b> · ${tot} étoiles${S.noelKeep?" · Guimauve vient au Café toute l'année":" · réussis la Grande nuit de Noël pour que Guimauve vienne au Café toute l'année"}</p>
   <p class="sub" style="margin:0 0 6px"><b>L'histoire</b></p>
-  <div class="col">${S.noelHello?`<button class="btn ghost wide" data-nsc="0" type="button">L'arrivée au chalet</button>`:""}${seen.map(n=>`<button class="btn ghost wide" data-nsc="${n}" type="button">Après la nuit ${n} · ${NOEL_NAMES[n-1]}</button>`).join("")}${seen.length?"":`<p class="sub">Réussis des nuits pour connaître la suite.</p>`}</div>
+  <div class="col">${S.noelHello?`<button class="btn ghost wide" data-nsc="0" type="button">L'arrivée au chalet</button>`:""}${seen.map(n=>`<button class="btn ghost wide" data-nsc="${n}" type="button">${NOEL_SCENES[n].back?"Le retour":`Après la nuit ${n} · ${NOEL_NAMES[n-1]}`}</button>`).join("")}${seen.length?"":`<p class="sub">Réussis des nuits pour connaître la suite.</p>`}</div>
   <p class="sub" style="margin:10px 0 6px"><b>Les invités de Noël</b></p><div class="fgrid" style="grid-template-columns:repeat(3,1fr);max-width:380px;margin:0 auto 12px">${NOELF.map(f=>noelMet(f.id)?`<div class="fc hwc">${foxSVG(f,{pose:"happy"})}${f.name}</div>`:`<div class="fc hwc">${foxSVG(f,{pose:"sit",sil:true})}???</div>`).join("")}</div>
   <div class="col"><button class="btn ghost wide" data-act="noelintro" type="button">Revoir l'animation</button><button class="btn wide" data-act="noelmap" type="button">Retour à la carte</button></div>`)}
 $("sheet").addEventListener("click",e=>{const b=e.target.closest("[data-nsc]");if(!b)return;const n=+b.dataset.nsc;itTalk(n?NOEL_SCENES[n].l():NOEL_HELLO(),noelCarnet)});
@@ -318,10 +317,10 @@ $("sheet").addEventListener("click",e=>{const b=e.target.closest("[data-nsc]");i
    se tiennent devant la porte ; de temps en temps, deux d'entre eux échangent une ou deux phrases (NM_CHAT) ; toucher l'un d'eux en
    lance une. Barbe-Neige parle aux leurres sans rien remarquer ; un leurre ne répond que « … ». ---------- */
 function nmPresent(){const R=S.noelRead;
-  if(R[24])return ["guimauve","grelot","bouleneige","paillette","ramure","barbeneige"];
+  if(R[25])return ["guimauve","grelot","bouleneige","paillette","ramure","barbeneige"];
   const l=["guimauve"];
   l.push(R[1]?"l-grelot":"grelot",R[3]?"l-boule":"bouleneige",R[14]?"l-paillette":"paillette",R[8]?"l-ramure":"ramure");
-  if(!R[20])l.push("barbeneige");return l}
+  if(!R[24])l.push("barbeneige");return l}
 // place de chacun devant le chalet (x sur la carte), Guimauve toujours à gauche ; un leurre prend la place de celui qu'il remplace
 const NM_SPOT={guimauve:40,barbeneige:360,ramure:300,grelot:100,bouleneige:150,paillette:250,"l-grelot":100,"l-boule":150,"l-ramure":300,"l-paillette":250};
 const NM_CHAT=[

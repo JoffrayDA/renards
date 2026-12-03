@@ -182,7 +182,7 @@ Object.assign(STORIES,{
       ["me","surprise","Tout le monde, devant la maison, vite !",()=>actGo("me",150,300)]]},
     {at:"@porch",goal:"Le traîneau tombe ! Cours devant la maison.",showMs:3200,show:()=>sceneCrash(),lines:[
       ["grelot","surprise","Chef ! Chef, vous allez bien ???",()=>{actNear("grelot","barbeneige","up");actEmote("grelot","!")}],
-      ["barbeneige","joy","Hum hum… Mais oui, mais oui ! Bonsoir, bonsoir, je suis Barbe-Neige. Et ce n'était pas un crash : tout était calculé.",()=>{bnKO(0);musHush=0;try{MUSIC.want(clMusic())}catch(e){}actTrick("barbeneige","boing")}],
+      ["barbeneige","joy","Hum hum… Mais oui, mais oui ! Bonsoir, bonsoir ! On se connaît, non ? Peu importe. Et ce n'était pas un crash : tout était calculé.",()=>{bnKO(0);musHush=0;try{MUSIC.want(clMusic())}catch(e){}actTrick("barbeneige","boing")}],
       ["ramure","sad","Patron ! C'est ma faute, je n'aurais jamais dû me perdre.",()=>actEmote("ramure","goutte")],
       ["barbeneige","sad","Le patin est cassé net. Et il me reste toutes les maisons de la forêt à livrer avant minuit.",()=>actPose("barbeneige","sit","sad")],
       ["petitpois","sad","Alors… il n'y aura pas de Noël ?",()=>actEmote("petitpois","goutte")],

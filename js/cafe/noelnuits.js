@@ -13,7 +13,7 @@ const NOEL_NAMES=["Nuit des premiers flocons","Nuit des guirlandes","Nuit des bo
 const NOELF=FOXES.filter(f=>f.event==="noel");
 S.noelStars=S.noelStars||{};
 // ouvert à tous (01/12/2026, choix de Joffray) : plus besoin d'avoir réussi le jour de référence, seulement la nuit précédente
-// la Grande nuit (24) attend le 24 décembre : la scène parle du crash de la veille à la Clairière (03/12/2026, Joffray)
+// la Grande nuit (24) attend le 24 décembre : sa scène voit Barbe-Neige partir seul, le soir de son crash à la Clairière (03/12/2026, Joffray)
 const NOEL_LAST_DAY=24,noelDateLock=n=>n===NOEL_NIGHTS.length&&xmasDay()<NOEL_LAST_DAY&&!S.noelStars[n];
 const noelNightOpen=n=>xmasDay()>0&&!noelDateLock(n)&&(n===1||(S.noelStars[n-1]||0)>0);
 /* ---------- l'atelier de Noël ---------- */
