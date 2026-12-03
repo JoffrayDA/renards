@@ -315,7 +315,7 @@ function itTalk(lines,done){
   const show=()=>{const [who,expr,txt,xo]=lines[i],end=i===lines.length-1,pg=who==="page",nar=who==="nar",f=FOX[pg?"lorenzo":who],right=!pg&&!nar&&who!==first;
     // xo.behind : le renard parle caché derrière un leurre de Noël, son portrait dépasse (Guimauve qui répond à la place des absents)
     const bh=xo&&xo.behind&&typeof nmDecoy==="function";
-    const pic=nar?(expr&&typeof nmDecoy==="function"?nmDecoy(expr):""):pg?pageSVG:bh?`<div class="pk pk-${xo.behind}"><div class="pk-f">${foxArt(f,{expr,portrait:1})}</div><div class="pk-d">${nmDecoy(xo.behind)}</div></div>`:foxArt(f,{expr,portrait:1,spy:xo&&xo.spy?(right?"r":1):0});
+    const pic=nar?(expr&&typeof nmDecoy==="function"?nmDecoy(expr):""):pg?pageSVG:bh?`<div class="pk pk-${xo.behind}"><div class="pk-f">${foxArt(f,{expr,portrait:1})}</div><div class="pk-d">${nmDecoy(xo.behind)}</div></div>`:foxArt(f,{expr,portrait:1,spy:xo&&xo.spy?(right?"r":1):0}).replace(/<\/svg>\s*$/,(xo&&xo.over&&typeof NM_OVER!=="undefined"&&NM_OVER[xo.over]||"")+"</svg>");
     vn.innerHTML=`<div class="vn-who${right?" r":""}${nar?" nar":""}" aria-hidden="true">${pic}</div>
     <div class="vn-box${nar?" nar":""}">${nar?"":`<b class="vn-name${right?" r":""}">${pg?"Le carnet de Nonno":f.name}</b>`}<p>${pg?`<i>« ${txt} »</i>`:nar?`<i>${txt}</i>`:txt}</p><small>${end?"Touche pour fermer":"Touche pour continuer"} <span>▼</span></small></div>`;
     vn.querySelector(".vn-who").classList.add("in")};

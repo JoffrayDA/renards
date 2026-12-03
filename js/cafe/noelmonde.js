@@ -39,10 +39,11 @@ const NOEL_SCENES={
   1:{d:1,l:()=>[["guimauve","surprise",`${ME()}… Grelot a laissé un mot. « Parti planter une graine de sapin. Je reviens vite. Gling. »`],
     ["guimauve","sad","Si le chef l'apprend, plus de tournée ! Vite, aide-moi."],
     ["nar","l-grelot","Guimauve pose un bonhomme de neige avec une clochette au cou, à la place de Grelot."],
-    ["barbeneige","joy","<i>(le papier collant enroulé autour de la barbe)</i> J'ai inventé une nouvelle technique d'emballage. On s'emballe soi-même : comme ça, on est prêt."],
-    ["barbeneige","open","<i>(sans regarder)</i> Grelot ! Tu as blanchi !"],
+    ["barbeneige","joy","<i>(le papier collant enroulé autour de la barbe)</i> J'ai inventé une nouvelle technique d'emballage. On s'emballe soi-même : comme ça, on est prêt.",{over:"tape"}],
+    ["barbeneige","open","<i>(sans regarder)</i> Grelot ! Tu as blanchi !",{over:"tape"}],
     ["guimauve","shy","C'est… le froid, chef.",{behind:"l-grelot"}],
-    ["barbeneige","joy","Ah, le froid. Couvre-toi, mon petit. Ou emballe-toi !"]]},
+    ["barbeneige","joy","Ah, le froid. Couvre-toi, mon petit. Ou emballe-toi !",{over:"tape"}],
+    ["guimauve","open","<i>(à toi, tout bas)</i> De toute façon, il n'y voit plus rien depuis des années. Avec ou sans lunettes."]]},
   3:{d:3,l:()=>[["guimauve","surprise","Boule-de-Neige aussi ! « Parti m'entraîner pour le record du monde. La neige d'ici est trop molle. »"],
     ["guimauve","open","Bon. Celui-là, c'est facile."],
     ["nar","l-boule","Elle roule une boule de neige et la pose à sa place."],
@@ -122,6 +123,8 @@ const NOEL_SCENES={
     ["barbeneige","joy",`${ME()}, tu as tenu le chalet avec Guimauve. Elle viendra au Café toute l'année ! OH OH OH !`]]}};
 // la nouvelle histoire remplace l'ancienne : on la reprend du début (l'accueil, puis les scènes des nuits déjà réussies)
 if(S.noelV!==2){S.noelV=2;S.noelRead={};S.noelHello=0}
+// ce qu'on dessine par-dessus un portrait (itTalk, {over:k}) : le papier collant enroulé autour de la barbe de Barbe-Neige (nuit 1)
+const NM_OVER={tape:`<g transform="translate(0 -9)"><g stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"><path d="M31 67 Q60 77 88 64 L89 72 Q60 85 31 75Z" fill="#f6e7b0" fill-opacity=".9"/><path d="M36 80 Q60 88 83 77 L82 84 Q60 94 38 87Z" fill="#f6e7b0" fill-opacity=".9"/><path d="M88 66 Q99 70 98 78" fill="none" stroke-width="6"/><path d="M88 66 Q99 70 98 78" fill="none" stroke="#f6e7b0" stroke-width="3.6"/><circle cx="98" cy="84" r="7" fill="#f6e7b0"/><circle cx="98" cy="84" r="3.2" fill="#c9a46a"/></g><path d="M40 71 Q52 76 64 75 M44 84 Q54 88 64 87" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/></g>`};
 // les leurres de Guimauve : dessin dans le repère des renards (viewBox 0 -16 120 116, sol vers y = 96)
 const NM_DECOY={"l-grelot":{name:"Faux Grelot",of:"grelot"},"l-boule":{name:"Fausse Boule-de-Neige",of:"bouleneige"},"l-ramure":{name:"Faux Ramure",of:"ramure"},"l-paillette":{name:"Fausse Paillette",of:"paillette"}};
 function nmDecoy(id){const I=INK,L=(w=3)=>`stroke="${I}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;let s=`<ellipse cx="60" cy="97" rx="34" ry="6" fill="#5b4250" opacity=".14"/>`;
