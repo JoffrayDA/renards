@@ -59,7 +59,7 @@ FOXES.push(
 // invités de Noël (tools/noel.html) : l'histoire du sapin à la Clairière, du 1er décembre au 6 janvier ; les Nuits de Noël du Café viendront ensuite
 FOXES.push(
   {id:"grelot",event:"noel",name:"Grelot",rar:"legend",acc:"lutin",c:{b:"#e8a05e",ch:"#fff4e4",e:"#7a4a2a",s:"#7a4a2a",t:"#fff4e4"},bio:"Un petit lutin du Grand Nord. Il fait gling-gling en marchant, et les sapins poussent pour lui."},
-  {id:"barbeneige",event:"noel",name:"Barbe-Neige",rar:"legend",acc:"barbe",c:{b:"#e6dcd6",ch:"#ffffff",e:"#9a8a80",s:"#9a8a80",t:"#ffffff"},bio:"Le vieux renard du traîneau. Il lit toutes les lettres des renards, même celles écrites avec la patte."},
+  {id:"barbeneige",event:"noel",name:"Barbe-Neige",rar:"legend",acc:"barbe",more:["lunettes"],c:{b:"#e6dcd6",ch:"#ffffff",e:"#9a8a80",s:"#9a8a80",t:"#ffffff"},bio:"Le vieux renard du traîneau. Il lit toutes les lettres des renards, même celles écrites avec la patte."},
   {id:"ramure",event:"noel",name:"Ramure",rar:"legend",acc:"renne",c:{b:"#b07a52",ch:"#f7ead8",e:"#5a3a24",s:"#5a3a24",t:"#f7ead8"},bio:"Le renne de Barbe-Neige. Très fort pour tirer le traîneau, très mauvais pour glisser sur la glace."},
   {id:"guimauve",event:"noel",name:"Guimauve",rar:"legend",acc:"guimauved",c:{b:"#fffaf6",ch:"#ffffff",e:"#e3a865",s:"#e3a865",t:"#f6c9d6"},bio:"Une guimauve toute moelleuse, un peu grillée sur le dessus. Elle ne sort jamais sans sa guimauve sur un sucre d'orge."},
   {id:"paillette",event:"noel",name:"Paillette",rar:"legend",acc:"pailletteb",round:2,bauble:1,c:{b:"#d9485a",ch:"#ffe7ea",e:"#a8304a",s:"#a8304a",t:"#ffe7ea"},bio:"Une boule de Noël vivante, tombée d'un sapin. Elle fait ses guirlandes avec les étoiles qui tombent."},
