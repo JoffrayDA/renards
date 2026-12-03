@@ -109,6 +109,8 @@ const NOEL_SCENES={
     ["barbeneige","open","<i>(il met ses lunettes rafistolées au papier collant, les retire, les remet)</i> Depuis quand ?",{over:"fix"}],
     ["guimauve","shy","… Le premier décembre."],
     ["barbeneige","sad","J'ai fait l'appel à un balai pendant douze jours."],
+    ["barbeneige","sad","<i>(il enlève ses lunettes)</i> Ils sont tous partis… et je ne les ai même pas vus partir. J'avais le nez dans ma liste."],
+    ["barbeneige","open","Une équipe, ça ne se compte pas. Ça se regarde. Je vais les chercher moi-même."],
     ["barbeneige","joy","Pas de renne ? Pas grave. Le traîneau volera tout seul. Je l'ai beaucoup encouragé."],
     ["guimauve","surprise","Chef…"],
     ["barbeneige","joy","TOUT EST CALCULÉ !"]]},
