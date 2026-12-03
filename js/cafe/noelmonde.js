@@ -20,6 +20,7 @@ let inNoel=false;
    Paillette le 15 ; la bande passe avant d'y arriver le 19) ; Guimauve et le joueur les remplacent par des leurres (NM_DECOY), posés
    devant le chalet sur la carte. Il ne voit rien, et cherche ses lunettes chaque fois qu'il lit. Nuit 20 : le câlin d'équipe fait tout
    tomber, il part les chercher en traîneau sans renne (le crash de la Clairière, le 24). Nuit 24 : tout le monde rentre.
+   {behind:leurre} en 4e élément : Guimauve parle cachée derrière son leurre (portrait qui dépasse, itTalk).
    Une ligne ["nar", leurre ou null, texte] est une didascalie : pas de nom, le dessin du leurre en portrait (itTalk, italie.js). */
 const NOEL_HELLO=()=>[
   ["guimauve","joy",`Bienvenue au chalet de Barbe-Neige, ${ME()} ! Moi, c'est Guimauve.`],
@@ -40,7 +41,7 @@ const NOEL_SCENES={
     ["nar","l-grelot","Guimauve pose un bonhomme de neige avec une clochette au cou, à la place de Grelot."],
     ["barbeneige","joy","<i>(le papier collant enroulé autour de la barbe)</i> J'ai inventé une nouvelle technique d'emballage. On s'emballe soi-même : comme ça, on est prêt."],
     ["barbeneige","open","<i>(sans regarder)</i> Grelot ! Tu as blanchi !"],
-    ["guimauve","shy","C'est… le froid, chef."],
+    ["guimauve","shy","C'est… le froid, chef.",{behind:"l-grelot"}],
     ["barbeneige","joy","Ah, le froid. Couvre-toi, mon petit. Ou emballe-toi !"]]},
   3:{d:3,l:()=>[["guimauve","surprise","Boule-de-Neige aussi ! « Parti m'entraîner pour le record du monde. La neige d'ici est trop molle. »"],
     ["guimauve","open","Bon. Celui-là, c'est facile."],
@@ -53,9 +54,9 @@ const NOEL_SCENES={
     ["barbeneige","open","Boule-de-Neige, tu es bien sage aujourd'hui. Tiens, trie-moi ça. <i>(il pose le sac sur la boule)</i>"]]},
   6:{d:5,l:()=>[["barbeneige","surprise","L'APPEL ! <i>(il prend sa liste et cherche ses lunettes : elles sont sur Guimauve)</i> Rends-les-moi, voleuse !"],
     ["barbeneige","open","Grelot ?"],
-    ["guimauve","shy","<i>(cachée derrière le bonhomme)</i> Gling… gling ?"],
+    ["guimauve","shy","Gling… gling ?",{behind:"l-grelot"}],
     ["barbeneige","open","Boule-de-Neige ?"],
-    ["guimauve","shy","… Il médite."],
+    ["guimauve","shy","… Il médite.",{behind:"l-boule"}],
     ["barbeneige","joy","Moi aussi, je médite. Je médite sur 4 812 cadeaux. Ommm… OMMMMM…"],
     ["ramure","shy","<i>(à toi, tout bas)</i> Moi, je ne sais pas mentir. S'il me pose une question, j'avoue tout."],
     ["ramure","open","Et si Grelot s'était perdu ? Je connais la forêt. Je vais le chercher."]]},
@@ -65,7 +66,7 @@ const NOEL_SCENES={
     ["guimauve","open","On voit que c'est un balai <i>triste</i>. C'est très différent."],
     ["barbeneige","joy","<i>(il empile des cadeaux en tour)</i> Plus c'est haut, plus c'est près du ciel. Plus c'est près du ciel, moins il faut voler. Tout est calculé !"],
     ["barbeneige","open","Ramure ! Tu as maigri ! Tiens-moi ça, mon grand. <i>(il pose la tour sur le balai, qui plie)</i>"],
-    ["guimauve","shy","<i>(voix grave)</i> … Oui chef."]]},
+    ["guimauve","shy","<i>(voix grave)</i> … Oui chef.",{behind:"l-ramure"}]]},
   11:{d:11,l:()=>[["barbeneige","surprise","<i>(il bâille, les yeux ronds)</i> J'ai dormi quatre minutes cette semaine. Deux le mardi, deux dans le four."],
     ["barbeneige","joy","Essayons le harnais sur Ramure !"],
     ["guimauve","surprise","Non ! Il… a mal au dos !"],
@@ -76,7 +77,7 @@ const NOEL_SCENES={
     ["nar","l-paillette","Elle dessine un sourire sur la boule."],
     ["barbeneige","open","<i>(il lit la liste et cherche ses lunettes : elles sont sur son front)</i> Où sont mes… Ah. Bon."],
     ["barbeneige","open","« Paillette, sage toute l'année »… Paillette, tu brilles moins. Tu couves quel… zzz…"],
-    ["guimauve","shy","C'est le mat, chef. C'est à la mode. … Chef ?"],
+    ["guimauve","shy","C'est le mat, chef. C'est à la mode. … Chef ?",{behind:"l-paillette"}],
     ["barbeneige","surprise","<i>(il se réveille en sursaut)</i> UN DINOSAURE QUI FAIT PONEY ! … Pardon. Où j'en étais ?"]]},
   16:{d:16,l:()=>[["balafre","open","C'est ici, le goûter ? Les biscuits, c'est le tribut."],
     ["filou","joy","Ouais ouais, bien vu chef !"],
@@ -95,7 +96,7 @@ const NOEL_SCENES={
     ["barbeneige","joy","Parler à un bonhomme de neige ! Quelle drôle d'idée. Hein, Grelot ?"],
     ["nar","l-grelot","Le nouveau bonhomme, trop près du feu, coule un peu."],
     ["barbeneige","surprise","Grelot ! Tu fonds ?!"],
-    ["guimauve","shy","Il est… ému, chef."],
+    ["guimauve","shy","Il est… ému, chef.",{behind:"l-grelot"}],
     ["barbeneige","sad","Moi aussi. <i>(il se mouche dans la liste)</i> Zut."]]},
   20:{d:22,l:()=>[["barbeneige","joy","FINI ! 4 812 cadeaux ! Je lève la tête pour la première fois depuis un mois. Câlin d'équipe !"],
     ["nar",null,"Le balai tombe, la boule roule sous le comptoir, la boule de sapin rebondit, le bonhomme s'affaisse."],
