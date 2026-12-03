@@ -92,21 +92,18 @@ const NOEL_SCENES={
     ["barbeneige","joy","Amuse-toi bien, Grelot !"],
     ["guimauve","sad","<i>(à toi, en sortant un autre nain du placard)</i> On ne dit rien. J'en ai d'autres."]]},
   // nuit 18 refaite (03/12/2026, Joffray) : la lettre de Ramure, la tape dans le dos, et Barbe-Neige qui casse toute la fausse équipe
-  18:{d:18,l:()=>[["barbeneige","surprise","Un papier sous la porte ! <i>(il cherche ses lunettes partout et finit par les sortir de la théière)</i> … Très bonne cachette."],
-    ["barbeneige","open",`<i>(il lit)</i> « Chef, je suis parti chercher tous les autres, dans la clairière de ${ME()}. Je les ramène pour la tournée. Ramure. »`],
-    ["barbeneige","surprise","Chercher les autres ? Il a perdu la boule ou quoi ? Ils sont tous là ! Hein, les gars ?"],
-    ["nar","l-feu","Il donne une grande tape dans le dos du faux Grelot. Le nain de jardin s'envole… et atterrit dans la cheminée."],
-    ["barbeneige","surprise","GRELOT !!! TU ES DANS LE FEU !!!"],
-    ["nar","l-ecrase","Barbe-Neige fait un bond en arrière… et s'assoit sur la boule de neige et la boule de sapin. SPLOTCH. CRAC."],
-    ["barbeneige","sad","BOULE-DE-NEIGE ! PAILLETTE ! Je vous ai aplatis !"],
-    ["nar","l-balaicasse","Il s'accroche aux bois de Ramure pour se relever. Le balai casse en deux."],
-    ["barbeneige","sad","RAMURE ! PAS TOI !"],
-    ["nar",null,"Ses lunettes tombent. Il marche dessus."],
-    ["barbeneige","surprise","Je ne vois plus rien ! J'ai cassé toute l'équipe !",{over:"crack"}],
-    ["barbeneige","open","<i>(il se tourne vers la théière)</i> Guimauve, dis-moi la vérité… pourquoi tu as une anse ?",{over:"crack"}],
+  18:{d:18,l:()=>[["barbeneige","surprise","Un papier sous la porte !"],
+    ["barbeneige","open",`<i>(il lit)</i> « Chef, on est tous à la clairière de ${ME()}. Boule-de-Neige, Ramure, Paillette et moi. On rentre pour la tournée. Grelot. »`],
+    ["barbeneige","surprise","Tous à la clairière ? Il a perdu la boule ou quoi ? Ils sont tous là ! Hein, les gars ? <i>(PAF ! une grande tape dans le dos du nain)</i>"],
+    ["guimauve","shy","Chef… Grelot est dans la cheminée."],
+    ["barbeneige","surprise","GRELOT !!! <i>(il fait un bond en arrière)</i> … SPLOTCH. CRAC."],
+    ["guimauve","open","Et là, vous êtes assis sur Boule-de-Neige et Paillette."],
+    ["barbeneige","sad","PARDON !!! <i>(il s'accroche aux bois de Ramure pour se relever)</i> … CRAC."],
+    ["guimauve","shy","Ça, c'était Ramure."],
+    ["barbeneige","surprise","<i>(ses lunettes pendent, toutes fêlées)</i> Je ne vois plus rien ! J'ai cassé toute l'équipe !",{over:"crack"}],
+    ["barbeneige","open","Guimauve, dis-moi la vérité… pourquoi tu as une anse ?",{over:"crack"}],
     ["guimauve","shy","C'est la théière, chef. Moi, je suis là."],
-    ["barbeneige","joy","Ah. Bonsoir, madame la théière.",{over:"crack"}],
-    ["guimauve","sad","<i>(à toi, tout bas)</i> Vite : un nain, une boule, une boule de sapin et un balai. Avant qu'il retrouve ses lunettes."]]},
+    ["barbeneige","joy","Ah. Bonsoir, madame la théière.",{over:"crack"}]]},
   20:{d:22,l:()=>[["barbeneige","joy","FINI ! 4 812 cadeaux ! Je lève la tête pour la première fois depuis un mois. Câlin d'équipe !"],
     ["nar",null,"Le balai tombe, la boule roule sous le comptoir, la boule de sapin rebondit, le nain tombe la tête la première."],
     ["barbeneige","surprise","…"],
@@ -373,3 +370,6 @@ function mondeArtNoel(){
   return `<defs>${mSky("mwn","#121a4a","#5a62ac")}<linearGradient id="mwa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cf2c0" stop-opacity="0"/><stop offset=".6" stop-color="#7cf2c0" stop-opacity=".45"/><stop offset="1" stop-color="#7cf2c0" stop-opacity="0"/></linearGradient><linearGradient id="mwb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d79cf2" stop-opacity="0"/><stop offset=".6" stop-color="#d79cf2" stop-opacity=".35"/><stop offset="1" stop-color="#d79cf2" stop-opacity="0"/></linearGradient></defs>`+s}
 MONDES.unshift({id:"noel",name:"Noël",sub:"Le chalet de Barbe-Neige · jusqu'au 6 janvier",host:"guimauve",unit:"Nuit",show:()=>xmasDay()>0,max:()=>NOEL_NIGHTS.length*3,
   stars:()=>Object.values(S.noelStars).reduce((a,b)=>a+b,0),day:()=>noelCur(),last:()=>NOEL_NIGHTS.length,open:()=>xmasDay()>0,art:()=>mondeArtNoel()});
+
+// pour tester une scène de Noël tout de suite : cafe.html?noelscene=18 (rejoue la scène, n'écrit rien)
+{const n=+new URLSearchParams(location.search).get("noelscene");if(n&&NOEL_SCENES[n])setTimeout(()=>itTalk(NOEL_SCENES[n].l()),900)}
