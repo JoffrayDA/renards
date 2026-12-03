@@ -317,8 +317,12 @@ function itTalk(lines,done){
     const bh=xo&&xo.behind&&typeof nmDecoy==="function";
     const pic=nar?(expr&&typeof nmDecoy==="function"?nmDecoy(expr):""):pg?pageSVG:bh?`<div class="pk pk-${xo.behind}"><div class="pk-f">${foxArt(f,{expr,portrait:1})}</div><div class="pk-d">${nmDecoy(xo.behind)}</div></div>`:foxArt(f,{expr,portrait:1,spy:xo&&xo.spy?(right?"r":1):0}).replace(/<\/svg>\s*$/,(xo&&xo.over&&typeof NM_OVER!=="undefined"&&NM_OVER[xo.over]||"")+"</svg>");
     // xo.fx : un petit effet sur le portrait (« zzz » qui s'échappent, sursaut au réveil : Barbe-Neige, nuit 14 de Noël)
+    // zzz : les yeux se ferment après 1,5 s, puis les « z » ; startle : encore endormi 1 s, puis le cri et le bond (Joffray, 03/12/2026)
     const fx=xo&&xo.fx?` fx-${xo.fx}`:"",zz=xo&&xo.fx==="zzz"?`<span class="vn-zzz"><i>z</i><i>z</i><i>Z</i><i>z</i></span>`:"";
-    vn.innerHTML=`<div class="vn-who${right?" r":""}${nar?" nar":""}${fx}" aria-hidden="true">${pic}${zz}</div>
+    let pc=pic;
+    if(xo&&xo.fx==="zzz")pc=`<div class="vn-stack">${foxArt(f,{expr:"open",portrait:1})}<div class="vn-alt vn-alt-in">${foxArt(f,{expr:"shut",portrait:1})}</div></div>`;
+    if(xo&&xo.fx==="startle")pc=`<div class="vn-stack"><div class="vn-main">${pic}</div><div class="vn-alt vn-alt-out">${foxArt(f,{expr:"shut",portrait:1})}</div></div>`;
+    vn.innerHTML=`<div class="vn-who${right?" r":""}${nar?" nar":""}${fx}" aria-hidden="true">${pc}${zz}</div>
     <div class="vn-box${nar?" nar":""}">${nar?"":`<b class="vn-name${right?" r":""}">${pg?"Le carnet de Nonno":f.name}</b>`}<p>${pg?`<i>« ${txt} »</i>`:nar?`<i>${txt}</i>`:txt}</p><small>${end?"Touche pour fermer":"Touche pour continuer"} <span>▼</span></small></div>`;
     vn.querySelector(".vn-who").classList.add("in")};
   vn.onclick=()=>{if(++i<lines.length)show();else{vn.remove();if(done)done()}};

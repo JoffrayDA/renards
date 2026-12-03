@@ -471,14 +471,18 @@ button.ts.arm{border-color:var(--bad);background:#ffe9e6;animation:fidget .4s in
 .vn-who.nar{align-self:center;margin:0 0 -6px;width:min(40vw,170px)}.vn-who.nar:empty{display:none}.vn-box.nar{padding-top:14px}.vn-box.nar p{color:var(--ink-soft)}
 .nmguim.nmdecoy{animation:none}
 /* effets de portrait (itTalk, xo.fx) : les « z » qui s'échappent d'un dormeur, le sursaut au réveil */
-.vn-zzz{position:absolute;left:62%;top:4%;width:30%;height:40%;pointer-events:none}
+.vn-stack{position:relative}.vn-alt{position:absolute;inset:0}
+.vn-alt-in{opacity:0;animation:vn-show .25s 1.5s forwards}.vn-alt-out{animation:vn-hide .1s 1s forwards}
+@keyframes vn-show{to{opacity:1}}@keyframes vn-hide{to{opacity:0;visibility:hidden}}
+.vn-zzz{position:absolute;left:4%;top:4%;width:30%;height:40%;pointer-events:none}
 .vn-who.r .vn-zzz{transform:scaleX(-1)}
-.vn-zzz i{position:absolute;left:0;bottom:0;font:400 22px/1 var(--display);font-style:normal;color:#8fa2d8;-webkit-text-stroke:1.5px var(--ink);opacity:0;animation:vn-z 2.4s ease-out infinite}
-.vn-zzz i:nth-child(2){animation-delay:.6s;font-size:26px}.vn-zzz i:nth-child(3){animation-delay:1.2s;font-size:32px}.vn-zzz i:nth-child(4){animation-delay:1.8s}
-@keyframes vn-z{0%{opacity:0;transform:translate(0,0) rotate(-10deg) scale(.6)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(34px,-60px) rotate(14deg) scale(1.1)}}
-.vn-who.fx-startle svg{animation:vn-startle .9s cubic-bezier(.2,1.6,.4,1)}
+.vn-zzz i{position:absolute;left:0;bottom:0;font:400 22px/1 var(--display);font-style:normal;color:#8fa2d8;-webkit-text-stroke:1.5px var(--ink);opacity:0;animation:vn-z 2.4s 1.7s ease-out infinite}
+.vn-zzz i:nth-child(2){animation-delay:2.3s;font-size:26px}.vn-zzz i:nth-child(3){animation-delay:2.9s;font-size:32px}.vn-zzz i:nth-child(4){animation-delay:3.5s}
+@keyframes vn-z{0%{opacity:0;transform:translate(0,0) rotate(-10deg) scale(.6)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-34px,-60px) rotate(-14deg) scale(1.1)}}
+.vn-who.fx-startle .vn-main svg{animation:vn-startle .9s 1s cubic-bezier(.2,1.6,.4,1)}
+.vn:has(.fx-startle) .vn-box p{opacity:0;animation:vn-show .01s 1s forwards}
 @keyframes vn-startle{0%{transform:translateY(0) scale(1)}18%{transform:translateY(-46px) scale(1.12,1.18) rotate(-4deg)}30%{transform:translateY(-46px) scale(1.12,1.18) rotate(5deg)}42%{transform:translateY(-40px) rotate(-5deg)}60%{transform:translateY(0) scale(1.1,.9)}75%{transform:scale(.97,1.04)}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){.vn-zzz i,.vn-who.fx-startle svg{animation:none}.vn-zzz i{opacity:1;position:static}}
+@media (prefers-reduced-motion:reduce){.vn-zzz i,.vn-who.fx-startle .vn-main svg{animation:none}.vn-zzz i{opacity:1;position:static}}
 /* le sac de lettres de la nuit 3 (nmDecoy("l-sac")) : il tombe, s'écrase un peu, et les lettres s'envolent */
 .nm-sac{transform-box:fill-box;transform-origin:50% 100%;animation:nm-fall .5s cubic-bezier(.5,0,1,.6) both,nm-squash .35s .5s ease-out}
 .nm-sacsh{transform-box:fill-box;transform-origin:center;animation:nm-shadow .5s ease-in both}
