@@ -116,6 +116,8 @@ const NOEL_SCENES={
     ["barbeneige","joy","TOUT EST CALCULÉ !"]]},
   24:{d:25,l:()=>[["guimauve","surprise",`Hier soir, un grand BOUM du côté de ta clairière, ${ME()}… et ce matin, des grelots !`],
     ["barbeneige","joy","Oh oh oh ! Atterrissage parfait. Le traîneau est un peu en accordéon, mais c'est la mode."],
+    ["barbeneige","open","Deux jours à tourner au-dessus de la forêt ! Sans renne, le traîneau ne sait pas où est la gauche."],
+    ["ramure","shy","… C'est pour ça qu'il y a un renne, chef."],
     ["ramure","surprise","<i>(devant le balai)</i> C'est censé être moi ?"],
     ["grelot","surprise","Il a ma clochette !"],
     ["bouleneige","joy","<i>(devant la boule)</i> Lui, il est très bien. Très bien roulé."],
@@ -274,8 +276,8 @@ function renderNoelMap(){
   let h=nmSVG();
   NOEL_NIGHTS.forEach((N,i)=>{const n=i+1,p=nmPt(n),op=noelNightOpen(n),st=S.noelStars[n]||0;
     const cls=!op?"lock":st===3?"gold":st?"done":n===cur?"cur":"";
-    h+=`<button class="node ${cls}${n===NOEL_NIGHTS.length?" nbig":""}" style="left:${(p.x/NM_W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(3)}%" data-noelnight="${n}" type="button" aria-label="${NOEL_NAMES[i]}, ${st} étoile${st>1?"s":""}${op?"":", verrouillée"}"><b>${n}</b>${NOEL_SCENES[n]&&!S.noelRead[n]&&op?`<span class="nb nscene">!</span>`:""}<span class="nst">${[0,1,2].map(k=>`<i${k<st?' class="on"':""}>★</i>`).join("")}</span></button>`});
-  const pc=noelNightOpen(cur)?nmPt(cur):{x:200,y:H-130};
+    h+=`<button class="node ${cls}${n===NOEL_NIGHTS.length?" nbig":""}" style="left:${(p.x/NM_W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(3)}%" data-noelnight="${n}" type="button" aria-label="${NOEL_NAMES[i]}, ${st} étoile${st>1?"s":""}${op?"":", verrouillée"}"><b>${n}</b>${NOEL_SCENES[n]&&!S.noelRead[n]&&op?`<span class="nb nscene">!</span>`:""}<span class="nst">${[0,1,2].map(k=>`<i${k<st?' class="on"':""}>★</i>`).join("")}</span>${noelDateLock(n)?`<span class="ndate">24 déc.</span>`:""}</button>`});
+  const pc=noelNightOpen(cur)?nmPt(cur):noelDateLock(cur)?nmPt(cur-1):{x:200,y:H-130};
   h+=`<div class="mfox" style="left:${(pc.x/NM_W*100).toFixed(2)}%;top:${(pc.y/H*100).toFixed(3)}%">${foxSVG({...FOX.roussette,acc:styleOf("acc").id||undefined},{pose:"happy"})}</div>`;
   // ceux qui sont au chalet à ce moment de l'histoire ; Guimauve ouvre le carnet, les autres bavardent (nmChat)
   h+=nmPresent().map(id=>{const D=NM_DECOY[id];return `<button class="nmguim${D?" nmdecoy":""}" style="left:${(NM_SPOT[id]/NM_W*100).toFixed(2)}%;top:${((H-10)/H*100).toFixed(3)}%" data-nmf="${id}"${id==="guimauve"?' data-act="noelcarnet"':""} type="button" aria-label="${D?D.name:FOX[id].name}">${D?nmDecoy(id):foxSVG(FOX[id],{pose:"happy"})}</button>`}).join("");

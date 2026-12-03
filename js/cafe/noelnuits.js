@@ -13,7 +13,9 @@ const NOEL_NAMES=["Nuit des premiers flocons","Nuit des guirlandes","Nuit des bo
 const NOELF=FOXES.filter(f=>f.event==="noel");
 S.noelStars=S.noelStars||{};
 // ouvert à tous (01/12/2026, choix de Joffray) : plus besoin d'avoir réussi le jour de référence, seulement la nuit précédente
-const noelNightOpen=n=>xmasDay()>0&&(n===1||(S.noelStars[n-1]||0)>0);
+// la Grande nuit (24) attend le 24 décembre : la scène parle du crash de la veille à la Clairière (03/12/2026, Joffray)
+const NOEL_LAST_DAY=24,noelDateLock=n=>n===NOEL_NIGHTS.length&&xmasDay()<NOEL_LAST_DAY&&!S.noelStars[n];
+const noelNightOpen=n=>xmasDay()>0&&!noelDateLock(n)&&(n===1||(S.noelStars[n-1]||0)>0);
 /* ---------- l'atelier de Noël ---------- */
 // le monde de Noël a son propre équipement, payé en sucres d'orge (02/12/2026, Joffray : « on va pas faire un vin chaud par un
 // vin chaud, il faut qu'il y ait de la difficulté ») : S.noelOwn, lu par noelOwn (data.js) pendant une nuit. Avant, aucune
@@ -110,7 +112,7 @@ function endNoel(){
 const sapinMini=(k=1)=>`<svg viewBox="0 0 40 44" aria-hidden="true"><g stroke="${INK}" stroke-width="${2/k}" stroke-linejoin="round"><rect x="17" y="34" width="6" height="7" fill="#a9785a"/><path d="M20 4 L32 20 H26 L35 34 H5 L14 20 H8Z" fill="#5f9468"/></g><circle cx="15" cy="27" r="2" fill="#e0505a"/><circle cx="25" cy="23" r="2" fill="#f2c45a"/><circle cx="22" cy="30" r="2" fill="#9ec3ef"/><path d="M20 0 l1.4 3 3.2.4 -2.4 2.2 .6 3.2 -2.8 -1.6 -2.8 1.6 .6 -3.2 -2.4 -2.2 3.2 -.4z" fill="#ffe680" stroke="${INK}" stroke-width="1.2"/></svg>`;
 function noelSheet(){const tot=Object.values(S.noelStars).reduce((a,b)=>a+b,0),done=Object.values(S.noelStars).filter(x=>x).length;
   const cell=(N,i)=>{const n=i+1,op=noelNightOpen(n),st=S.noelStars[n]||0;
-    return `<button class="nn${op?"":" nlock"}${st?" ok":""}" data-noelnight="${n}" type="button" aria-label="${NOEL_NAMES[i]}"><b>${n}</b><span>${st?`${"★".repeat(st)}<em>${"★".repeat(3-st)}</em>`:op?"Jouer":`<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><rect x="5" y="9" width="10" height="8" rx="2" fill="currentColor"/><path d="M7 9 V6 a3 3 0 0 1 6 0 V9" fill="none" stroke="currentColor" stroke-width="2"/></svg>`}</span></button>`};
+    return `<button class="nn${op?"":" nlock"}${st?" ok":""}" data-noelnight="${n}" type="button" aria-label="${NOEL_NAMES[i]}"><b>${n}</b><span>${st?`${"★".repeat(st)}<em>${"★".repeat(3-st)}</em>`:op?"Jouer":noelDateLock(n)?"24 déc.":`<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><rect x="5" y="9" width="10" height="8" rx="2" fill="currentColor"/><path d="M7 9 V6 a3 3 0 0 1 6 0 V9" fill="none" stroke="currentColor" stroke-width="2"/></svg>`}</span></button>`};
   openSheet(`<h2>Les nuits de Noël</h2><p class="sub">Jusqu'au 6 janvier, le café sert sa carte de Noël : vin chaud, pain d'épice, sucres d'orge, bûche… Les invités de Noël passent en VIP et donnent un sucre d'orge. Chaque nouvelle étoile rapporte des sucres d'orge, à dépenser dans la boutique de Noël de la Clairière. Tu en as <b>${sucresN()}</b>.</p>
   <p class="sub" style="margin:0 0 6px"><b>${done} / ${NOEL_NIGHTS.length} nuits</b> · ${tot} étoiles${S.noelKeep?" · Guimauve vient toute l'année":" · réussis la Grande nuit de Noël pour garder Guimauve au café"}</p>
   <div class="nngrid">${NOEL_NIGHTS.map(cell).join("")}</div>
@@ -118,7 +120,7 @@ function noelSheet(){const tot=Object.values(S.noelStars).reduce((a,b)=>a+b,0),d
   <div class="col"><button class="btn ghost wide" data-act="noelintro" type="button">Revoir l'animation</button></div>`);
 }
 function noelNightSheet(n){
-  if(!noelNightOpen(n)){const N=NOEL_NIGHTS[n-1];toast(!xmasDay()?"Les nuits de Noël sont finies pour cette année.":"Réussis d'abord la nuit précédente.");return}
+  if(!noelNightOpen(n)){const N=NOEL_NIGHTS[n-1];toast(!xmasDay()?"Les nuits de Noël sont finies pour cette année.":noelDateLock(n)?"La Grande nuit de Noël ouvre le 24 décembre.":"Réussis d'abord la nuit précédente.");return}
   const N=NOEL_NIGHTS[n-1],c=cfgOf(N.base),g=noelGoal(n),st=S.noelStars[n]||0,menu=Object.keys(REC).filter(k=>!REC[k].w&&!(REC[k].day>=N.base));
   openSheet(`<h2>${NOEL_NAMES[n-1]}</h2><div class="stars" style="font-size:30px">${"★".repeat(st)}<em>${"★".repeat(3-st)}</em></div>
   <p class="sub">Nuit ${n} sur ${NOEL_NIGHTS.length}. ${c.c} clients${c.max>1?`, jusqu'à ${c.max} articles par commande`:""}. Les VIP sont les invités de Noël.</p>

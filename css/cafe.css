@@ -814,3 +814,5 @@ button.home{padding:0;cursor:pointer}
 .fr-skip{position:absolute;right:14px;top:12px;font-size:13px;color:#5b4250;opacity:.55;animation:fr-hide .3s linear forwards}
 @keyframes fr-hide{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){#frintro *{animation-duration:.01s!important}}
+/* la Grande nuit attend le 24 décembre : date sous le rond */
+.nmap .node .ndate{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);white-space:nowrap;background:#e0505a;color:#fff;font-size:11px;font-weight:900;padding:2px 8px;border-radius:10px;border:2px solid var(--ink,#5b4250);line-height:1.2}
