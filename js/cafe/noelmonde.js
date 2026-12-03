@@ -85,25 +85,32 @@ const NOEL_SCENES={
     ["filou","joy","Ouais ouais, bien vu chef !"],
     ["radar","joy","Et lui, il a l'air sympa. Il vient avec nous."],
     ["nar","l-grelot","Radar emporte le nain de jardin."],
-    ["barbeneige","joy","<i>(sous une montagne de lettres, on ne voit que son bonnet)</i> Bonsoir les enfants, servez-vous ! Et si vous voyez mes lunettes, dites-leur que je les aime."],
+    ["barbeneige","joy","Bonsoir les enfants, servez-vous ! Et si vous voyez mes lunettes, dites-leur que je les aime.",{over:"pile"}],
     ["balafre","shy","… Il est bizarre, le vieux."],
     ["radar","joy","J'aime bien."],
     ["guimauve","surprise","Ils emportent Grelot !!!"],
     ["barbeneige","joy","Amuse-toi bien, Grelot !"],
     ["guimauve","sad","<i>(à toi, en sortant un autre nain du placard)</i> On ne dit rien. J'en ai d'autres."]]},
-  18:{d:18,l:()=>[["barbeneige","surprise","Une lettre ! <i>(il cherche ses lunettes partout et finit par les sortir de la théière)</i> … Qui les a mises là ? … Moi. Évidemment. Très bonne cachette."],
-    ["barbeneige","open",`<i>(il lit)</i> « Cher chef, demain, je roule la plus grosse boule du monde, devant la maison de ${ME()} ! Signé : Boule-de-Neige. »`],
-    ["barbeneige","joy","Quel garçon ! Il m'écrit alors qu'il est juste là. <i>(il tapote la boule)</i>"],
-    ["barbeneige","open","<i>(il lit)</i> « P.-S. : trois renards sont passés avec un nain de jardin à clochette. Ils lui parlaient. »"],
-    ["barbeneige","joy","Parler à un nain de jardin ! Quelle drôle d'idée. Hein, Grelot ?"],
-    ["nar","l-grelot","Le nouveau nain, posé trop près du feu, devient tout rouge."],
-    ["barbeneige","surprise","Grelot ! Tu rougis ?!"],
-    ["guimauve","shy","Il est… ému, chef.",{behind:"l-grelot"}],
-    ["barbeneige","sad","Moi aussi. <i>(il se mouche dans la liste)</i> Zut."]]},
+  // nuit 18 refaite (03/12/2026, Joffray) : la lettre de Ramure, la tape dans le dos, et Barbe-Neige qui casse toute la fausse équipe
+  18:{d:18,l:()=>[["barbeneige","surprise","Un papier sous la porte ! <i>(il cherche ses lunettes partout et finit par les sortir de la théière)</i> … Très bonne cachette."],
+    ["barbeneige","open",`<i>(il lit)</i> « Chef, je suis parti chercher tous les autres, dans la clairière de ${ME()}. Je les ramène pour la tournée. Ramure. »`],
+    ["barbeneige","surprise","Chercher les autres ? Il a perdu la boule ou quoi ? Ils sont tous là ! Hein, les gars ?"],
+    ["nar","l-feu","Il donne une grande tape dans le dos du faux Grelot. Le nain de jardin s'envole… et atterrit dans la cheminée."],
+    ["barbeneige","surprise","GRELOT !!! TU ES DANS LE FEU !!!"],
+    ["nar","l-ecrase","Barbe-Neige fait un bond en arrière… et s'assoit sur la boule de neige et la boule de sapin. SPLOTCH. CRAC."],
+    ["barbeneige","sad","BOULE-DE-NEIGE ! PAILLETTE ! Je vous ai aplatis !"],
+    ["nar","l-balaicasse","Il s'accroche aux bois de Ramure pour se relever. Le balai casse en deux."],
+    ["barbeneige","sad","RAMURE ! PAS TOI !"],
+    ["nar",null,"Ses lunettes tombent. Il marche dessus."],
+    ["barbeneige","surprise","Je ne vois plus rien ! J'ai cassé toute l'équipe !",{over:"crack"}],
+    ["barbeneige","open","<i>(il se tourne vers la théière)</i> Guimauve, dis-moi la vérité… pourquoi tu as une anse ?",{over:"crack"}],
+    ["guimauve","shy","C'est la théière, chef. Moi, je suis là."],
+    ["barbeneige","joy","Ah. Bonsoir, madame la théière.",{over:"crack"}],
+    ["guimauve","sad","<i>(à toi, tout bas)</i> Vite : un nain, une boule, une boule de sapin et un balai. Avant qu'il retrouve ses lunettes."]]},
   20:{d:22,l:()=>[["barbeneige","joy","FINI ! 4 812 cadeaux ! Je lève la tête pour la première fois depuis un mois. Câlin d'équipe !"],
     ["nar",null,"Le balai tombe, la boule roule sous le comptoir, la boule de sapin rebondit, le nain tombe la tête la première."],
     ["barbeneige","surprise","…"],
-    ["barbeneige","open","<i>(il met ses lunettes, les retire, les remet)</i> Depuis quand ?"],
+    ["barbeneige","open","<i>(il met ses lunettes rafistolées au papier collant, les retire, les remet)</i> Depuis quand ?",{over:"fix"}],
     ["guimauve","shy","… Le premier décembre."],
     ["barbeneige","sad","J'ai fait l'appel à un balai pendant douze jours."],
     ["barbeneige","joy","Pas de renne ? Pas grave. Le traîneau volera tout seul. Je l'ai beaucoup encouragé."],
@@ -117,8 +124,8 @@ const NOEL_SCENES={
     ["paillette","sad","Pourquoi je suis mate ?"],
     ["balafre","shy","On rapporte votre nain. Il parlait pas beaucoup."],
     ["radar","joy","On l'aimait bien quand même."],
-    ["barbeneige","surprise","<i>(il cherche ses lunettes pour lire la liste des retours : elles sont sur Ramure)</i> Ramure ! Tu les as trouvées ! Tu es un héros !"],
-    ["ramure","shy","… Elles étaient sur mes bois depuis la nuit 8."],
+    ["barbeneige","surprise","<i>(il cherche ses lunettes pour lire la liste des retours : Ramure les porte sur ses bois)</i> Ramure ! Tu les as trouvées ! Tu es un héros !"],
+    ["ramure","shy","… Ce sont des neuves, chef. Les vieilles avaient plus de papier collant que de verre."],
     ["barbeneige","sad","24 nuits sans rien remarquer… L'an prochain, je fais la liste en novembre."],
     ["guimauve","joy","Vous dites ça tous les ans."],
     ["barbeneige","joy",`${ME()}, tu as tenu le chalet avec Guimauve. Elle viendra au Café toute l'année ! OH OH OH !`]]}};
@@ -128,6 +135,13 @@ if(S.noelV!==2){S.noelV=2;S.noelRead={};S.noelHello=0}
 const NM_OVER={
   // le mot qu'elle lit (nuits 1 et 3) : une feuille griffonnée tenue devant elle
   note:`<g transform="rotate(-8 60 66)"><rect x="40" y="50" width="40" height="34" rx="2" fill="#fffaf0" stroke="${INK}" stroke-width="1.8"/><path d="M40 56 h40" stroke="#e8b0b8" stroke-width="1"/><path d="M45 60 q4 -2 8 0 t8 0 t8 0 M45 66 q4 -2 8 0 t8 0 t10 0 M45 72 q4 -2 8 0 t8 0" stroke="#7a8ac8" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M68 76 q4 -4 8 0" stroke="#e0505a" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="64" rx="5" ry="4.4" fill="#fff6ee" stroke="${INK}" stroke-width="1.8"/><ellipse cx="82" cy="64" rx="5" ry="4.4" fill="#fff6ee" stroke="${INK}" stroke-width="1.8"/></g>`,
+  // nuit 16 : enseveli sous les lettres, on ne voit plus que son bonnet
+  pile:(()=>{const R=rng(77);let s="";for(let i=0;i<46;i++){const x=10+R()*92,y=44+R()*58,r=Math.round(R()*70-35),c=["#fffaf0","#fff2d8","#f4f0ff","#eaf6ff"][i%4];
+    s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r})"><rect x="-9" y="-6" width="18" height="12" rx="1.2" fill="${c}" stroke="${INK}" stroke-width="1.3"/><path d="M-9 -6 L0 1 L9 -6" fill="none" stroke="${INK}" stroke-width="1.1"/>${i%5===0?`<circle cy="1" r="1.8" fill="#e0505a"/>`:""}</g>`}
+    return `<path d="M4 100 Q6 52 30 46 Q60 38 90 46 Q114 52 116 100Z" fill="#fffaf0" stroke="${INK}" stroke-width="2"/>`+s})(),
+  // nuit 18 : les lunettes fêlées, puis rafistolées au papier collant (nuit 20)
+  crack:`<g fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M41 48 l5 5 -3 3 6 5 M46 53 l5 -3 M43 56 l-3 3"/><path d="M66 48 l4 6 5 -2 1 7 M70 54 l-4 5 M75 52 l4 -3"/></g><path d="M50 49 l-3 2 M78 57 l-2 2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
+  fix:`<g fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"><path d="M43 49 l4 4 -2 3 5 4"/><path d="M68 50 l3 5 4 -1 1 6"/></g><g stroke="${INK}" stroke-width="1" stroke-linejoin="round"><rect x="52" y="48" width="16" height="6" rx="1" fill="#f6e7b0" fill-opacity=".95" transform="rotate(-8 60 51)"/><rect x="40" y="52" width="14" height="5" rx="1" fill="#f6e7b0" fill-opacity=".95" transform="rotate(30 47 54)"/><rect x="68" y="54" width="12" height="5" rx="1" fill="#f6e7b0" fill-opacity=".95" transform="rotate(-24 74 56)"/></g>`,
   tape:`<g stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"><path d="M21 63 Q60 74 99 62 L100 70 Q60 82 20 71Z" fill="#f6e7b0" fill-opacity=".92"/><path d="M21 63 L17 66 L18 73 L20 71Z M99 62 L103 64 L103 72 L100 70Z" fill="#c9b27a"/><path d="M24 76 Q60 87 96 75 L96 81 Q60 93 25 82Z" fill="#f6e7b0" fill-opacity=".92"/><path d="M24 76 L21 78 L22 84 L25 82Z M96 75 L99 77 L99 83 L96 81Z" fill="#c9b27a"/><path d="M103 68 Q110 74 107 82" fill="none" stroke-width="6"/><path d="M103 68 Q110 74 107 82" fill="none" stroke="#f6e7b0" stroke-width="3.6"/><circle cx="107" cy="88" r="7" fill="#f6e7b0"/><circle cx="107" cy="88" r="3.2" fill="#c9a46a"/></g><path d="M30 67 Q45 72 60 72 M32 80 Q46 85 60 85" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>`};
 // les leurres de Guimauve : dessin dans le repère des renards (viewBox 0 -16 120 116, sol vers y = 96)
 const NM_DECOY={"l-grelot":{name:"Faux Grelot",of:"grelot"},"l-boule":{name:"Fausse Boule-de-Neige",of:"bouleneige"},"l-ramure":{name:"Faux Ramure",of:"ramure"},"l-paillette":{name:"Fausse Paillette",of:"paillette"}};
@@ -148,6 +162,20 @@ function nmDecoy(id){const I=INK,L=(w=3)=>`stroke="${I}" stroke-width="${w}" str
       <path d="M64 30 Q52 22 46 24 M68 30 Q80 20 86 22" stroke="#8a5a34" stroke-width="3.2" fill="none" stroke-linecap="round"/>
       <rect x="40" y="38" width="26" height="20" rx="3" fill="#fffaf0" ${L(2.2)} transform="rotate(-10 53 48)"/><circle cx="48" cy="46" r="1.8" fill="${I}"/><circle cx="58" cy="45" r="1.8" fill="${I}"/><path d="M47 54 Q49 50 52 53 Q55 50 58 52" stroke="${I}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M62 40 q2 4 0 6" stroke="#7fc8f0" stroke-width="2" fill="none" stroke-linecap="round"/>
       ${g(54,14,26,16,8,"#e0505a","#f2c45a")}${g(58,-2,20,15,16,"#7fb06a","#fffaf0")}${g(64,-16,16,13,26,"#9ec3ef","#e0505a")}${g(72,-27,11,10,36,"#c9a8ec","#f2c45a")}`}
+  // nuit 18 : le nain dans la cheminée (les bottes dépassent des flammes), la boule et la boule de sapin aplaties, le balai cassé
+  else if(id==="l-feu")s+=`<g ${L()}><path d="M14 96 V40 Q60 10 106 40 V96 H88 V58 Q60 42 32 58 V96Z" fill="#b8a8a0"/></g><path d="M14 52 H32 M14 70 H32 M14 86 H32 M88 52 H106 M88 70 H106 M88 86 H106 M40 34 l-4 -12 M60 28 V16 M80 34 l4 -12" stroke="#8a7a74" stroke-width="1.6"/><rect x="32" y="58" width="56" height="38" fill="#3d2a35"/>
+    <circle cx="60" cy="84" r="26" fill="#ffb84a" opacity=".35"/>
+    <path d="M38 96 Q36 76 46 66 Q46 78 52 80 Q50 66 58 62 Q58 74 64 76 Q66 64 72 62 Q72 72 78 66 Q84 76 82 96Z" fill="#ff9a3a" ${L(2)}/><g ${L(2)}><rect x="51" y="50" width="7" height="30" fill="#3d3550"/><rect x="62" y="50" width="7" height="30" fill="#3d3550"/><path d="M45 52 Q45 43 52 43 H58 V52Z M62 52 V43 H68 Q75 43 75 52Z" fill="#5b3a2a"/></g><path d="M44 96 Q44 84 50 78 Q52 86 56 84 Q58 76 62 74 Q66 84 70 80 Q76 86 76 96Z" fill="#ffe08a" ${L(1.6)}/>
+    <g transform="translate(88 14) rotate(30)"><path d="M-10 10 Q-6 -10 12 -14 Q8 -4 12 10Z" fill="#4f9a5a" ${L(2)}/><circle cx="12" cy="-14" r="4" fill="#f2c45a" ${L(1.6)}/></g><path d="M78 18 q4 -4 8 -2 M30 22 q-4 -4 -8 -1" stroke="${I}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  else if(id==="l-ecrase")s+=`<g transform="translate(0 -26)"><path d="M8 96 Q10 84 30 84 Q40 78 52 84 Q60 80 62 90 Q64 96 8 96Z" fill="#f8fbff" ${L(2.4)}/><circle cx="16" cy="80" r="3" fill="#f8fbff" ${L(1.6)}/><circle cx="58" cy="78" r="2.4" fill="#f8fbff" ${L(1.4)}/><path d="M30 88 L46 84 L32 93Z" fill="#f0903a" ${L(1.6)}/>
+    <g ${L(2)}><path d="M70 96 L74 84 L82 90 L86 80 L92 92 L98 84 L104 96Z" fill="#c8484e"/><path d="M76 74 l6 -4 4 6 -6 3Z M100 72 l5 2 -2 6 -5 -3Z M90 66 l3 5 -5 1Z" fill="#c8484e"/><rect x="84" y="88" width="12" height="7" rx="1.5" fill="#e0b040" transform="rotate(-20 90 92)"/></g>
+    <path d="M78 88 q2 3 0 5 M96 86 q2 3 0 5" stroke="#1d1820" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M10 66 l6 6 M20 62 l2 8 M56 62 l-3 8 M66 66 l-6 6 M84 58 v-8 M100 60 l4 -6" stroke="${I}" stroke-width="1.8" stroke-linecap="round"/></g>`;
+  else if(id==="l-balaicasse")s+=`<g ${L()}><path d="M30 70 H50 L58 96 H22Z" fill="#e8c86a" transform="rotate(-10 40 84)"/><path d="M37 70 V52 L41 48 L43 54 V70Z" fill="#c08a58" transform="rotate(-10 40 84)"/>
+    <path d="M60 86 L98 50 L102 54 L66 90Z" fill="#c08a58"/><path d="M98 50 l4 -3 1 5 3 0 -2 3" fill="#c08a58"/></g>
+    <path d="M94 46 Q88 34 80 32 M86 39 Q84 32 79 30 M100 44 Q108 34 116 34 M106 38 Q110 30 116 28" stroke="#8a5a34" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="70" y="58" width="22" height="17" rx="2" fill="#fffaf0" ${L(2)} transform="rotate(-40 81 66)"/><path d="M76 66 l3 3 m0 -3 l-3 3 M84 61 l3 3 m0 -3 l-3 3" stroke="${I}" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M44 46 l-4 -8 M52 50 l6 -6 M60 80 l-6 -4 M64 94 l4 -2" stroke="${I}" stroke-width="1.8" stroke-linecap="round"/>`;
   else if(id==="l-boule")s+=`<g ${L()}><circle cx="60" cy="70" r="27" fill="#f8fbff"/></g><path d="M58 64 L80 69 L58 73Z" fill="#f0903a" ${L(2)}/><path d="M64 66.5 l2 3 M70 68 l1.4 2.4" stroke="#c0602a" stroke-width="1.2" stroke-linecap="round"/><path d="M42 58 q8 -12 22 -14" stroke="#dbe5f6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M48 86 q12 6 26 0" stroke="#dbe5f6" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   else if(id==="l-ramure")s+=`<path d="M60 22 Q50 8 40 6 M47 11 Q44 3 38 0 M60 22 Q70 8 80 6 M73 11 Q76 3 82 0" stroke="#8a5a34" stroke-width="3.4" fill="none" stroke-linecap="round"/>
     <g ${L()}><path d="M57 20 H63 V72 H57Z" fill="#c08a58"/><path d="M50 70 H70 L78 96 H42Z" fill="#e8c86a"/></g><path d="M50 78 L46 96 M56 78 L54 96 M64 78 L66 96 M70 78 L74 96" stroke="#b8923a" stroke-width="1.8"/><path d="M49 72 H71" stroke="#c0453f" stroke-width="3"/>
