@@ -482,7 +482,7 @@ button.ts.arm{border-color:var(--bad);background:#ffe9e6;animation:fidget .4s in
 /* Guimauve cachée derrière un leurre (itTalk, xo.behind) : elle dépasse sur le côté, un peu penchée */
 .vn-who .pk{position:relative}.vn-who .pk-d{position:relative;z-index:1}
 .vn-who .pk-f{position:absolute;width:62%;left:36%;top:10%;transform:rotate(14deg);transform-origin:30% 90%}
-.vn-who .pk-l-boule .pk-f{left:18%;top:-12%;transform:rotate(0)}
+.vn-who .pk-l-boule .pk-f{left:1%;top:18%;transform:rotate(-18deg);transform-origin:70% 90%}
 .vn-who .pk-l-paillette .pk-f{left:34%;top:4%;transform:rotate(18deg)}
 .vn-who .pk-l-ramure .pk-f{left:30%;top:16%;transform:rotate(8deg)}
 @keyframes vnfade{from{opacity:0}}
