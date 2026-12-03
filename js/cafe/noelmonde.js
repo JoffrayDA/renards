@@ -68,7 +68,7 @@ const NOEL_SCENES={
     ["guimauve","open","On voit que c'est un balai <i>triste</i>. C'est très différent."],
     ["barbeneige","joy","<i>(il empile des cadeaux en tour)</i> Plus c'est haut, plus c'est près du ciel. Plus c'est près du ciel, moins il faut voler. Tout est calculé !"],
     ["barbeneige","open","Ramure ! Tu as maigri ! Tiens-moi ça, mon grand. <i>(il pose la tour sur le balai, qui plie)</i>"],
-    ["guimauve","shy","<i>(voix grave)</i> … Oui chef.",{behind:"l-ramure"}]]},
+    ["guimauve","shy","<i>(voix grave)</i> … Oui chef.",{behind:"l-ramurec"}]]},
   11:{d:11,l:()=>[["barbeneige","surprise","<i>(il bâille, les yeux ronds)</i> J'ai dormi quatre minutes cette semaine. Deux le mardi, deux dans le four."],
     ["barbeneige","joy","Essayons le harnais sur Ramure !"],
     ["guimauve","surprise","Non ! Il… a mal au dos !"],
@@ -142,6 +142,12 @@ function nmDecoy(id){const I=INK,L=(w=3)=>`stroke="${I}" stroke-width="${w}" str
     <circle cx="80" cy="6" r="5.4" fill="#f2c45a" ${L(2)}/><path d="M77 8 h6" stroke="${I}" stroke-width="1.2"/><circle cx="80" cy="9" r="1" fill="${I}"/>
     <circle cx="54" cy="48" r="1.8" fill="${I}"/><circle cx="66" cy="48" r="1.8" fill="${I}"/><circle cx="60" cy="53" r="4.4" fill="#f0a0a0" ${L(1.8)}/><circle cx="50" cy="52" r="2.4" fill="#ff9aae" opacity=".7"/><circle cx="70" cy="52" r="2.4" fill="#ff9aae" opacity=".7"/>
     <path d="M52 62 q8 4 16 0 M54 68 q6 3 12 0" stroke="#d8e1f3" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  // le balai qui plie sous la tour de cadeaux de Barbe-Neige (nuit 8, idée de Joffray)
+  else if(id==="l-ramurec"){const g=(x,y,w,h,r,c,b)=>`<g transform="rotate(${r} ${x+w/2} ${y+h})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="${c}" ${L(2.2)}/><path d="M${x+w/2} ${y} V${y+h}" stroke="${b}" stroke-width="3"/><path d="M${x+w/2} ${y} q-6 -6 -7 -1 q2 2 7 1 q6 -6 7 -1 q-2 2 -7 1Z" fill="${b}" ${L(1.3)}/></g>`;
+    s+=`<g ${L()}><path d="M57 72 Q54 46 66 28 L72 31 Q61 48 63 72Z" fill="#c08a58"/><path d="M50 70 H70 L78 96 H42Z" fill="#e8c86a"/></g><path d="M50 78 L46 96 M56 78 L54 96 M64 78 L66 96 M70 78 L74 96" stroke="#b8923a" stroke-width="1.8"/><path d="M49 72 H71" stroke="#c0453f" stroke-width="3"/>
+      <path d="M64 30 Q52 22 46 24 M68 30 Q80 20 86 22" stroke="#8a5a34" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <rect x="40" y="38" width="26" height="20" rx="3" fill="#fffaf0" ${L(2.2)} transform="rotate(-10 53 48)"/><circle cx="48" cy="46" r="1.8" fill="${I}"/><circle cx="58" cy="45" r="1.8" fill="${I}"/><path d="M47 54 Q49 50 52 53 Q55 50 58 52" stroke="${I}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M62 40 q2 4 0 6" stroke="#7fc8f0" stroke-width="2" fill="none" stroke-linecap="round"/>
+      ${g(54,14,26,16,8,"#e0505a","#f2c45a")}${g(58,-2,20,15,16,"#7fb06a","#fffaf0")}${g(64,-16,16,13,26,"#9ec3ef","#e0505a")}${g(72,-27,11,10,36,"#c9a8ec","#f2c45a")}`}
   else if(id==="l-boule")s+=`<g ${L()}><circle cx="60" cy="70" r="27" fill="#f8fbff"/></g><path d="M58 64 L80 69 L58 73Z" fill="#f0903a" ${L(2)}/><path d="M64 66.5 l2 3 M70 68 l1.4 2.4" stroke="#c0602a" stroke-width="1.2" stroke-linecap="round"/><path d="M42 58 q8 -12 22 -14" stroke="#dbe5f6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M48 86 q12 6 26 0" stroke="#dbe5f6" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   else if(id==="l-ramure")s+=`<path d="M60 22 Q50 8 40 6 M47 11 Q44 3 38 0 M60 22 Q70 8 80 6 M73 11 Q76 3 82 0" stroke="#8a5a34" stroke-width="3.4" fill="none" stroke-linecap="round"/>
     <g ${L()}><path d="M57 20 H63 V72 H57Z" fill="#c08a58"/><path d="M50 70 H70 L78 96 H42Z" fill="#e8c86a"/></g><path d="M50 78 L46 96 M56 78 L54 96 M64 78 L66 96 M70 78 L74 96" stroke="#b8923a" stroke-width="1.8"/><path d="M49 72 H71" stroke="#c0453f" stroke-width="3"/>
