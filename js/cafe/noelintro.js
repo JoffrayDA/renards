@@ -121,6 +121,7 @@ function noelIntro(done){
     <div class="ni-snow">${flakes}</div>`;
   document.body.appendChild(el);
   if(MUSIC.jingle)MUSIC.jingle("noelintro");
-  let gone=false;const end=()=>{if(gone)return;gone=true;if(MUSIC.jingleEnd)MUSIC.jingleEnd();el.classList.add("hi-out");setTimeout(()=>{el.remove();if(done)done()},350)};
+  // la carte s'ouvre sous l'animation, qui s'efface par-dessus : on ne voit plus le café entre les deux (03/12/2026)
+  let gone=false;const end=()=>{if(gone)return;gone=true;if(MUSIC.jingleEnd)MUSIC.jingleEnd();if(done)done();el.classList.add("hi-out");setTimeout(()=>el.remove(),350)};
   el.addEventListener("click",end);
 }

@@ -130,3 +130,4 @@ if(HW)$("hwbtn").hidden=false;
 if(xmasDay())$("noelbtn").hidden=false; // les nuits de Noël (noelnuits.js)
 SEA=seaNow();renderDecor();render();requestAnimationFrame(loop);
 if(S.named){openWorlds();if(frWant())frIntro()}else openMap(); // le choix du monde (mondes.js) ; une partie neuve va droit à la carte (bienvenue, leçon)
+document.body.classList.remove("booting");

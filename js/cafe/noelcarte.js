@@ -147,8 +147,8 @@ function nmSVG(){
   // des traces de pas sur le chemin
   let steps="";for(let i=0;i<pathPts.length;i+=3){const p=pathPts[i],q=pathPts[i+1]||p,a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;steps+=`<g transform="translate(${f(p.x)} ${f(p.y)}) rotate(${f(a+90)})"><ellipse cx="-4" cy="0" rx="2" ry="3" fill="#b8c6e4"/><ellipse cx="4" cy="6" rx="2" ry="3" fill="#b8c6e4"/></g>`}
 
-  const lit=!!S.noelRead[NOEL_NIGHTS.length];
-  const gang=[["grelot",-120,-6],["ramure",-74,14],["paillette",74,14],["barbeneige",120,-6]].map(([id,dx,dy])=>`<g transform="translate(${200+dx-26} ${NM_TOP-78+dy}) scale(.44)">${foxArt(FOX[id],lit?{pose:"happy"}:{pose:"sit",sil:true}).replace("<svg ",'<svg width="120" height="116" ')}</g>`).join("");
+  // plus de silhouettes des amis autour du grand sapin (03/12/2026, Joffray : on ne les voyait pas, cachées par le décor)
+  const lit=!!S.noelRead[NOEL_NIGHTS.length],gang="";
   return `<svg viewBox="0 0 ${NM_W} ${H}" aria-hidden="true"><defs>
       <linearGradient id="nc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1640"/><stop offset=".65" stop-color="#2e3c86"/><stop offset="1" stop-color="#6a70b8"/></linearGradient>
       <linearGradient id="nc-aur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cf2c0" stop-opacity="0"/><stop offset=".6" stop-color="#7cf2c0" stop-opacity=".5"/><stop offset="1" stop-color="#7cf2c0" stop-opacity="0"/></linearGradient>
