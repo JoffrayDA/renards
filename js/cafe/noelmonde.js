@@ -93,7 +93,7 @@ const NOEL_SCENES={
     ["guimauve","sad","<i>(à toi, en sortant un autre nain du placard)</i> On ne dit rien. J'en ai d'autres."]]},
   // nuit 18 refaite (03/12/2026, Joffray) : la lettre de Ramure, la tape dans le dos, et Barbe-Neige qui casse toute la fausse équipe
   18:{d:18,l:()=>[["barbeneige","surprise","Un papier sous la porte !"],
-    ["barbeneige","open",`<i>(il lit)</i> « Chef, on est tous à la clairière de ${ME()}. Boule-de-Neige, Ramure, Paillette et moi. On rentre pour la tournée. Grelot. »`],
+    ["barbeneige","open",`<i>(il lit)</i> « Chef, on est tous à la clairière de ${ME()}. Boule-de-Neige, Ramure, Paillette et moi. On rentre pour la tournée. Grelot. »`,{over:"note"}],
     ["barbeneige","surprise","Tous à la clairière ? Il a perdu la boule ou quoi ? Ils sont tous là ! Hein, les gars ? <i>(PAF ! une grande tape dans le dos du nain)</i>"],
     ["guimauve","shy","Chef… Grelot est dans la cheminée."],
     ["barbeneige","surprise","GRELOT !!! <i>(il fait un bond en arrière)</i> … SPLOTCH. CRAC."],
