@@ -116,7 +116,9 @@ const NOEL_SCENES={
     ["guimauve","open","Ramure l'a faite des centaines de fois. Vous, vous dormiez derrière."],
     ["barbeneige","sad","<i>(tout bas, devant les leurres)</i> … C'est quand même moins drôle sans eux."],
     ["nar",null,"Le traîneau décolle de travers, frôle le sapin, perd trois boulons et file vers la forêt."],
-    ["guimauve","joy",`Il fonce droit vers ta clairière, ${ME()}, là où sont les autres. Cours vite chez toi !`]]},
+    ["guimauve","joy",`Il fonce droit vers ta clairière, ${ME()}, là où sont les autres. Cours vite chez toi !`],
+    ["guimauve","shy","Moi, je garde le feu allumé. Il faut bien que quelqu'un les attende."],
+    ["guimauve","joy","<i>(elle s'assoit entre le nain et le balai)</i> Bon. On est entre nous."]]},
   // le retour, à partir du 25 (après la tournée partie de la Clairière) : joué en ouvrant le monde de Noël, pas après une nuit
   25:{d:25,back:1,l:()=>[["guimauve","surprise","Des grelots ! Ils rentrent… TOUS !"],
     ["barbeneige","joy","Oh oh oh ! Le traîneau est un peu en accordéon, mais tout était calculé."],
