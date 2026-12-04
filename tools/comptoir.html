@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ton renard au comptoir : maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5b4250;--card:#fffaf2;--line:#efe0d0;--coral:#f08a6c}
+*{box-sizing:border-box}
+body{margin:0;background:#f6ece2;font-family:"Zen Maru Gothic",sans-serif;color:var(--ink);padding:16px 10px 40px}
+h1{font-family:"Mochiy Pop One";font-weight:400;font-size:21px;text-align:center;margin:0 0 4px}
+.sub{text-align:center;margin:0 0 10px;font-size:14.5px}
+.sk{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.sk button{border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:900;background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--line);cursor:pointer}
+.sk button.on{background:var(--coral);color:#fff;box-shadow:0 3px 0 #c9674c}
+.row{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.col{width:332px}
+.col h2{font-family:"Mochiy Pop One";font-weight:400;font-size:16px;margin:0 0 3px;text-align:center}
+.col p{font-size:13px;margin:0 0 8px;text-align:center;min-height:52px}
+/* un téléphone : la capture est en 390 px de large, réduite à 320 */
+.phone{width:332px;height:540px;border-radius:28px;overflow:hidden;border:6px solid var(--ink);background:#f6ece2;box-shadow:0 8px 0 rgba(91,66,80,.25);position:relative}
+.scr{position:absolute;left:0;top:0;width:390px;height:640px;transform:scale(.82);transform-origin:0 0;background:url(comptoir/service.png) 0 0/390px auto no-repeat}
+.fx{position:absolute}
+.fx svg{display:block;width:100%}
+.bob{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* A : devant le comptoir, de ton côté, coupé par le bas de la salle */
+.clipA{position:absolute;left:17px;top:57px;width:362px;height:259px;overflow:hidden;border-radius:0 0 22px 22px}
+/* B : tu tiens le plateau */
+.trayB{position:absolute;left:14px;top:327px;width:362px;height:64px;background:#fffaf2;border-radius:22px;box-shadow:0 4px 0 #efe0d0;display:flex;align-items:center;gap:7px;padding:0 10px 0 74px}
+.trayB i{width:40px;height:40px;border-radius:12px;border:2.5px dashed #ead6c4;background:#fbf1e8}
+.trayB .lait{margin-left:auto;width:36px;height:48px;border-radius:12px;background:#e6f1fb;border:2px solid #b9d6ef}
+.note{max-width:720px;margin:24px auto 0;background:var(--card);border-radius:18px;padding:12px 16px;font-size:14.5px;border:3px solid var(--line)}
+.note b{font-family:"Mochiy Pop One";font-weight:400}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wobble" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
+<h1>Ton renard pendant le service</h1>
+<p class="sub">Trois placements sur une vraie capture du jour 8. Essaie avec un skin :</p>
+<div class="sk" id="sk"><button class="on" data-k="me">Ton renard</button><button data-k="ragnar">Ragnar</button><button data-k="feufollet">Feu Follet</button><button data-k="paillette">Paillette</button></div>
+<div class="row">
+  <div class="col"><h2>A · Devant le comptoir</h2><p>De ton côté, en grand, en bas à droite de la salle. On le voit de dos-trois-quarts, comme si on était derrière lui. Il saute quand tu sers, boude quand un client part.</p>
+    <div class="phone"><div class="scr"><div class="clipA"><div class="fx bob" id="fa" style="left:240px;top:162px;width:124px"></div></div></div></div></div>
+  <div class="col"><h2>B · Il tient le plateau</h2><p>Au bout du plateau, là où tu poses les commandes. Toujours sous tes yeux, sans rien cacher dans la salle. Plateau un peu décalé.</p>
+    <div class="phone"><div class="scr"><div class="trayB"><i></i><i></i><i></i><span class="lait" style="display:flex;align-items:flex-end;justify-content:center;font-size:11px;font-weight:900;padding-bottom:4px">Lait</span><div class="fx bob" id="fb" style="left:2px;top:-18px;width:74px"></div></div></div></div></div>
+  <div class="col"><h2>C · Au bout du comptoir</h2><p>Dans la salle, à la même taille que les clients, debout au bout à droite du comptoir. Le plus « vrai », mais il prend la place d'un client.</p>
+    <div class="phone"><div class="scr"><div class="clipA"><div class="fx bob" id="fc" style="left:290px;top:92px;width:92px"></div></div></div></div></div>
+</div>
+<div class="note"><b>Mon avis</b><br>
+• <b>A</b> : le plus visible, le skin se voit vraiment ; ne cache ni les bulles ni les tuiles (le coin bas droit est vide). C'est mon préféré.<br>
+• <b>B</b> : toujours visible aussi, mais plus petit ; le plateau perd un peu de place sur les petits écrans.<br>
+• <b>C</b> : joli mais petit, et il enlève une place aux clients (les journées sont calibrées sur 4 places).<br>
+Ensuite : les animations (sauter au service, se frotter les mains au combo, bouder au client fâché, tenir la tasse qui part).</div>
+<script src="../js/cafe/foxes.js"></script>
+<script src="../js/foxart.js"></script>
+<script>
+const SK={me:FOX.roussette,ragnar:{id:"ragnar",name:"Ragnar",acc:"vikingc",c:{b:"#f0c46a",ch:"#fffaf0",e:"#a9744a",s:"#a9744a",t:"#fffaf0"}},feufollet:FOX.feufollet,paillette:FOX.paillette};
+let cur="me";
+function draw(){const f=SK[cur];
+  document.getElementById("fa").innerHTML=foxArt(f,{pose:"happy"});
+  document.getElementById("fb").innerHTML=foxArt(f,{pose:"happy"});
+  document.getElementById("fc").innerHTML=`<div style="transform:scaleX(-1)">${foxArt(f,{pose:"sit"})}</div>`}
+document.getElementById("sk").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;cur=b.dataset.k;
+  for(const x of document.querySelectorAll("#sk button"))x.classList.toggle("on",x===b);draw()};
+draw();
+</script>
+</body>
+</html>
