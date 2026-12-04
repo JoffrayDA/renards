@@ -226,10 +226,16 @@ function bigGiftEnd(){bigGiftReward();if(bgEl){bgEl.remove();bgEl=null}
    Fin du chapitre de Guimauve : tout le refuge pose en gradins devant le grand sapin décoré, les invités de Noël et le joueur
    au premier rang autour de Barbe-Neige ; compte à rebours, clic, flash. La liste des renards est gardée (R.noelPhoto) pour
    la revoir telle quelle depuis l'album (g.view). */
-const NP_FRONT=["grelot","paillette","guimauve","barbeneige","roussette","petitpois","ramure"];
+// une douzaine au plus (04/12/2026, Joffray : « une dizaine, avec des poses mignonnes ; s'il n'y en a que 2, il n'y en a que 2 ») :
+// l'équipe de Noël et le joueur d'abord, puis la bande, puis les favoris et les plus anciens du refuge
+const NP_FRONT=["grelot","paillette","guimauve","barbeneige","roussette","petitpois","ramure"],NP_MAX=12;
 function noelPhotoIds(){const all=Object.keys(R.res).filter(id=>FOX[id]&&!noelAway(id)&&!(INC[id]&&!incOf(id).found));
-  const front=NP_FRONT.filter(id=>id==="roussette"||all.includes(id)),rest=all.filter(id=>!front.includes(id)).sort((a,b)=>a==="bouleneige"?-1:b==="bouleneige"?1:0);
-  return [...front,...rest]}
+  const front=NP_FRONT.filter(id=>id==="roussette"||all.includes(id)),then=["bouleneige","balafre","filou","radar"].filter(id=>all.includes(id));
+  const rest=all.filter(id=>!front.includes(id)&&!then.includes(id)).sort((a,b)=>(R.fav[b]?1:0)-(R.fav[a]?1:0)||(R.res[a].at||0)-(R.res[b].at||0));
+  return [...front,...then,...rest].slice(0,NP_MAX)}
+// des poses mignonnes pour la photo, toujours les mêmes pour un renard ; Barbe-Neige au milieu, tout content
+const NP_POSE=[{pose:"happy"},{pose:"up"},{pose:"play",toy:"nez"},{pose:"sit"},{pose:"happy"},{pose:"play",toy:"pelote"},{pose:"groom"}];
+const npPose=(id,front)=>id==="barbeneige"||id==="roussette"?{pose:"happy"}:front&&(i0(id)%5===0)?{pose:"belly",toy:"balle"}:NP_POSE[i0(id)%NP_POSE.length];
 // le sapin décoré, en fond de photo
 function npTree(cx,by,k){const L=["#ffe08a","#ff8fa6","#9fdcff","#b8f0a0"],f=v=>v.toFixed(1);let s="";
   [[-40,10,42],[-60,-16,32],[-77,-40,23],[-91,-62,14]].forEach(([yT,yB,w],j)=>{const n=Math.max(3,Math.round(w/7)),bw=2*w/n;let d=`M0 ${yT} Q${f(w*.35)} ${f(yT+(yB-yT)*.45)} ${w} ${yB}`,sn=`M${w-1} ${yB-1.2}`;
@@ -241,16 +247,16 @@ function npTree(cx,by,k){const L=["#ffe08a","#ff8fa6","#9fdcff","#b8f0a0"],f=v=>
   return `<g transform="translate(${cx} ${by}) scale(${k})"><circle cy="-92" r="24" fill="url(#np-glow)"/><rect x="-5" y="8" width="10" height="10" fill="#7a4a2e" stroke="${INK}" stroke-width="1.2"/>${s}</g>`}
 // la scène de la photo, dans un cadre x0..x1 / t..b ; ids dans l'ordre : premier rang d'abord
 function npScene(ids,x0,x1,t,b,pre){const W=x1-x0,HH=b-t,F=Math.min(1.1,Math.max(.75,HH/440));
-  const rows=[];let at=0;for(let i=0;at<ids.length&&i<9;i++){const sz=Math.round(Math.max(30,(84-i*9)*F)),cap=Math.max(1,Math.floor(W/(sz*.74))),y=b-8-rows.reduce((a,r)=>a+r.sz*.46,0);rows.push({sz,y,ids:ids.slice(at,at+cap)});at+=cap}
+  const base=Math.min(118,W/(Math.min(ids.length,5)*.8+.2))*Math.min(1,F*1.1),rows=[];let at=0;for(let i=0;at<ids.length&&i<9;i++){const sz=Math.round(Math.max(30,base*(1-i*.11))),cap=Math.max(1,Math.floor(W/(sz*.74))),y=b-8-rows.reduce((a,r)=>a+r.sz*.46,0);rows.push({sz,y,ids:ids.slice(at,at+cap)});at+=cap}
   const draw=(r,ri)=>{const k=r.ids.length,step=Math.min(r.sz*.86,(W-r.sz*.6)/Math.max(1,k-1)),cx=x0+W/2+(ri%2?r.sz*.2:0);
-    return r.ids.map((id,i)=>foxAt(id,cx+(i-(k-1)/2)*step,r.y+(i%2?2:0),r.sz,{pose:["happy","sit"][(i+ri)%2],expr:"joy"})).join("")};
-  const topRow=rows.length?rows[rows.length-1].y-rows[rows.length-1].sz*.9:b-60,treeK=Math.max(.8,Math.min(1.9,(topRow-t-30)/100+.6));
+    return r.ids.map((id,i)=>foxAt(id,cx+(i-(k-1)/2)*step,r.y+(i%2?2:0),r.sz,{...npPose(id,ri===0),expr:"joy"})).join("")};
+  const topRow=rows.length?rows[rows.length-1].y-rows[rows.length-1].sz*.75:b-60,TB=Math.max(t+HH*.42,Math.min(t+HH*.7,topRow+24)),treeK=Math.max(.8,Math.min(2.3,(TB-t-34)/112)),HZ=TB-HH*.04;
   const snow=Array.from({length:40},(_,i)=>`<circle cx="${x0+((i*71)%W)}" cy="${t+((i*53)%HH)}" r="${1+(i%3)*.6}" fill="#fff" opacity=".8"/>`).join("");
   return `<defs><radialGradient id="np-glow"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".9"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".3"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><linearGradient id="${pre}sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2a6a"/><stop offset="1" stop-color="#6a70b8"/></linearGradient><clipPath id="${pre}c"><rect x="${x0}" y="${t}" width="${W}" height="${HH}"/></clipPath></defs>
     <g clip-path="url(#${pre}c)"><rect x="${x0}" y="${t}" width="${W}" height="${HH}" fill="url(#${pre}sk)"/>
-    <path d="M${x0} ${t+HH*.55} L${x0+W*.2} ${t+HH*.38} L${x0+W*.42} ${t+HH*.52} L${x0+W*.66} ${t+HH*.34} L${x1} ${t+HH*.5} V${b} H${x0}Z" fill="#4c5698"/>
-    <path d="M${x0} ${t+HH*.62} Q${x0+W/2} ${t+HH*.52} ${x1} ${t+HH*.62} V${b} H${x0}Z" fill="#e6ecf9" stroke="${INK}" stroke-width="1.6"/>
-    ${npTree(x0+W/2,t+HH*.64,treeK)}${rows.map((r,ri)=>({r,ri})).reverse().map(({r,ri})=>draw(r,ri)).join("")}${snow}</g>`}
+    <path d="M${x0} ${HZ-HH*.02} L${x0+W*.2} ${HZ-HH*.18} L${x0+W*.42} ${HZ-HH*.06} L${x0+W*.66} ${HZ-HH*.22} L${x1} ${HZ-HH*.08} V${b} H${x0}Z" fill="#4c5698"/>
+    <path d="M${x0} ${HZ+HH*.05} Q${x0+W/2} ${HZ-HH*.05} ${x1} ${HZ+HH*.05} V${b} H${x0}Z" fill="#e6ecf9" stroke="${INK}" stroke-width="1.6"/>
+    ${npTree(x0+W/2,TB,treeK)}${rows.map((r,ri)=>({r,ri})).reverse().map(({r,ri})=>draw(r,ri)).join("")}${snow}</g>`}
 // la vignette de l'album
 function noelPhotoThumb(){const p=R.noelPhoto;if(!p)return "";return `<svg viewBox="0 0 400 300" style="width:100%;height:auto;display:block;border-radius:8px">${npScene(p.ids,0,400,0,300,"npt")}</svg>`}
 GAMES.noelphoto=function(g,A){const sv=A.sv,BOT=H-EXT,X0=26,X1=374,T=Math.max(-EXT+84,-170),B=Math.min(BOT-70,T+560);
