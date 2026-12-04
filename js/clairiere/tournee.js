@@ -230,10 +230,12 @@ function bigGiftEnd(){bigGiftReward();if(bgEl){bgEl.remove();bgEl=null}
 // des places fixes par groupe ; au milieu devant, le joueur, Petit Pois et Barbe-Neige ; à gauche l'équipe du chalet ; à droite
 // Boule-de-Neige et la bande ; autour du sapin, quelques renards du refuge en petits groupes (deux qui dorment collés, un qui se roule…).
 // Une place sans renard reste vide : s'il n'y en a que deux, il n'y en a que deux. u, v : place dans le cadre (0 à 1), s : taille.
-const NP_SLOT={roussette:[.38,.99,1,"happy"],petitpois:[.62,.99,.92,"happy"],barbeneige:[.5,.87,1.08,"happy"],
-  ramure:[.15,.82,.98,"up"],guimauve:[.29,.83,.74,"happy"],grelot:[.09,.99,.8,"happy"],paillette:[.23,.98,.7,"sit"],
-  bouleneige:[.87,.99,.8,"play","balle"],balafre:[.8,.83,.76,"sit"],filou:[.93,.86,.64,"happy"],radar:[.69,.86,.62,"sit"]};
-const NP_REST=[[.36,.72,.52,"sleep"],[.44,.715,.5,"sleep"],[.66,.73,.52,"belly","pelote"],[.76,.69,.46,"groom"],[.25,.68,.46,"play","nez"]];
+const NP_SLOT={roussette:[.42,.99,1,"happy"],petitpois:[.59,.99,1,"happy"],barbeneige:[.5,.84,1,"happy"],
+  ramure:[.13,.8,1,"up"],guimauve:[.31,.82,1,"happy"],grelot:[.09,.99,1,"happy"],paillette:[.25,.99,1,"sit"],
+  bouleneige:[.92,.99,1,"play","balle"],filou:[.76,.99,1,"happy"],balafre:[.69,.82,1,"sit"],radar:[.88,.81,1,"sit"]};
+// plus de renards du refuge autour du sapin ni de tailles au hasard (Joffray : « des renards de 2 m et d'autres de 50 cm », ceux du fond
+// « sans réel perspective ») : tout le monde à la même taille, un peu plus petit au deuxième rang
+const NP_REST=[];
 function noelPhotoIds(){const all=Object.keys(R.res).filter(id=>FOX[id]&&!noelAway(id)&&(NOEL_WILD.includes(id)||!(INC[id]&&!incOf(id).found))); // la bande y est toujours, même pas encore devinée
   const main=Object.keys(NP_SLOT).filter(id=>id==="roussette"||all.includes(id));
   const rest=all.filter(id=>!NP_SLOT[id]).sort((a,b)=>(R.fav[b]?1:0)-(R.fav[a]?1:0)||(R.res[a].at||0)-(R.res[b].at||0)).slice(0,NP_REST.length);
@@ -252,12 +254,11 @@ function npScene(ids,x0,x1,t,b,pre){const W=x1-x0,HH=b-t,S=Math.min(W*.27,HH*.3)
   const put=ids.map(id=>{const sl=NP_SLOT[id]||NP_REST[k++];return sl?{id,u:sl[0],v:sl[1],s:sl[2],pose:sl[3],toy:sl[4]}:null}).filter(Boolean).sort((a,b)=>a.v-b.v);
   const TB=t+HH*.66,treeK=Math.max(.8,Math.min(2.4,(TB-t-30)/112)),HZ=t+HH*.62;
   const snow=Array.from({length:40},(_,i)=>`<circle cx="${x0+((i*71)%W)}" cy="${t+((i*53)%HH)}" r="${1+(i%3)*.6}" fill="#fff" opacity=".8"/>`).join("");
-  const sleepers=put.filter(p=>p.pose==="sleep").length>1?`<path d="M${x0+W*.4} ${t+HH*.6} l3 -4 3 4 -3 4z" fill="#ff8fa6" stroke="${INK}" stroke-width="1"/>`:"";
-  return `<defs><radialGradient id="np-glow"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".9"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".3"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><linearGradient id="${pre}sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2a6a"/><stop offset="1" stop-color="#6a70b8"/></linearGradient><clipPath id="${pre}c"><rect x="${x0}" y="${t}" width="${W}" height="${HH}"/></clipPath></defs>
+    return `<defs><radialGradient id="np-glow"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".9"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".3"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><linearGradient id="${pre}sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2a6a"/><stop offset="1" stop-color="#6a70b8"/></linearGradient><clipPath id="${pre}c"><rect x="${x0}" y="${t}" width="${W}" height="${HH}"/></clipPath></defs>
     <g clip-path="url(#${pre}c)"><rect x="${x0}" y="${t}" width="${W}" height="${HH}" fill="url(#${pre}sk)"/>
     <path d="M${x0} ${HZ-HH*.02} L${x0+W*.2} ${HZ-HH*.18} L${x0+W*.42} ${HZ-HH*.06} L${x0+W*.66} ${HZ-HH*.22} L${x1} ${HZ-HH*.08} V${b} H${x0}Z" fill="#4c5698"/>
     <path d="M${x0} ${HZ+HH*.05} Q${x0+W/2} ${HZ-HH*.05} ${x1} ${HZ+HH*.05} V${b} H${x0}Z" fill="#e6ecf9" stroke="${INK}" stroke-width="1.6"/>
-    ${npTree(x0+W/2,TB,treeK)}${sleepers}${put.map(p=>foxAt(p.id,x0+p.u*W,t+p.v*HH,S*p.s,{pose:p.pose,toy:p.toy,expr:"joy"})).join("")}${snow}</g>`}
+    ${npTree(x0+W/2,TB,treeK)}${put.map(p=>foxAt(p.id,x0+p.u*W,t+p.v*HH,S*.9*(.4+.6*p.v),{pose:p.pose,toy:p.toy,expr:"joy"})).join("")}${snow}</g>`}
 // la vignette de l'album
 function noelPhotoThumb(){const p=R.noelPhoto;if(!p)return "";return `<svg viewBox="0 0 400 300" style="width:100%;height:auto;display:block;border-radius:8px">${npScene(p.ids,0,400,0,300,"npt")}</svg>`}
 GAMES.noelphoto=function(g,A){const sv=A.sv,BOT=H-EXT,X0=26,X1=374,T=Math.max(-EXT+84,-170),B=Math.min(BOT-70,T+560);
