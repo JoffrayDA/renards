@@ -109,14 +109,28 @@ Les objets à clochettes coûtent 10 à 40 clochettes.
 
 Du 25 décembre au 6 janvier, l'événement continue sans calendrier : les Nuits de Noël, la boutique de sucres d'orge et le sapin décoré.
 
-## Argent réel (plus tard, rien n'est codé maintenant)
+## Argent réel : clochettes et skins (validé par Joffray le 04/12/2026, rien n'est codé)
 
-- On pourra vendre :
-  - des packs de clochettes ;
-  - des tenues et des objets exclusifs ;
-  - un « sans pub » si on met des pubs récompensées.
-- Tout doit rester gagnable en jouant, juste plus lentement.
+**Bilan des clochettes au 04/12/2026** : un joueur actif en gagne environ 1 000 à 1 200 sur sa progression (étoiles ≈ 650, quêtes du jour ≈ 90 par mois, quête de la semaine ≈ 20 par mois, histoires ≈ 100, coins préférés ≈ 75, Noël ≈ 45), et tout le catalogue actuel en coûte environ 1 000 (jeux du terrain 550, « C'est toi » ≈ 350, objets du jour ≈ 150). Sans nouvelle dépense, elles s'accumulent.
+
+**Règles :**
+- On ne touche pas aux gains.
+- Les skins sont la vraie dépense, un cran au-dessus du catalogue actuel :
+
+| Article | Prix | ≈ en euros |
+|---|---|---|
+| Pièce séparée (casque, cape…) sur son propre renard | 80 à 120 clochettes | ≈ 1 € |
+| Skin complet commun | 150 | ≈ 1,5 € |
+| Skin complet rare | 300 | ≈ 3 € |
+| Skin complet légendaire (Ragnar…) | 600 | ≈ 5-6 € |
+
+- Packs du Play Store : 0,99 € = 100, 2,99 € = 330, 4,99 € = 600, 9,99 € = 1 300.
+- Après la progression, un joueur gratuit gagne environ 110 clochettes par mois : un skin commun par mois, un légendaire en 5 à 6 mois. Payer va plus vite, ne rend jamais plus fort.
+- Un événement donne sa pièce de base en jouant (le casque de Ragnar) ; son skin complet légendaire s'achète.
+- Rien qui donne des étoiles, des pièces ou de la progression contre de l'argent ou une pub.
 - Public mineur : prix affichés clairement, pas de boîte surprise, contrôle parental des stores.
+- La version web (GitHub Pages) reste sans achats ; les achats passent par l'app du Play Store.
+- Les bonus avant journée sont retirés (04/12/2026).
 
 ## Ordre de travail proposé (Noël le 1er décembre)
 
