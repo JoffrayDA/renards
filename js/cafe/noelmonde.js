@@ -309,7 +309,7 @@ function openNoelMap(){
   if(!m){m=document.createElement("div");m.className="map nmap";m.id="nmap";
     m.innerHTML=`<div class="mtop"><button class="home" data-act="worlds" type="button" aria-label="Retour aux mondes"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M13 4l-6 6 6 6" fill="none" stroke="#5b4250" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mtt"><b>Noël</b><span></span></div><span class="pill mst nm-st"></span><div class="coin" title="Sucres d'orge">${sucreSVG}<span class="nm-su">0</span></div><button class="snd" data-sound type="button"></button></div>
       <div class="mscroll"><div class="mwrap"></div></div>
-      <div class="mbar"><button class="btn ghost" data-act="noelcarnet" type="button">Carnet de Noël</button><button class="btn ghost nm-shop" data-act="noelshop" type="button">Atelier</button><button class="btn ghost" data-act="quests" type="button">Quêtes</button></div>`;
+      <nav class="tabbar">${tabBar("carte",1)}</nav>`;
     document.body.insertBefore(m,$("sheet"));
     m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.noelnight){bip("tap");noelNightSheet(+b.dataset.noelnight)}else if(b.dataset.act)onAct(b.dataset.act);else if(b.dataset.nmf){bip("pop");nmChat(b.dataset.nmf)}});
     if(MUSIC.paint)MUSIC.paint()}

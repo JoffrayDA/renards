@@ -88,6 +88,28 @@ function openWorlds(){
     +`<div class="wcard soon"><b>Bientôt</b><small>D'autres quartiers arrivent…</small></div>`;
 }
 function closeWorlds(){$("worlds").hidden=true}
+
+/* ---------- la barre d'onglets en bas (04/12/2026, Joffray : version B de tools/onglets.html) ----------
+   la même partout : écran des mondes, carte d'un café, carte de Noël (où Boutique devient l'Atelier et Carnet le carnet de Noël) */
+const TAB_INK="#5b4250";
+const TAB_ICO={
+  worlds:`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#9fd3e8"/><path d="M8 11c3 1 4 4 7 3s2-5 6-5M6 19c4-1 5 3 9 2s3 4 7 3" fill="none" stroke="#7cbf6a" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="16" r="12" fill="none" stroke="${TAB_INK}" stroke-width="2.6"/></svg>`,
+  map:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z" fill="#fff3d6" stroke="${TAB_INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 5v19M20 8v19" stroke="${TAB_INK}" stroke-width="2"/><path d="M7 20c3-2 5 1 8-2s5-4 10-6" fill="none" stroke="#f08a6c" stroke-width="2.2" stroke-dasharray="2.5 2.5" stroke-linecap="round"/></svg>`,
+  shop:`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="13" width="20" height="14" rx="2" fill="#fff3d6" stroke="${TAB_INK}" stroke-width="2.6"/><path d="M4 13l3-7h18l3 7z" fill="#f08a6c" stroke="${TAB_INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 6l-1.5 7M16 6v7M21 6l1.5 7" stroke="#fff" stroke-width="2"/><rect x="13" y="18" width="6" height="9" rx="1" fill="#c99e6e" stroke="${TAB_INK}" stroke-width="2"/></svg>`,
+  quests:`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="3" fill="#fff" stroke="${TAB_INK}" stroke-width="2.6"/><path d="M11 11l2 2 3-4M11 18l2 2 3-4" fill="none" stroke="#7cbf6a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 12h4M18 19h4" stroke="${TAB_INK}" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  carnet:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h9c1 0 1 1 1 2v19c0-1-1-2-2-2H6z" fill="#ffd8c7" stroke="${TAB_INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M26 6h-9c-1 0-1 1-1 2v19c0-1 1-2 2-2h8z" fill="#ffd8c7" stroke="${TAB_INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M9 14q1.5-3 3 0M20 14q1.5-3 3 0" fill="none" stroke="${TAB_INK}" stroke-width="1.8"/><path d="M10 18h3M20 18h3" stroke="#f3a3b4" stroke-width="2.2" stroke-linecap="round"/></svg>`};
+// les pastilles d'événement posées sur la carte (Halloween, Noël)
+const EV_ICO={
+  noel:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l7 10h-4l6 8h-5l5 6H7l5-6H7l6-8H9z" fill="#3f9a5b" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="4.5" r="2.6" fill="#f6cc4e"/></svg>`,
+  hw:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-1-3 0-5 2-6" fill="none" stroke="#3f7a3a" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="16" cy="19" rx="12" ry="10" fill="#f6a03c" stroke="#fff" stroke-width="2"/><path d="M16 9v20M9 11c-2 5-2 11 0 16M23 11c2 5 2 11 0 16" fill="none" stroke="#d9762a" stroke-width="1.6"/><path d="M10 17l3 2-3 1zM22 17l-3 2 3 1zM11 23q5 4 10 0" fill="#5b4250" stroke="#5b4250" stroke-width="1.4" stroke-linejoin="round"/></svg>`};
+// noel : la carte de Noël (Atelier, carnet de Noël, retour à sa propre carte)
+function tabBar(on,noel){
+  const T=[["worlds","Mondes","worlds"],["map","Carte",noel?"noelmap":"map"],["shop",noel?"Atelier":"Boutique",noel?"noelshop":"shop"],["quests","Quêtes","quests"],["carnet","Carnet",noel?"noelcarnet":"carnet"]];
+  return T.map(([k,n,a])=>`<button class="tb${k===on?" on":""}${noel&&k==="shop"?" nm-shop":""}" data-act="${a}" type="button">${TAB_ICO[k]}<span>${n}</span></button>`).join("")}
+for(const t of document.querySelectorAll(".tabbar[data-on]"))t.innerHTML=tabBar(t.dataset.on==="mondes"?"worlds":"map");
+// sur l'écran des mondes : « Carte » rouvre le café où l'on était
+$("worlds").querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;bip("tap");
+  const a=b.dataset.act;if(a==="worlds")return;if(a==="map"){closeWorlds();goWorld(WORLD&&!WORLDS[WORLD].isOpen()?"":WORLD);return}onAct(a)});
 $("wlist").addEventListener("click",e=>{const b=e.target.closest("[data-world]");if(!b)return;const id=b.dataset.world,m=MONDES.find(x=>x.id===id);
   if(id==="noel"){bip("tap");openNoelWorld();return}
   if(!m.open()){toast(WORLDS[id].lockMsg);return}

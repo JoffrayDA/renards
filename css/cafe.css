@@ -810,3 +810,22 @@ button.home{padding:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#frintro *{animation-duration:.01s!important}}
 /* la Grande nuit attend le 24 décembre : date sous le rond */
 .nmap .node .ndate{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);white-space:nowrap;background:#e0505a;color:#fff;font-size:11px;font-weight:900;padding:2px 8px;border-radius:10px;border:2px solid var(--ink,#5b4250);line-height:1.2}
+/* barre d'onglets en bas (04/12/2026, version B de tools/onglets.html) : écran des mondes, cartes des cafés, carte de Noël */
+.tabbar{flex:none;display:flex;justify-content:center;gap:2px;padding:4px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));background:var(--card);border-top:3px solid var(--line);position:relative;z-index:3}
+.tabbar .tb{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px 3px;border:0;background:none;border-radius:16px;font-family:var(--display);font-weight:400;font-size:11px;color:#a8929c;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.tabbar .tb svg{width:30px;height:30px;display:block}
+.tabbar .tb.on{color:var(--ink);background:#ffe2cf}
+.tabbar .tb:active{transform:scale(.94)}
+.tabbar .tb.hasdot::after{content:"";position:absolute;top:2px;right:calc(50% - 22px);width:11px;height:11px;border-radius:50%;background:#e5534b;border:2px solid #fff}
+.nmap .tabbar .tb.on{background:#dfe7fb}
+/* pastilles d'événement posées sur la carte, au-dessus de la barre */
+.evbtns{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(82px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;z-index:4;pointer-events:none}
+.evb{pointer-events:auto;width:72px;height:72px;border-radius:50%;border:3px solid #fff;color:#fff;font-family:var(--display);font-weight:400;font-size:11px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.evb[hidden]{display:none}
+.evb svg{width:26px;height:26px}
+.evb b{font-weight:400}
+.evb .hwn{font-size:11px}.evb .hwn svg{width:13px;height:13px}
+.evb.hw{background:#f2a35c;box-shadow:0 4px 0 #c9783a}
+.evb.xmas{background:#c7454f;box-shadow:0 4px 0 #8f2f38}
+.evb.hw b{font-size:9.5px}
+.evb:active{transform:translateY(2px);box-shadow:none}

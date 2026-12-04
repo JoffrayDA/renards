@@ -2,12 +2,12 @@
 /* ---------- rendu ---------- */
 function renderHud(){
   $("coins").textContent=S.coins;$("coins2").textContent=S.coins;$("bells").textContent=bellsN();
-  if(xmasDay())$("noelbtn").innerHTML=`Noël <span class="hwn">${sucreSVG}${sucresN()}</span>`;
-  if(HW)$("hwbtn").innerHTML=`Halloween <span class="hwn">${candySVG}${S.candy}</span>`;
+  if(xmasDay())$("noelbtn").innerHTML=`${EV_ICO.noel}<b>Noël</b><span class="hwn">${sucreSVG}${sucresN()}</span>`;
+  if(HW)$("hwbtn").innerHTML=`${EV_ICO.hw}<b>Halloween</b><span class="hwn">${candySVG}${S.candy}</span>`;
   // pendant le service, plus de pièces en haut (07/11/2026, Joffray : la barre de l'objectif était toute petite) : la barre prend la place
   document.querySelector("header").classList.toggle("playing",!!(G&&G.run));
-  // pastille sur le bouton Boutique de la carte quand une amélioration peut s'acheter
-  if(!G||!G.run){const sb=document.querySelector('.mbar [data-act="shop"]');if(sb)sb.classList.toggle("hasdot",upAny())}
+  // pastille sur l'onglet Boutique quand une amélioration peut s'acheter
+  if(!G||!G.run)for(const sb of document.querySelectorAll('.tabbar [data-act="shop"]'))sb.classList.toggle("hasdot",upAny());
   if(!G||!G.run){$("hud").innerHTML=`<span class="pill day">Jour ${curDay()}</span><span class="pill">★ ${WORLD?itStarSum():starSum()}</span>`;$("chips").innerHTML="";return}
   if(G.tuto){$("hud").innerHTML=`<span class="pill day">Leçon de Petit Pois</span>`;$("chips").innerHTML="";return}
   if(G.rush){$("hud").innerHTML=rushHud();$("chips").innerHTML=G.combo>=2?`<span class="pill combo">Combo ×${G.combo}</span>`:"";return}
