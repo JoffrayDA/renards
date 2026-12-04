@@ -97,7 +97,7 @@ function spawn(){
   G.spawned++;dirty=true;return true;
 }
 function update(dt){
-  G.t+=dt;if(G.rush)rushTick(); // le Grand rush (infini.js) : la difficulté monte avec le temps
+  G.t+=dt;meTick(dt);if(G.rush)rushTick(); // le Grand rush (infini.js) : la difficulté monte avec le temps
   // jour de sumos : ils entrent après la petite scène, et personne d'autre tant qu'ils ne sont pas assis
   if(G.sumo&&!G.sumoWait)for(const c of G.cust)if(c.state==="door"){c.state="walkin";dirty=true}
   const sumoIn=G.sumo&&G.cust.some(c=>c.stay&&(c.state==="door"||c.state==="walkin"));if(sumoIn)G.next=Math.max(G.next,G.t+.6);

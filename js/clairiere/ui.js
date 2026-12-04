@@ -173,6 +173,7 @@ $("sheet").onclick=e=>{if(e.target.id==="sheet"||e.target.closest("[data-close]"
   else if(b.dataset.reread)reread(b.dataset.reread);
   else if(b.dataset.buddy){R.buddy=b.dataset.buddy;save();toast(`${FOX[R.buddy].name} t'accompagnera au Café.`);b.dataset.back==="pick"?carnet():foxSheet(R.buddy)}
   else if(b.dataset.fav){const id=b.dataset.fav;if(R.fav[id])delete R.fav[id];else R.fav[id]=1;save();const y=$("sheet-in").scrollTop;b.dataset.from==="folder"?photoFolder(id):foxSheet(id);$("sheet-in").scrollTop=y}
+  else if(b.dataset.skinoff!==undefined){const st=skinSt();st.on="";skinPut(st);toast("Skin enlevé : te revoilà !");meRefresh();moiSheet()}
   else if(b.dataset.go==="buddy")buddyPick();
   else if(b.dataset.inco)incoSheet(b.dataset.inco);
   else if(b.dataset.push==="on")pushEnable(pushPlan()).then(ok=>{toast(ok?"C'est noté : Petit Pois te préviendra.":"Les notifications sont bloquées. Tu peux les autoriser dans les réglages du téléphone.");drawBell();closeSheet()}).catch(()=>{toast("Impossible pour l'instant. Réessaie plus tard.");drawBell()});
@@ -291,7 +292,7 @@ function moiSheet(tab,back){if(tab)meTab=tab;if(back!==undefined)meBack=back;if(
     visage:()=>sec("Regard")+grid("ys",1)+sec("Couleur des yeux")+dots("y",it=>it.e)+sec("Nez")+grid("n",1)+sec("Sur le visage")+grid("v",1),
     tenue:()=>sec("Tête")+(m.a&&ACCOL[m.a]?pal("ac"):"")+grid("a",1)+sec("Cou")+(m.k&&ACCOL[m.k]?pal("kc"):"")+grid("k")+(tenueHTML?tenueHTML("roussette"):""),
     objet:()=>sec("Dans la patte")+(m.p&&ACCOL[m.p]?pal("pc"):"")+grid("p").replace('megrid"','megrid held"')};
-  openSheet(`<div class="foxhead"><div class="pic">${foxArt(FOX.roussette,{expr:"joy",portrait:1})}</div><div><h2>${ME()}</h2><span class="chip">C'est toi</span></div></div>
+  openSheet(`<div class="foxhead"><div class="pic">${foxArt(FOX.roussette,{expr:"joy",portrait:1})}</div><div><h2>${ME()}</h2><span class="chip">C'est toi</span></div></div>${typeof skinLook==="function"&&skinLook()?`<div class="skinon"><span>Tu portes le skin <b>${skinLook().name}</b> : ton look ci-dessous revient quand tu l'enlèves.</span><button class="btn ghost" data-skinoff type="button">Enlever</button></div>`:""}
     <div class="mestats"><div><b>${met} / ${ROSTER.length}</b>renards</div><div><b>${done}</b>histoires</div><div><b>${days}</b>jour${days>1?"s":""}</div></div>
     <div class="melook"><div class="merow"><div class="wallet"><span>${coinIcon()} ${cafeCoins()}</span><span>${bellSVG} ${bellsN()}</span></div><div class="mebig">${foxArt(FOX.roussette,{pose:"sit"})}</div></div>
     <div class="tabs metabs">${ME_TABS.map(([k,n])=>`<button class="tab${meTab===k?" on":""}" data-metab="${k}" type="button">${n}</button>`).join("")}</div></div>

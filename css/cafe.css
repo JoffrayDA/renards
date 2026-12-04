@@ -876,3 +876,20 @@ button.home{padding:0;cursor:pointer}
 .r-commun{background:#9bbf8a}.r-rare{background:#6ea8d8}.r-legend{background:linear-gradient(90deg,#f2a541,#e86a8a)}
 .skt.legend{background:linear-gradient(#fff8e6,#fff);border-color:#f3cf7d}
 .shophd .wallet svg{width:22px;height:22px}
+/* écran de fin : ton renard (04/12/2026) */
+.eme{display:flex;justify-content:center;margin:-4px 0 4px}
+.eme>div{width:96px;transform-origin:50% 100%}.eme svg{display:block;width:100%}
+.eme.e1>div,.eme.e2>div{animation:mehop 1.1s ease-in-out infinite}
+.eme.e3>div{animation:mecheer 1s ease-in-out infinite}
+/* ton renard au comptoir : applaudit à chaque étoile */
+#mefox .mfi.clap{animation:meclap .32s ease-in-out 4}
+@keyframes meclap{50%{transform:translateY(-6%) scale(1.06)}}
+#mefox .mestar{position:absolute;left:50%;top:0;transform:translate(-50%,0);font-size:28px;color:#f6c343;-webkit-text-stroke:2px #5b4250;font-weight:900;animation:mestar 1.3s ease-out forwards}
+@keyframes mestar{0%{opacity:0;transform:translate(-50%,10px) scale(.5)}25%{opacity:1;transform:translate(-50%,-20px) scale(1.3)}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}
+/* thèmes de café : le mur et un petit comptoir en coin */
+.sw.thm .thc{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px}
+.sw.thm .thc svg{width:100%;height:100%}
+.sw.thm i{z-index:1}
+/* classement : le skin à côté du nom */
+.rk .rksk{display:inline-block;width:24px;height:24px;vertical-align:-6px;margin-right:4px;font-style:normal}
+.rk .rksk svg{width:100%;height:100%}

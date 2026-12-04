@@ -272,7 +272,7 @@ function roomSVG(night){
   }
   if(OWN().guirlande){s+=`<path d="M-10 ${GY0} Q150 62 300 30 T610 ${GY0}" fill="none" stroke="${INK}" stroke-width="2"/>`;
     for(let i=0;i<14;i++){const x=10+i*44,t=x<300?x/300:(x-300)/300,y=x<300?GY0+(30-GY0)*t+24*Math.sin(Math.PI*t):30+(GY0-30)*t-14*Math.sin(Math.PI*t);
-      const c=(HWV()?["#f2a35c","#b48ae0","#f7d77a","#8fca7a"]:["#f2c75c","#f47f9a","#9ec3ef","#8fca7a"])[i%4];s+=`<circle cx="${x}" cy="${y+6}" r="${night?14:10}" fill="${c}" opacity="${night?.6:.35}" filter="url(#soft)"/><rect x="${x-2.6}" y="${y-1}" width="5.2" height="3.6" rx="1" fill="#9a8f88" stroke="${INK}" stroke-width="1.2"/><ellipse cx="${x}" cy="${y+6}" rx="4.5" ry="6" fill="${c}" stroke="${INK}" stroke-width="2"/><ellipse cx="${x-1.4}" cy="${y+4}" rx="1.4" ry="2" fill="#fff" opacity=".7"/>`}}
+      const c=(HWV()?["#f2a35c","#b48ae0","#f7d77a","#8fca7a"]:themeOn()?themeOn().bulbs:["#f2c75c","#f47f9a","#9ec3ef","#8fca7a"])[i%4];s+=`<circle cx="${x}" cy="${y+6}" r="${night?14:10}" fill="${c}" opacity="${night?.6:.35}" filter="url(#soft)"/><rect x="${x-2.6}" y="${y-1}" width="5.2" height="3.6" rx="1" fill="#9a8f88" stroke="${INK}" stroke-width="1.2"/><ellipse cx="${x}" cy="${y+6}" rx="4.5" ry="6" fill="${c}" stroke="${INK}" stroke-width="2"/><ellipse cx="${x-1.4}" cy="${y+4}" rx="1.4" ry="2" fill="#fff" opacity=".7"/>`}}
   if(HWV()){
     [[GX0+6,GY0,1],[GX1-6,GY0,-1]].forEach(([x,y,d])=>{s+=`<g fill="none" stroke="#fff" stroke-width="1.6" opacity=".8">${[0,30,60,90].map(a=>{const r=a*Math.PI/180;return `<path d="M${x} ${y} L${x+d*Math.cos(r)*46} ${y+Math.sin(r)*46}"/>`}).join("")}${[16,30,44].map(r=>`<path d="M${x+d*r} ${y} Q${x+d*r*.8} ${y+r*.4} ${x+d*r*.87} ${y+r*.5} Q${x+d*r*.55} ${y+r*.65} ${x+d*r*.5} ${y+r*.87} Q${x+d*r*.3} ${y+r*.75} ${x} ${y+r}"/>`).join("")}</g>`});
     s+=jack(150,GY1+2,.62)+jack(452,GY1+2,.52)+jack(66,84,.42);
@@ -320,19 +320,30 @@ function counterSVG(){
 function renderDecor(){
   $("bgl").innerHTML=bgSVG();$("counter").innerHTML=counterSVG();meMood="open";drawMe();
   // le compagnon : assis pendant le service, endormi quand le café est fermé
-  $("helper").innerHTML=!G||!G.tuto?`<div class="buddy" style="position:absolute;left:3%;bottom:30%;width:11%"><div>${foxSVG({...FOX[buddy()],scale:1},{pose:G&&G.run?"sit":"sleep"})}</div></div>`:"";
+  $("helper").innerHTML=!G||!G.tuto?`<div class="buddy" style="position:absolute;left:3%;bottom:30%;width:11%"><div>${foxSVG({...buddyF(),scale:1},{pose:G&&G.run?"sit":"sleep"})}</div></div>`:"";
 }
 // ton renard pendant le service (04/12/2026, version A de tools/comptoir.html, Joffray : « A tous les jours ») :
 // devant le comptoir, de ton côté, en bas à droite, coupé par le bas de la salle ; pour que ton look (et plus tard ton skin) se voie
 const meFox=()=>FOX.roussette;
+// le compagnon avec sa tenue (js/skins.js, onglet Skins de la boutique)
+function buddyF(){const f=FOX[buddy()],w=typeof buddyWear==="function"?buddyWear():null;return w?{...f,acc:w}:f}
 let meMood="open",meT=0;
 function drawMe(){const e=$("mefox");if(!e)return;
   if(!G||!G.run||G.tuto){e.innerHTML="";return}
-  e.innerHTML=`<div class="mf"><div class="mfi">${foxSVG({...meFox(),scale:1},{pose:"sit",expr:meMood})}</div></div>`}
+  e.innerHTML=`<div class="mf"><div class="mfi">${foxSVG({...meFox(),scale:1},{pose:meMood==="sleep"?"sleep":"sit",expr:meMood==="sleep"?"open":meMood})}</div></div>`}
+// à chaque image : il s'endort quand personne n'attend (2,5 s), applaudit à chaque nouvelle étoile de la journée
+function meTick(dt){if(!G||!G.run||G.tuto)return;
+  const busy=G.cust.some(c=>c.state==="queue"||c.state==="walkin"||c.state==="wait"||c.state==="door");
+  G.meIdle=busy?0:(G.meIdle||0)+dt;
+  if(G.meIdle>2.5&&meMood==="open"){meMood="sleep";drawMe()}else if(busy&&meMood==="sleep"){meMood="open";drawMe()}
+  if(G.rush||!G.cfg||!G.cfg.goal)return;
+  const cu=G.night||G.noel?[1,1.35,1.7]:cuts(G.day),n=cu.filter(k=>G.earned>=Math.ceil(G.cfg.goal*k)).length;
+  if(n>(G.meStars||0)){G.meStars=n;meReact("clap")}}
 // une réaction : joy (client servi), cheer (combo), sad (client parti fâché) ; l'expression revient à la normale ensuite
-function meReact(k){if(!G||!G.run||G.tuto)return;meMood=k==="sad"?"sad":"joy";drawMe();
-  const i=document.querySelector("#mefox .mfi");if(i){i.classList.remove("hop","cheer","sulk");void i.offsetWidth;i.classList.add(k==="sad"?"sulk":k==="cheer"?"cheer":"hop")}
-  clearTimeout(meT);meT=setTimeout(()=>{meMood="open";drawMe()},k==="sad"?1700:900)}
+function meReact(k){if(!G||!G.run||G.tuto)return;meMood=k==="sad"?"sad":"joy";G.meIdle=0;drawMe();
+  const i=document.querySelector("#mefox .mfi");if(i){i.classList.remove("hop","cheer","sulk","clap");void i.offsetWidth;i.classList.add(k==="sad"?"sulk":k==="cheer"?"cheer":k==="clap"?"clap":"hop")}
+  if(k==="clap"){const m=document.querySelector("#mefox .mf");if(m){const sp=document.createElement("div");sp.className="mestar";sp.innerHTML="★";m.appendChild(sp);setTimeout(()=>sp.remove(),1300)}}
+  clearTimeout(meT);meT=setTimeout(()=>{meMood="open";drawMe()},k==="sad"?1700:k==="clap"?1300:900)}
 // petit saut de joie du compagnon (combo, service)
 function buddyHop(){const b=document.querySelector("#helper .buddy>div");if(!b)return;b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop")
 }

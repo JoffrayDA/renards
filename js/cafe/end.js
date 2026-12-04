@@ -1,14 +1,15 @@
 /* Café Frimousse : fin de journée et de nuit, quêtes affichées. */
 /* ---------- fin de journée ---------- */
 // le compagnon dans l'écran de fin : une journée ensemble par jour réel fait grandir l'amitié au refuge
-function buddyRow(){const id=buddy(),f=FOX[id],td=todayStr(),t=S.together[id]||(S.together[id]={n:0,last:""}),first=t.last!==td;
+function buddyRow(){const id=buddy(),f=buddyF(),td=todayStr(),t=S.together[id]||(S.together[id]={n:0,last:""}),first=t.last!==td;
   if(first){t.n++;t.last=td}
   return`<div class="ebud">${foxSVG(f,{pose:"happy"})}<span>${f.name} était là pour t'aider${first?" : amitié +1 au refuge":""}</span></div>`}
 // résultats de la journée, en trois lignes (16/11/2026, Joffray : six cases, « Recette 1303 / 676 », « Ingrédients − » : trop d'infos,
 // et mal dites) : une barre de score avec les trois étoiles, ce qu'on gagne, puis les clients
 function endStats(o){const t=[o.g,Math.ceil(o.g*o.c2),Math.ceil(o.g*o.c3)],mx=Math.max(t[2]*1.08,o.e),pc=x=>Math.min(100,x/mx*100).toFixed(1);
-  const gain=(ic,n)=>n?`<span>${ic}<b>+${n}</b></span>`:"";
-  return`<div class="escore"><div class="erow"><span class="enum">Score<b>${o.e}</b></span><div class="ebar"><i style="width:${pc(o.e)}%"></i>${t.map((x,i)=>`<span class="etk${o.e>=x?" on":""}" style="left:${pc(x)}%"><b>${"★".repeat(i+1)}</b></span>`).join("")}</div></div>
+  const gain=(ic,n)=>n?`<span>${ic}<b>+${n}</b></span>`:"",ns=t.filter(x=>o.e>=x).length;
+  // ton renard (ou ton skin) en grand, content selon les étoiles (04/12/2026)
+  return`<div class="eme e${ns}"><div>${foxSVG({...FOX.roussette,scale:1},{pose:ns?"happy":"sit",expr:ns?"joy":"sad"})}</div></div><div class="escore"><div class="erow"><span class="enum">Score<b>${o.e}</b></span><div class="ebar"><i style="width:${pc(o.e)}%"></i>${t.map((x,i)=>`<span class="etk${o.e>=x?" on":""}" style="left:${pc(x)}%"><b>${"★".repeat(i+1)}</b></span>`).join("")}</div></div>
   <div class="egain">${gain(coinSVG,o.coins)||`<span>${coinSVG}<b>+0</b></span>`}${gain(bellSVG,o.bells)}${gain(candySVG,o.candy)}${gain(sucreSVG,o.sucres)}</div>
   ${o.replay?`<div class="emini">Journée rejouée : 40 % des pièces</div>`:""}
   <div class="emini">${G.served} / ${G.cfg.c} clients servis · ${G.lost?`${G.lost} parti${G.lost>1?"s":""} fâché${G.lost>1?"s":""}`:"aucun fâché"}</div></div>`}

@@ -87,15 +87,20 @@ const upAny=g=>(g?UPG[g]:ALLUP).some(upCan);
 // onglet Style en pastilles (04/12/2026, Joffray : « 6 choix qui prennent une grosse ligne chacun, ça va pas ») :
 // un aperçu du café en haut, une ligne de carrés de couleur par rubrique ; toucher une couleur pas encore achetée l'essaie dans l'aperçu
 let styleTry={};
-const stPick=k=>{const it=STYLE[k].items;return it.find(x=>x.id===styleTry[k])||styleOf(k)};
+const stPick=k=>{if(styleTry.theme){const t=themeOf(styleTry.theme);return {...t[k],id:"th-"+t.id,name:t.name}}const it=STYLE[k].items;return it.find(x=>x.id===styleTry[k])||styleOf(k)};
 function styleSw(k,it){
   if(k==="wall")return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="${it.w}"/>${[[11,10],[25,10],[18,18],[32,18],[11,25]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="${it.d}"/>`).join("")}<path d="M2 29h36v0a9 9 0 0 1-9 9H11a9 9 0 0 1-9-9z" fill="${it.b}"/><rect x="2" y="2" width="36" height="36" rx="9" fill="none" ${K}/></svg>`;
   return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="${it.f}"/><path d="M2 11a9 9 0 0 1 9-9h18a9 9 0 0 1 9 9v4H2z" fill="${it.t}"/><rect x="8" y="20" width="10" height="12" rx="2.5" fill="none" stroke="${it.p}" stroke-width="2.4"/><rect x="22" y="20" width="10" height="12" rx="2.5" fill="none" stroke="${it.p}" stroke-width="2.4"/><rect x="2" y="2" width="36" height="36" rx="9" fill="none" ${K}/></svg>`}
 function styleHTML(){
   const w=stPick("wall"),c=stPick("counter");
   const pv=`<div class="stpv"><svg viewBox="0 0 240 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="96" fill="${w.w}"/>${Array.from({length:18},(_,i)=>`<circle cx="${12+(i%9)*27+(Math.floor(i/9)%2)*13}" cy="${12+Math.floor(i/9)*18}" r="3" fill="${w.d}"/>`).join("")}<rect y="44" width="240" height="8" fill="${w.b}"/><path d="M0 44h240" stroke="${w.l}" stroke-width="2"/><rect x="40" y="56" width="160" height="10" rx="4" fill="${c.t}" ${K}/><rect x="46" y="66" width="148" height="34" fill="${c.f}" ${K}/>${[56,96,136,176].map(x=>`<rect x="${x-4}" y="72" width="26" height="20" rx="4" fill="none" stroke="${c.p}" stroke-width="3"/>`).join("")}<circle cx="70" cy="50" r="6" fill="#fff" ${K}/><path d="M64 50h12v5a6 6 0 0 1-12 0z" fill="#c8946a" ${K}/><rect x="150" y="38" width="22" height="18" rx="4" fill="#fff" ${K}/></svg></div>`;
-  return pv+["wall","counter"].map(k=>{const cur=styleOf(k),tr=stPick(k),items=STYLE[k].items.filter(it=>(!it.cb&&!it.album)||S.own[`st-${k}-${it.id}`]);
-    const own=it=>(!it.c&&!it.cb&&!it.album)||S.own[`st-${k}-${it.id}`],trOwn=own(tr);
+  // les thèmes : mur, comptoir et guirlande assortis, en clochettes
+  const thCur=themeOn(),thTr=styleTry.theme&&themeOf(styleTry.theme);
+  const th=`<div class="stl"><div class="stlh"><b>Thèmes</b><span>${thTr?thTr.name:thCur?thCur.name:"mur, comptoir et guirlande"}</span></div><div class="sws">${THEMES.map(t=>{const own=S.own["th-"+t.id],on=thCur&&thCur.id===t.id;
+    return `<button class="sw thm${on?" on":""}${thTr&&thTr.id===t.id&&!on?" try":""}${own?"":" lock"}" data-thtry="${t.id}" type="button" aria-label="${t.name}">${styleSw("wall",t.wall)}<span class="thc">${styleSw("counter",t.counter)}</span>${on?`<i class="ok"></i>`:own?"":`<i class="lk"></i>`}</button>`}).join("")}</div>
+    ${thTr&&!S.own["th-"+thTr.id]?`<div class="stbuy"><span>Essai : <b>${thTr.name}</b></span><button class="btn gold" data-thbuy="${thTr.id}" type="button" ${bellsN()>=thTr.b?"":"disabled"}>${bellSVG}${thTr.b}</button></div>`:""}</div>`;
+  return pv+th+["wall","counter"].map(k=>{const cur=styleOf(k),tr=stPick(k),items=STYLE[k].items.filter(it=>(!it.cb&&!it.album)||S.own[`st-${k}-${it.id}`]);
+    const own=it=>(!it.c&&!it.cb&&!it.album)||S.own[`st-${k}-${it.id}`],trOwn=styleTry.theme||own(tr);
     return `<div class="stl"><div class="stlh"><b>${STYLE[k].name}</b><span>${tr.name}</span></div><div class="sws">${items.map(it=>`<button class="sw${it.id===cur.id?" on":""}${it.id===tr.id&&it.id!==cur.id?" try":""}${own(it)?"":" lock"}" data-stry="${k}:${it.id}" type="button" aria-label="${it.name}">${styleSw(k,it)}${it.id===cur.id?`<i class="ok"></i>`:own(it)?"":`<i class="lk"></i>`}</button>`).join("")}</div>
       ${tr.id!==cur.id&&!trOwn?`<div class="stbuy"><span>Essai : <b>${tr.name}</b></span><button class="btn" data-sbuy="${k}:${tr.id}" type="button" ${S.coins>=tr.c?"":"disabled"}>${coinSVG}${tr.c}</button></div>`:""}</div>`}).join("");
 }
@@ -115,15 +120,20 @@ function skinsHTML(){
     if(own){const on=st.pw[p.id];sub=on?"Tu la portes.":"Elle est à toi.";act=`<button class="btn${on?" ghost":""}" data-pcwear="${p.id}" type="button">${on?"Enlever":"Mettre"}</button>`}
     else if(p.ev){sub="Se gagne pendant l'événement de Ragnar (24 janvier)."}
     else{sub="Se pose sur ton propre renard.";act=`<button class="btn gold" data-pcbuy="${p.id}" type="button" ${bl>=p.p?"":"disabled"}>${bellSVG}${p.p}</button>`}}
+  else if(skinTry&&skinTry.t==="b"){const t=BUDDY_TEN.find(x=>x.id===skinTry.id),bf=FOX[buddy()];pf={...bf,acc:t.id};nm=`${bf.name} : ${t.name}`;const own=st.bo[t.id];
+    if(own){const on=st.bw===t.id;sub=on?"Il la porte pendant le service.":"Elle est à lui.";act=`<button class="btn${on?" ghost":""}" data-bdwear="${t.id}" type="button">${on?"Enlever":"Mettre"}</button>`}
+    else{sub="Pour ton compagnon, pendant le service.";act=`<button class="btn gold" data-bdbuy="${t.id}" type="button" ${bl>=t.p?"":"disabled"}>${bellSVG}${t.p}</button>`}}
   else{const k=st.on&&st.own[st.on]?skinOf(st.on):null;pf=me;nm=k?skinName(k):ME();sub=k?"Ton skin du moment.":"Ton look de « C'est toi »."}
-  if(skinTry||st.on)act+=`<button class="btn ghost" data-skme type="button">Mon renard</button>`;
-  const pvSvg=skinTry&&skinTry.t==="p"?foxArt({...pf,id:"roussette"},{pose:"happy",noskin:1}):skinTry&&skinTry.t==="s"?foxArt(pf,{pose:"happy"}):foxArt(me,{pose:"happy"});
+  if(skinTry&&skinTry.t!=="b"||!skinTry&&st.on)act+=`<button class="btn ghost" data-skme type="button">Mon renard</button>`;
+  const pvSvg=skinTry&&skinTry.t==="b"?foxArt(pf,{pose:"happy"}):skinTry&&skinTry.t==="p"?foxArt({...pf,id:"roussette"},{pose:"happy",noskin:1}):skinTry&&skinTry.t==="s"?foxArt(pf,{pose:"happy"}):foxArt(me,{pose:"happy"});
   const pv=`<div class="skpv"><div class="skbig">${pvSvg}</div><div><b>${nm}</b><small>${sub}</small><div class="skact">${act}</div></div></div>`;
   const skins=SKINS.map(k=>{const own=st.own[k.id],on=st.on===k.id&&own,sel=skinTry&&skinTry.t==="s"&&skinTry.id===k.id;
     return tile(`<span class="rar r-${k.rar}">${SKIN_RN[k.rar]}</span>${foxArt(k.f(),{pose:"sit"})}<span class="n">${skinName(k)}</span><span class="p">${on?"Porté":own?"À toi":!skinSale(k)?skinDate(k):bellSVG+SKIN_PX[k.rar]}</span>`,` ${k.rar}${sel?" sel":""}${own?" owned":""}`,`data-sktry="${k.id}"`)}).join("");
   const pieces=PIECES.map(p=>{const own=st.pc[p.id],on=own&&st.pw[p.id],sel=skinTry&&skinTry.t==="p"&&skinTry.id===p.id;
     return tile(`${foxArt({...me,more:[p.acc,...(p.more||[])]},{pose:"sit",noskin:1})}<span class="n">${p.name}</span><span class="p">${on?"Portée":own?"À toi":p.ev?"24 janv.":bellSVG+p.p}</span>`,`${sel?" sel":""}${own?" owned":""}`,`data-pctry="${p.id}"`)}).join("");
-  return pv+`<p class="sub" style="margin:12px 0 6px"><b>Skins complets</b> · tu deviens ce renard</p><div class="skgrid">${skins}</div><p class="sub" style="margin:12px 0 6px"><b>Pièces</b> · sur ton propre renard</p><div class="skgrid">${pieces}</div>`;
+  const bf=FOX[buddy()],bd=BUDDY_TEN.map(t=>{const own=st.bo[t.id],on=own&&st.bw===t.id,sel=skinTry&&skinTry.t==="b"&&skinTry.id===t.id;
+    return tile(`${foxArt({...bf,acc:t.id},{pose:"sit"})}<span class="n">${t.name}</span><span class="p">${on?"Portée":own?"À lui":bellSVG+t.p}</span>`,`${sel?" sel":""}${own?" owned":""}`,`data-bdtry="${t.id}"`)}).join("");
+  return pv+`<p class="sub" style="margin:12px 0 6px"><b>Skins complets</b> · tu deviens ce renard</p><div class="skgrid">${skins}</div><p class="sub" style="margin:12px 0 6px"><b>Pièces</b> · sur ton propre renard</p><div class="skgrid">${pieces}</div><p class="sub" style="margin:12px 0 6px"><b>Ton compagnon</b> · ${bf.name}, assis à côté pendant le service</p><div class="skgrid">${bd}</div>`;
 }
 function shop(){
   let list;
@@ -145,7 +155,7 @@ function shop(){
     const desc=nx?(n?`<b>Niv. ${n+1} :</b> ${nx.d}`:nx.d)+(early?(WORLD?` <b>Se débloque au jour ${IT_FROM[nx.from]} du quartier.</b>`:` <b>Se débloque avec la saison ${chapOf(nx.from).name}.</b>`):""):lvDesc(u,n);
     return `<div class="it${upFocus===u.id?" ufocus":""}" data-uid="${u.id}"><span class="ic">${icon((nx||u.lv[n-1]).ic||u.id)}</span><span class="tx"><strong>${u.name}${dots}</strong><span>${desc}</span></span><span class="side">${nx?`<span class="price">${coinSVG}${upPrice(nx)}</span>${early?`<span class="ulock" aria-label="Se débloque : ${upWhen(nx)}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2.5" fill="#f2c75c" ${K}/><path d="M7 9 V6.5 a3 3 0 0 1 6 0 V9" fill="none" ${K}/></svg>${upWhen(nx)}</span>`:`<button class="btn" data-buy="${u.id}" type="button" ${S.coins>=upPrice(nx)?"":"disabled"}>${n?"Améliorer":"Acheter"}</button>`}`:`<span class="owned">${max>1?"Niveau max":"Acheté"}</span>`}</span></div>`}).join("")).join("")}
   // la cagnotte bien visible, collée en haut pendant qu'on fait défiler (18/11/2026, Joffray : « je vois pas combien d'argent j'ai »)
-  const wal=`<div class="wallet"><span>${coinSVG}<b>${S.coins}</b></span>${shopTab==="hw"?`<span>${candySVG}<b>${S.candy}</b></span>`:""}${shopTab==="skins"?`<span>${bellSVG}<b>${bellsN()}</b></span>`:""}</div>`;
+  const wal=`<div class="wallet"><span>${coinSVG}<b>${S.coins}</b></span>${shopTab==="hw"?`<span>${candySVG}<b>${S.candy}</b></span>`:""}${shopTab==="skins"||shopTab==="style"?`<span>${bellSVG}<b>${bellsN()}</b></span>`:""}</div>`;
   openSheet(`<div class="shophd"><h2>${WORLD?`Boutique du ${WD().short}`:"Boutique"}</h2>${wal}</div>${WORLD?`<p class="sub" style="background:#fff3d6;border-radius:12px;padding:8px 10px">L'équipement d'ici ne sert qu'au ${WD().cafe}. Le style est commun.</p>`:""}<div class="tabs">${[["equip","Améliorations"],["skins","Skins"],["style","Style"],...(HW?[["hw","Halloween"]]:[])].map(([k,n])=>`<button class="tab${shopTab===k?" on":""}" data-tab="${k}" type="button">${n}</button>`).join("")}</div><div class="shop">${list}</div>`);
   const sc=$("sheet-in");if(shop.y!=null){sc.scrollTop=shop.y;shop.y=null}
   if(upFocus){const e=sc.querySelector(".ufocus");if(e)e.scrollIntoView({block:"center"});upFocus=""}

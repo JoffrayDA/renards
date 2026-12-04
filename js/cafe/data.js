@@ -168,7 +168,15 @@ const STYLE={
     {id:"vampire",name:"Cape de vampire",cb:45},
     {id:"couronne",name:"Couronne de citrouilles",album:1}]}
 };
-const styleOf=k=>{const it=STYLE[k].items;return it.find(x=>x.id===(S.style||{})[k])||it[0]};
+// thèmes de café (04/12/2026) : papier peint, comptoir et ampoules de la guirlande assortis, payés en clochettes (S.own["th-id"], choix dans S.style.theme)
+const THEMES=[
+  {id:"etoiles",name:"Nuit étoilée",b:120,wall:{w:"#3e4a7a",d:"#f6d77a",b:"#2f3961",l:"#5a6aa0"},counter:{t:"#2f3961",f:"#5a6aa0",p:"#f6d77a"},bulbs:["#f6d77a","#fff3b0","#9ec3ef","#f6d77a"]},
+  {id:"sakura",name:"Jardin de sakura",b:150,wall:{w:"#fde4ec",d:"#f6a8c0",b:"#cfe6c2",l:"#a9d08f"},counter:{t:"#8fbf7a",f:"#e2f2d6",p:"#f6a8c0"},bulbs:["#f6a8c0","#ffd6e2","#a9d08f","#fff"]},
+  {id:"bonbon",name:"Bonbon",b:120,wall:{w:"#fff0f6",d:"#9edbe0",b:"#f9c6dc",l:"#f2a0c4"},counter:{t:"#f2a0c4",f:"#d9f3f5",p:"#f7d77a"},bulbs:["#f2a0c4","#9edbe0","#f7d77a","#c9b2f0"]},
+  {id:"chalet",name:"Chalet de montagne",b:150,wall:{w:"#f6ead8",d:"#c8453f",b:"#8a5a3a",l:"#6e4428"},counter:{t:"#6e4428",f:"#a8754a",p:"#e8c48a"},bulbs:["#e2463c","#f6d77a","#5fa86a","#fff"]}];
+const themeOf=id=>THEMES.find(t=>t.id===id);
+const themeOn=()=>{const t=themeOf((S.style||{}).theme);return t&&S.own["th-"+t.id]?t:null};
+const styleOf=k=>{const th=(k==="wall"||k==="counter")&&themeOn();if(th)return {...th[k],id:"th-"+th.id,name:th.name};const it=STYLE[k].items;return it.find(x=>x.id===(S.style||{})[k])||it[0]};
 const ALLUP=[...UPG.equip,...UPG.deco];
 ALLUP.forEach(u=>u.lv.forEach((l,i)=>{l.i=i}));
 const lvDesc=(u,n)=>u.lv[Math.max(0,n-1)].d;

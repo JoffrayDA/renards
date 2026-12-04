@@ -3,7 +3,8 @@
    - Skin complet : tu deviens ce renard partout (Café, comptoir, carte, Clairière, dialogues), forme et couleurs comprises.
      Seulement des renards qu'on ne peut pas refaire dans « C'est toi » (fantôme, boule de Noël, bonhomme de neige, Ragnar…).
    - Pièce : un accessoire posé sur ton propre renard, par-dessus ton look.
-   Payés en clochettes. Dans la bourse : b.skin = {own:{id:1}, on:"id" ou "", pc:{id:1} (pièces achetées), pw:{id:1} (pièces portées)}. */
+   Payés en clochettes. Dans la bourse : b.skin = {own:{id:1}, on:"id" ou "", pc:{id:1} (pièces achetées), pw:{id:1} (pièces portées),
+   bo:{id:1} (tenues du compagnon achetées), bw:"id" (celle qu'il porte)}. */
 const SKIN_PX={commun:150,rare:300,legend:600};
 const SKIN_RN={commun:"Commun",rare:"Rare",legend:"Légendaire"};
 // ev : un skin d'événement, en vente à partir de cette date (aaaa-mm-jj)
@@ -16,7 +17,21 @@ const SKINS=[
   {id:"croquignol",rar:"rare",f:()=>FOX.croquignol},
   {id:"bouleneige",rar:"commun",f:()=>FOX.bouleneige},
   {id:"mirabelle",rar:"commun",f:()=>FOX.mirabelle},
-  {id:"osselet",rar:"commun",f:()=>FOX.osselet}];
+  {id:"osselet",rar:"commun",f:()=>FOX.osselet},
+  {id:"zombidou",rar:"commun",f:()=>FOX.zombidou},
+  {id:"paille",rar:"rare",f:()=>FOX.paille},
+  {id:"grelot",rar:"commun",f:()=>FOX.grelot},
+  {id:"ramure",rar:"rare",f:()=>FOX.ramure},
+  {id:"guimauve",rar:"rare",f:()=>FOX.guimauve},
+  // les renards des quartiers ne sont définis que dans le Café (italie.js, paris.js, kyoto.js) : copiés ici pour la Clairière et l'accueil
+  {id:"kyubi",rar:"legend",f:()=>({id:"kyubi",name:"Kyūbi",acc:"inari",tail:"neuf",eye:"#d8283a",flick:1,c:{b:"#fbf4ea",ch:"#ffffff",e:"#e0b860",s:"#d4a84a",t:"#f7d77a"}})},
+  {id:"celeste",rar:"legend",f:()=>({id:"celeste",name:"Céleste",acc:"diva",c:{b:"#f4ead8",ch:"#ffffff",e:"#c9a86a",s:"#b8965a",t:"#ffffff"}})},
+  {id:"donnalimone",rar:"legend",f:()=>({id:"donnalimone",name:"Donna Limone",acc:"citrons",c:{b:"#f7d46a",ch:"#fffbe8",e:"#c99a3a",s:"#b88a2a",t:"#fffbe8"}})},
+  {id:"oyama",rar:"rare",f:()=>({id:"oyama",name:"Ōyama",acc:"sumob",wide:1.26,c:{b:"#e8d2b8",ch:"#fffaf2",e:"#a88a6a",s:"#8a6e52",t:"#fffaf2"}})},
+  {id:"chanko",rar:"commun",f:()=>({id:"chanko",name:"Chanko",acc:"sumo",wide:1.22,c:{b:"#d99a6a",ch:"#fff2e4",e:"#8a5a3a",s:"#7a4a2e",t:"#fff2e4"}})},
+  {id:"lorenzo",rar:"commun",f:()=>({id:"lorenzo",name:"Lorenzo",acc:"coppola",c:{b:"#e8955a",ch:"#fff4e6",e:"#8a4a2a",s:"#7a4028",t:"#fff4e6"}})},
+  {id:"anatole",rar:"commun",f:()=>({id:"anatole",name:"Anatole",acc:"garconb",c:{b:"#e8955a",ch:"#fff4e6",e:"#8a4a2a",s:"#7a4028",t:"#fff4e6"}})},
+  {id:"yuzu",rar:"commun",f:()=>({id:"yuzu",name:"Yuzu",acc:"kimono",c:{b:"#f4c060",ch:"#fffaf0",e:"#a87a2a",s:"#946a24",t:"#fffaf0"}})}];
 // ev : se gagne pendant cet événement (pas en vente)
 const PIECES=[
   // casque viking (acc "viking", à gagner pendant l'événement de Ragnar) : retiré pour l'instant
@@ -25,13 +40,20 @@ const PIECES=[
   {id:"renne",name:"Bois de renne",acc:"renne",p:100},
   {id:"lutin",name:"Bonnet de lutin",acc:"lutin",p:80},
   {id:"barbe",name:"Barbe et lunettes",acc:"barbe",more:["lunettes"],p:120}];
+// tenues du compagnon (le renard assis à côté pendant le service) : un accessoire à la place du sien
+const BUDDY_TEN=[
+  {id:"noeudpap",name:"Nœud papillon",p:60},{id:"ruban",name:"Gros ruban",p:60},{id:"fleur",name:"Fleur",p:60},
+  {id:"bonnet",name:"Bonnet",p:80},{id:"lutin",name:"Bonnet de lutin",p:80},
+  {id:"magicienne",name:"Chapeau de sorcière",p:100},{id:"renne",name:"Bois de renne",p:100},{id:"hautforme",name:"Haut-de-forme",p:120}];
+// ce que porte le compagnon (id d'accessoire ou null)
+function buddyWear(){const s=skinSt();return s.bw&&s.bo&&s.bo[s.bw]?s.bw:null}
 const skinOf=id=>SKINS.find(s=>s.id===id);
 const pieceOf=id=>PIECES.find(p=>p.id===id);
 const skinName=s=>s.f().name;
 // en vente ? (un skin d'événement attend sa date ; ?skins=tout pour tester)
 const skinSale=s=>!s.ev||/[?&]skins=tout/.test(location.search)||new Date().toISOString().slice(0,10)>=s.ev;
 const skinDate=s=>{const [y,m,d]=s.ev.split("-");return `${+d} ${["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."][m-1]}`};
-function skinSt(){const b=bourse();return Object.assign({own:{},on:"",pc:{},pw:{}},b.skin||{})}
+function skinSt(){const b=bourse();return Object.assign({own:{},on:"",pc:{},pw:{},bo:{},bw:""},b.skin||{})}
 function skinPut(s){const b=bourse();b.skin=s;putBourse(b)}
 // ce que foxArt dessine à la place de Roussette (null : son propre look)
 function skinLook(){const s=skinSt();if(!s.on||!s.own[s.on])return null;const k=skinOf(s.on);return k?k.f():null}

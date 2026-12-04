@@ -594,3 +594,6 @@ h1 .la{font-style:normal}
 .scene:has(.zone:not(.outL):not(.outR)) .cam{display:none}
 .zbee{animation:zbee 3.9s ease-in-out infinite}@keyframes zbee{25%{transform:translate(-26px,-14px)}50%{transform:translate(-8px,-30px)}75%{transform:translate(14px,-10px)}}
 @media (prefers-reduced-motion:reduce){.zbee{animation:none}}
+/* « C'est toi » : un skin est porté (js/skins.js) */
+.skinon{display:flex;align-items:center;gap:10px;background:#fff3d6;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:14px}
+.skinon span{flex:1}

@@ -14,7 +14,8 @@ service cloud.firestore {
       let d = request.resource.data;
       return request.auth != null
         && request.auth.uid == uid
-        && d.keys().hasOnly(['name', 'score', 'sec', 't'])
+        && d.keys().hasOnly(['name', 'score', 'sec', 't', 'sk'])
+        && d.get('sk', '').size() <= 20
         && d.name.size() > 0
         && d.name.size() <= 16
         && d.sec >= 0

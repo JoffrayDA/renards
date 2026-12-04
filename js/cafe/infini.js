@@ -83,14 +83,17 @@ const rushDocs=()=>`https://firestore.googleapis.com/v1/projects/${PUSH.project}
 async function rushSubmit(w,score,sec){
   if(!PUSH.key||navigator.onLine===false)throw new Error("hors ligne");
   const T=await pushToken(),f={name:{stringValue:rushName()},score:{integerValue:String(score)},sec:{integerValue:String(sec)},t:{integerValue:String(Date.now())}};
-  const r=await fetch(`${rushDocs()}/rush_${w}/${T.uid}?`+Object.keys(f).map(k=>"updateMask.fieldPaths="+k).join("&"),{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+T.it},body:JSON.stringify({fields:f})});
+  // le skin porté (js/skins.js) s'affiche à côté du nom ; si les règles en ligne ne connaissent pas encore « sk », on renvoie sans
+  const send=g=>fetch(`${rushDocs()}/rush_${w}/${T.uid}?`+Object.keys(g).map(k=>"updateMask.fieldPaths="+k).join("&"),{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+T.it},body:JSON.stringify({fields:g})});
+  const sk=typeof skinSt==="function"?skinSt():null,on=sk&&sk.on&&sk.own[sk.on]?sk.on:"";
+  let r=await send({...f,sk:{stringValue:on}});if(!r.ok)r=await send(f);
   if(!r.ok)throw new Error("refusé");return true}
 async function rushTop(w,n){
   const T=await pushToken();
   const r=await fetch(`${rushDocs()}:runQuery`,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+T.it},
     body:JSON.stringify({structuredQuery:{from:[{collectionId:"rush_"+w}],orderBy:[{field:{fieldPath:"score"},direction:"DESCENDING"}],limit:n}})});
   if(!r.ok)throw new Error("classement");
-  return {uid:T.uid,rows:(await r.json()).filter(x=>x.document).map(x=>({uid:x.document.name.split("/").pop(),name:x.document.fields.name.stringValue,score:+x.document.fields.score.integerValue,sec:+x.document.fields.sec.integerValue}))}}
+  return {uid:T.uid,rows:(await r.json()).filter(x=>x.document).map(x=>({uid:x.document.name.split("/").pop(),name:x.document.fields.name.stringValue,score:+x.document.fields.score.integerValue,sec:+x.document.fields.sec.integerValue,sk:x.document.fields.sk?x.document.fields.sk.stringValue:""}))}}
 // sa place : le nombre de joueurs qui ont fait mieux, plus un
 async function rushRank(w,score){
   const T=await pushToken();
@@ -104,7 +107,7 @@ async function rushBoard(box,best,n){
     const {uid,rows}=await rushTop(w,n),mine=rows.findIndex(r=>r.uid===uid);
     let me="";if(best&&mine<0){const k=await rushRank(w,best);me=`<div class="rk me sep"><i>${k}</i><span>${rushEsc(rushName())}</span><b>${best}</b></div>`}
     if(!box.isConnected)return;
-    box.innerHTML=rows.length?rows.map((r,i)=>`<div class="rk${r.uid===uid?" me":""}${i<3?" p"+(i+1):""}"><i>${i+1}</i><span>${rushEsc(r.name)}</span><b>${r.score}</b><small>${rushTime(r.sec)}</small></div>`).join("")+me
+    box.innerHTML=rows.length?rows.map((r,i)=>`<div class="rk${r.uid===uid?" me":""}${i<3?" p"+(i+1):""}"><i>${i+1}</i><span>${r.sk&&typeof skinOf==="function"&&skinOf(r.sk)?`<em class="rksk">${foxArt(skinOf(r.sk).f(),{portrait:1,expr:"joy"})}</em>`:""}${rushEsc(r.name)}</span><b>${r.score}</b><small>${rushTime(r.sec)}</small></div>`).join("")+me
       :`<p class="sub" style="text-align:center">Personne n'a encore de score ici. Sois le premier renard du classement !</p>`;
   }catch(e){if(box.isConnected)box.innerHTML=`<p class="sub" style="text-align:center">Classement indisponible pour l'instant (connexion ?). Ton record reste gardé sur ce téléphone.</p>`}
 }

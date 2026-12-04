@@ -25,7 +25,8 @@ service cloud.firestore {
 
     function rushOk(uid) {
       return request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'score', 'sec', 't'])
+        && request.resource.data.keys().hasOnly(['name', 'score', 'sec', 't', 'sk'])
+        && request.resource.data.get('sk', '').size() <= 20
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 16
         && request.resource.data.sec >= 0

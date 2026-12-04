@@ -85,16 +85,23 @@ $("sheet").addEventListener("click",e=>{
   if(b.dataset.nbuy){noelBuy(b.dataset.nbuy);return}
   if(b.dataset.buy){const id=b.dataset.buy,u=ALLUP.find(x=>x.id===id),n=lv(id),nx=u.lv[n];if(!nx||S.coins<upPrice(nx)||upLocked(nx))return;S.coins-=upPrice(nx);OWN()[id]=n+1;fillQuests();save();renderDecor();renderHud();renderKitchen();bip("buy");toast(n?`${u.name} : niveau ${n+1} !`:`${u.name} : acheté !`);shop.y=$("sheet-in").scrollTop;if(id==="serveur"){serveurTalk();return}shop();return} // le compagnon explique ce qu'il fait (tuto.js)
   // onglet Skins (menus.js, js/skins.js)
-  if(b.dataset.sktry||b.dataset.pctry){skinTry=b.dataset.sktry?{t:"s",id:b.dataset.sktry}:{t:"p",id:b.dataset.pctry};bip("tap");shop.y=$("sheet-in").scrollTop;shop();return}
-  if(b.dataset.skbuy||b.dataset.pcbuy||b.dataset.skon||b.dataset.skoff!==undefined||b.dataset.pcwear||b.dataset.skme!==undefined){const st=skinSt();
-    if(b.dataset.skbuy){const k=skinOf(b.dataset.skbuy),px=SKIN_PX[k.rar];if(!skinSale(k)||bellsN()<px)return;addBells(-px);st.own[k.id]=1;st.on=k.id;bip("buy");toast(`${skinName(k)} : à toi ! Tu le portes.`)}
+  if(b.dataset.sktry||b.dataset.pctry||b.dataset.bdtry){skinTry=b.dataset.sktry?{t:"s",id:b.dataset.sktry}:b.dataset.pctry?{t:"p",id:b.dataset.pctry}:{t:"b",id:b.dataset.bdtry};bip("tap");shop.y=$("sheet-in").scrollTop;shop();return}
+  if(b.dataset.bdbuy||b.dataset.bdwear||b.dataset.skbuy||b.dataset.pcbuy||b.dataset.skon||b.dataset.skoff!==undefined||b.dataset.pcwear||b.dataset.skme!==undefined){const st=skinSt();
+    if(b.dataset.bdbuy){const t=BUDDY_TEN.find(x=>x.id===b.dataset.bdbuy);if(bellsN()<t.p)return;addBells(-t.p);st.bo[t.id]=1;st.bw=t.id;bip("buy");toast(`${t.name} : ${FOX[buddy()].name} la porte !`)}
+    else if(b.dataset.bdwear){const id=b.dataset.bdwear;st.bw=st.bw===id?"":id;bip("pop")}
+    else if(b.dataset.skbuy){const k=skinOf(b.dataset.skbuy),px=SKIN_PX[k.rar];if(!skinSale(k)||bellsN()<px)return;addBells(-px);st.own[k.id]=1;st.on=k.id;bip("buy");toast(`${skinName(k)} : à toi ! Tu le portes.`)}
     else if(b.dataset.pcbuy){const p=pieceOf(b.dataset.pcbuy);if(p.ev||bellsN()<p.p)return;addBells(-p.p);st.pc[p.id]=1;st.pw[p.id]=1;st.on="";bip("buy");toast(`${p.name} : à toi !`)}
     else if(b.dataset.skon){st.on=b.dataset.skon;bip("pop")}
     else if(b.dataset.pcwear){const id=b.dataset.pcwear;if(st.pw[id])delete st.pw[id];else{st.pw[id]=1;st.on=""}bip("pop")}
     else{st.on="";if(b.dataset.skme!==undefined)skinTry=null;bip("pop")}
-    skinPut(st);renderHud();drawMe();if(MAPL&&!$("map").hidden)renderMap();shop.y=$("sheet-in").scrollTop;shop();return}
-  if(b.dataset.stry){const [k,id]=b.dataset.stry.split(":"),it=STYLE[k].items.find(x=>x.id===id);bip("tap");
-    if((!it.c&&!it.cb&&!it.album)||S.own[`st-${k}-${id}`]){delete styleTry[k];S.style=S.style||{};S.style[k]=id;save();renderDecor()}else styleTry[k]=id;
+    skinPut(st);renderHud();renderDecor();if(MAPL&&!$("map").hidden)renderMap();shop.y=$("sheet-in").scrollTop;shop();return}
+  // thèmes de café (data.js) : essayer, acheter en clochettes, choisir
+  if(b.dataset.thtry){const id=b.dataset.thtry;bip("tap");S.style=S.style||{};
+    if(S.own["th-"+id]){S.style.theme=S.style.theme===id?"":id;styleTry={};save();renderDecor()}else styleTry={theme:id};
+    shop.y=$("sheet-in").scrollTop;shop();return}
+  if(b.dataset.thbuy){const t=themeOf(b.dataset.thbuy);if(bellsN()<t.b)return;addBells(-t.b);S.own["th-"+t.id]=1;S.style=S.style||{};S.style.theme=t.id;styleTry={};save();renderDecor();renderHud();bip("buy");toast(`${t.name} : ton café est tout neuf !`);shop.y=$("sheet-in").scrollTop;shop();return}
+  if(b.dataset.stry){const [k,id]=b.dataset.stry.split(":"),it=STYLE[k].items.find(x=>x.id===id);bip("tap");delete styleTry.theme;
+    if((!it.c&&!it.cb&&!it.album)||S.own[`st-${k}-${id}`]){delete styleTry[k];S.style=S.style||{};S.style[k]=id;S.style.theme="";save();renderDecor()}else styleTry[k]=id;
     shop.y=$("sheet-in").scrollTop;shop();return}
   if(b.dataset.sbuy||b.dataset.style){const [k,id]=(b.dataset.sbuy||b.dataset.style).split(":"),it=STYLE[k].items.find(x=>x.id===id),key=`st-${k}-${id}`;
     if(b.dataset.sbuy){if(it.cb){if(S.candy<it.cb)return;S.candy-=it.cb}else{if(S.coins<it.c)return;S.coins-=it.c}S.own[key]=1;delete styleTry[k];toast(`${it.name} : acheté !`)}
