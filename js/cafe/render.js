@@ -110,13 +110,12 @@ function updateBars(){
   if(G.tuto&&!(TU&&TU_STEPS[TU.i]&&TU_STEPS[TU.i].free)){if($("hint").innerHTML)$("hint").innerHTML=""}else if(G.day<=1&&!G.it&&!hintLock)autoHint();else if($("hint").innerHTML)$("hint").innerHTML=""; // pendant la leçon, Petit Pois parle à la place
 }
 let hintLock=0;
-// un conseil ponctuel (« le four est occupé »…) passe dans une petite bulle en bas de la salle, qui s'efface :
-// plus de phrase sous les tuiles (09/11/2026, Joffray : « pas besoin de la phrase tout en bas ») ;
+// un conseil ponctuel (« le four est occupé »…) passe en haut de l'écran, comme les autres messages :
+// plus rien en bas de la salle (04/12/2026, Joffray : le bandeau gris « gêne trop ») ; plus de phrase sous les tuiles non plus (09/11/2026)
 // la ligne du bas ne reste que pour les conseils guidés des jours 1 et 2 du premier café (autoHint)
-function hint(h){hintLock=1;clearTimeout(hint.t);hint.t=setTimeout(()=>{hintLock=0;const t=$("htoast");if(t)t.classList.remove("on")},G&&G.day<=1&&!G.it?3500:2500);
+function hint(h){hintLock=1;clearTimeout(hint.t);hint.t=setTimeout(()=>{hintLock=0},G&&G.day<=1&&!G.it?3500:2500);
   if(G&&G.tuto)return;
-  let t=$("htoast");if(!t){t=document.createElement("div");t.id="htoast";$("scene").appendChild(t)}
-  t.innerHTML=h;t.classList.add("on")}
+  toast(h.replace(/<[^>]*>/g,""))}
 function autoHint(){
   const w=G.cust.filter(c=>c.state==="wait");let h="";
   if(!w.length)h=`Les clients arrivent. <b>Touche « ${REC.croissant.name} »</b> pour en cuire d'avance.`;

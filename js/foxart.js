@@ -35,7 +35,10 @@ const ACCOL={bonnet:["#9ec3ef"],beret:["#4a5a8a"],casquette:["#5a98d0","#7ab8e8"
 const MKCOL={taches:c=>[c.e],liste:c=>[c.ch],coeur:()=>["#fff"],neige:()=>["#fff"],pepites:()=>["#6a4026"]};
 function foxArt(f,o={}){
   if(LOOK[f.id])f={...f,...LOOK[f.id]};
-  if(f.id==="roussette"&&!o.plain&&typeof meLook==="function")f={...f,...meLook(f)}; // le look choisi par le joueur (js/moi.js)
+  // Roussette, c'est le joueur : son skin s'il en porte un (js/skins.js), sinon le look choisi (js/moi.js) et ses pièces
+  if(f.id==="roussette"&&!o.plain){const sk=!o.noskin&&typeof skinLook==="function"?skinLook():null;
+    if(sk)f={...sk,scale:f.scale||sk.scale};
+    else{if(typeof meLook==="function")f={...f,...meLook(f)};const pc=typeof skinPieces==="function"?skinPieces():[];if(pc.length)f={...f,more:[...(f.more||[]),...pc]}}}
   const sil=o.sil,pose=sil?"sit":(o.pose||"sit");
   const c=sil?{b:"#3a2c34",ch:"#3a2c34",e:"#3a2c34",s:"#3a2c34",t:"#3a2c34"}:f.c;
   const st=sil?"#2a1f26":f.line||INK, // line : couleur du contour (Balafre, tout noir, a un contour clair)
