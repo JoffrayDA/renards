@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onglets en bas : maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5b4250;--card:#fffaf2;--line:#efe0d0;--coral:#f08a6c}
+*{box-sizing:border-box}
+body{margin:0;background:#f6ece2;font-family:"Zen Maru Gothic",sans-serif;color:var(--ink);padding:18px 10px 40px}
+h1{font-family:"Mochiy Pop One";font-weight:400;font-size:22px;text-align:center;margin:0 0 4px}
+.sub{text-align:center;margin:0 0 18px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:22px;justify-content:center}
+.col{width:330px}
+.col h2{font-family:"Mochiy Pop One";font-weight:400;font-size:17px;margin:0 0 4px;text-align:center}
+.col p{font-size:13.5px;margin:0 0 10px;text-align:center;min-height:36px}
+.phone{position:relative;width:330px;height:677px;border-radius:30px;overflow:hidden;border:6px solid var(--ink);background:#fff;box-shadow:0 8px 0 rgba(91,66,80,.25)}
+.phone>img{display:block;width:100%}
+/* la barre proposée */
+.tabs{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--card);border-top:3px solid var(--line);display:flex;padding:4px 4px 6px}
+.tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:"Mochiy Pop One";font-size:10.5px;color:#a8929c;position:relative}
+.tb svg{width:30px;height:30px}
+.tb.on{color:var(--ink)}
+.tb.on::before{content:"";position:absolute;inset:2px 3px;border-radius:16px;background:#ffe2cf;z-index:0}
+.tb>*{position:relative}
+.dot::after{content:"";position:absolute;top:3px;right:14px;width:11px;height:11px;border-radius:50%;background:#e5534b;border:2px solid #fff}
+/* le bouton d'événement, posé sur la carte */
+.ev{position:absolute;right:12px;bottom:76px;width:62px;height:62px;border-radius:50%;background:#c7454f;box-shadow:0 4px 0 #8f2f38;border:3px solid #fff;color:#fff;font-family:"Mochiy Pop One";font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ev svg{width:28px;height:28px;margin-bottom:1px}
+.note{max-width:720px;margin:26px auto 0;background:var(--card);border-radius:18px;padding:14px 18px;font-size:15px;border:3px solid var(--line)}
+.note b{font-family:"Mochiy Pop One";font-weight:400}
+</style>
+</head>
+<body>
+<h1>Une barre d'onglets en bas ?</h1>
+<p class="sub">Maquette sur de vraies captures du Café (390 px). Rien n'est encore dans le jeu.</p>
+<div class="row">
+  <div class="col"><h2>Aujourd'hui</h2><p>Quatre gros boutons sous la carte. L'écran des mondes n'en a pas.</p>
+    <div class="phone"><img src="onglets/carte.png" alt=""></div></div>
+  <div class="col"><h2>A · Sur la carte</h2><p>Une icône par onglet, celui où l'on est en couleur. Noël devient une pastille ronde sur la carte.</p>
+    <div class="phone"><img src="onglets/carte-nue.png" alt=""><div class="ev" id="ev"></div><div class="tabs" data-on="carte"></div></div></div>
+  <div class="col"><h2>B · Partout</h2><p>La même barre sur l'écran des mondes : on va à la boutique ou au carnet sans entrer dans un café.</p>
+    <div class="phone"><img src="onglets/mondes.png" alt=""><div class="tabs" data-on="mondes"></div></div></div>
+</div>
+<div class="note"><b>Ce que ça changerait</b><br>
+• Les mêmes 5 places, toujours au même endroit : Mondes, Carte, Boutique, Quêtes, Carnet.<br>
+• Plus de flèche « retour aux mondes » à chercher en haut : c'est le premier onglet.<br>
+• Plus tard, la Boutique pourrait accueillir les tenues et les clochettes.<br>
+• Avec B, les écrans Boutique, Quêtes et Carnet s'ouvrent depuis n'importe où, sans passer par un café.</div>
+<script>
+const I="#5b4250";
+const ICO={
+mondes:`<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#9fd3e8" stroke="${I}" stroke-width="2.6"/><path d="M8 11c3 1 4 4 7 3s2-5 6-5M6 19c4-1 5 3 9 2s3 4 7 3" fill="none" stroke="#7cbf6a" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="16" r="12" fill="none" stroke="${I}" stroke-width="2.6"/></svg>`,
+carte:`<svg viewBox="0 0 32 32"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z" fill="#fff3d6" stroke="${I}" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 5v19M20 8v19" stroke="${I}" stroke-width="2"/><path d="M7 20c3-2 5 1 8-2s5-4 10-6" fill="none" stroke="#f08a6c" stroke-width="2.2" stroke-dasharray="2.5 2.5" stroke-linecap="round"/></svg>`,
+boutique:`<svg viewBox="0 0 32 32"><rect x="6" y="13" width="20" height="14" rx="2" fill="#fff3d6" stroke="${I}" stroke-width="2.6"/><path d="M4 13l3-7h18l3 7z" fill="#f08a6c" stroke="${I}" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 6l-1.5 7M16 6v7M21 6l1.5 7" stroke="#fff" stroke-width="2"/><rect x="13" y="18" width="6" height="9" rx="1" fill="#c99e6e" stroke="${I}" stroke-width="2"/></svg>`,
+quetes:`<svg viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="3" fill="#fff" stroke="${I}" stroke-width="2.6"/><path d="M11 11l2 2 3-4M11 18l2 2 3-4" fill="none" stroke="#7cbf6a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 12h4M18 19h4" stroke="${I}" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+carnet:`<svg viewBox="0 0 32 32"><path d="M6 6h9c1 0 1 1 1 2v19c0-1-1-2-2-2H6z" fill="#ffd8c7" stroke="${I}" stroke-width="2.6" stroke-linejoin="round"/><path d="M26 6h-9c-1 0-1 1-1 2v19c0-1 1-2 2-2h8z" fill="#ffd8c7" stroke="${I}" stroke-width="2.6" stroke-linejoin="round"/><path d="M9 14q1.5-3 3 0M20 14q1.5-3 3 0" fill="none" stroke="${I}" stroke-width="1.8"/><path d="M10 18h3M20 18h3" stroke="#f3a3b4" stroke-width="2.2" stroke-linecap="round"/></svg>`};
+const TABS=[["mondes","Mondes"],["carte","Carte"],["boutique","Boutique"],["quetes","Quêtes"],["carnet","Carnet"]];
+for(const t of document.querySelectorAll(".tabs")){const on=t.dataset.on;
+  t.innerHTML=TABS.map(([k,n])=>`<div class="tb${k===on?" on":""}${k==="boutique"?" dot":""}">${ICO[k]}<span>${n}</span></div>`).join("")}
+document.getElementById("ev").innerHTML=`<svg viewBox="0 0 32 32"><path d="M16 3l8 11h-4l6 8h-5l5 6H6l5-6H6l6-8H8z" fill="#3f9a5b" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="3.5" r="2.4" fill="#f6cc4e"/></svg>Noël`;
+</script>
+</body>
+</html>
