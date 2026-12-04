@@ -13,7 +13,7 @@ const noelOn=()=>noelDay()>0;
 // clairière pour l'hiver ; bataille de neige en 3 contre 3 (jeu battle, on choisit son équipe), puis course de luge (luge) et curling (curling) :
 // à chaque défaite, Balafre parle de chance et réclame un autre défi. Balafre ne dit son nom que si on
 // gagne ; les deux autres laissent une photo-indice. Ils restent jusqu'au 6 janvier, puis repartent dans la forêt.
-const NOEL_ORDER=["grelot","ramure","paillette","balafre","barbeneige","adieux"],NOEL_FROM={grelot:1,ramure:8,paillette:15,balafre:19,barbeneige:24,adieux:31},NOEL_WILD=["balafre","filou","radar"];
+const NOEL_ORDER=["grelot","ramure","paillette","balafre","barbeneige","guimauve","adieux"],NOEL_FROM={grelot:1,ramure:8,paillette:15,balafre:19,barbeneige:24,guimauve:25,adieux:31},NOEL_WILD=["balafre","filou","radar"];
 const isNoelStory=id=>NOEL_ORDER.includes(id);
 // le chapitre qui attend : sa date est passée et le précédent est fini
 function noelNext(){if(!noelOn())return null;return NOEL_ORDER.find((k,i)=>!storyDone(k)&&noelDay()>=NOEL_FROM[k]&&(!i||storyDone(NOEL_ORDER[i-1]))&&(k!=="balafre"||R.beat.balafre>0||recordDone()))||null} // la bande attend que la boule de Boule-de-Neige ait roulé 24 h
@@ -154,6 +154,20 @@ Object.assign(STORIES,{
       ["radar","joy","Aha ! Trop fort, la boule !",()=>actTrick("radar","toupie")],
       ["balafre","shy","On reste jusqu'à ce que la neige fonde. Pour garder la clairière… avec vous, cette fois.",()=>actEmote("balafre","coeur")],
       ["me","joy","Bienvenue au refuge. C'est ça, la magie de Noël."]]}
+  ]},
+  // la photo de Noël (04/12/2026, Joffray : « on connaîtra pas Guimauve dans la clairière ? », « une photo d'équipe avec tous les renards ») :
+  // à partir du 25, Guimauve laisse le chalet à la théière et vient au refuge ; tout le monde pose devant le sapin (jeu noelphoto, tournee.js)
+  guimauve:{title:"La photo de Noël",souv:"la photo de Noël",cast:["barbeneige","ramure","grelot","paillette","bouleneige"],beats:[
+    {at:"@porch",arrive:"guimauve",goal:"Quelqu'un arrive du Nord avec un plateau…",lines:[
+      ["guimauve","joy","Coucou ! Le chalet était tout vide… Ils sont tous chez toi, hein ?",()=>{actEmote("guimauve","!");actTrick("guimauve","boing")}],
+      ["barbeneige","surprise","GUIMAUVE ! Tu as laissé le chalet ?",()=>actEmote("barbeneige","!")],
+      ["guimauve","shy","J'ai laissé le feu à la théière. Elle a l'habitude.",()=>actPose("guimauve","sit","shy")],
+      ["guimauve","joy","Et j'ai apporté du chocolat chaud. Avec des guimauves, évidemment.",()=>actEmote("guimauve","coeur")],
+      ["barbeneige","joy","Toute l'équipe réunie… et tout le refuge ! Il nous faut une photo souvenir. Tout le monde devant le sapin !",()=>actTrick("barbeneige","salto")]]},
+    {at:"barbeneige",game:{k:"noelphoto"},goal:"La photo de Noël : Barbe-Neige veut tout le monde devant le sapin.",lines:[
+      ["barbeneige","joy","Parfaite ! Je la mettrai au-dessus de mon bureau. Comme ça, je vous verrai tous les jours.",()=>actEmote("barbeneige","coeur")],
+      ["guimauve","joy","Même sans lunettes.",()=>actTrick("guimauve","toupie")],
+      ["me","joy","Joyeux Noël, tout le monde !",()=>{actTrick("me","salto");["guimauve","barbeneige","grelot"].forEach(id=>actEmote(id,"coeur"))}]]}
   ]},
   // les adieux de la bande (03/11/2026, Joffray) : du 31 décembre à minuit jusqu'au 6 janvier ; la bande attend sur place, une dernière
   // bataille 3 contre 3 bien plus dure, puis elle repart dans la forêt

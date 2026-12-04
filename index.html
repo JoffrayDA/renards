@@ -229,14 +229,14 @@ addEventListener("popstate",()=>{if(!frame.hidden)hide()});
 // Noël (01/12/2026, Joffray : « 0 info qu'il y a une histoire de Noël ») : le chapitre de Noël qui attend, calculé ici
 // parce que la Clairière n'écrit R.nextFox qu'une fois ouverte ; longueurs des histoires dans R.noelLen (main.js de la Clairière)
 const FOX_BY=id=>FOXES.find(x=>x.id===id)||(typeof FOX!=="undefined"&&FOX[id]);
-const N_ORDER=["grelot","ramure","paillette","balafre","barbeneige","adieux"],N_FROM={grelot:1,ramure:8,paillette:15,balafre:19,barbeneige:24,adieux:31},
-  N_WHO={grelot:"Grelot",ramure:"Ramure",paillette:"Paillette",balafre:"La bande",barbeneige:"Barbe-Neige",adieux:"La bande"};
+const N_ORDER=["grelot","ramure","paillette","balafre","barbeneige","guimauve","adieux"],N_FROM={grelot:1,ramure:8,paillette:15,balafre:19,barbeneige:24,guimauve:25,adieux:31},
+  N_WHO={grelot:"Grelot",ramure:"Ramure",paillette:"Paillette",balafre:"La bande",barbeneige:"Barbe-Neige",guimauve:"Guimauve",adieux:"La bande"};
 function noelWait(R){const d=xmasDay();if(!d||!R||!R.intro)return null;const B=R.beat||{},L=R.noelLen||{},done=k=>L[k]?(B[k]||0)>=L[k]:false;
   for(let i=0;i<N_ORDER.length;i++){const k=N_ORDER[i];if(done(k))continue;if(d<N_FROM[k]||(i&&!done(N_ORDER[i-1])))return null;return {id:k,fresh:!(B[k]>0)}}
   return null}
 function waiting(){let R=null;try{R=JSON.parse(localStorage.getItem("clairiere-renards-v2"))}catch(e){}
   const nw=noelWait(R),rib=document.getElementById("nrib");
-  rib.hidden=!nw;if(nw)rib.innerHTML=`<svg viewBox="0 0 40 44" aria-hidden="true"><g stroke="#5b4250" stroke-width="2" stroke-linejoin="round"><rect x="17" y="34" width="6" height="7" fill="#a9785a"/><path d="M20 4 L32 20 H26 L35 34 H5 L14 20 H8Z" fill="#5f9468"/></g><circle cx="15" cy="27" r="2" fill="#f6cc4e"/><circle cx="25" cy="23" r="2" fill="#fff"/><circle cx="22" cy="30" r="2" fill="#f6cc4e"/><path d="M20 1 l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4Z" fill="#f6cc4e" stroke="#5b4250" stroke-width="1.2"/></svg>${nw.fresh?`${N_WHO[nw.id]} ${nw.id==="balafre"||nw.id==="adieux"?"arrive":"t'attend"} !`:"Histoire de Noël en cours"}`;
+  rib.hidden=!nw;if(nw)rib.innerHTML=`<svg viewBox="0 0 40 44" aria-hidden="true"><g stroke="#5b4250" stroke-width="2" stroke-linejoin="round"><rect x="17" y="34" width="6" height="7" fill="#a9785a"/><path d="M20 4 L32 20 H26 L35 34 H5 L14 20 H8Z" fill="#5f9468"/></g><circle cx="15" cy="27" r="2" fill="#f6cc4e"/><circle cx="25" cy="23" r="2" fill="#fff"/><circle cx="22" cy="30" r="2" fill="#f6cc4e"/><path d="M20 1 l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4Z" fill="#f6cc4e" stroke="#5b4250" stroke-width="1.2"/></svg>${nw.fresh?`${N_WHO[nw.id]} ${nw.id==="balafre"||nw.id==="adieux"||nw.id==="guimauve"?"arrive":"t'attend"} !`:"Histoire de Noël en cours"}`;
   const id=nw&&nw.fresh&&FOX_BY(nw.id)?nw.id:R&&R.intro&&R.nextFox,f=id&&FOX_BY(id),on=!!f&&(nw&&nw.id===id||!((R.beat||{})[id]>0)&&Date.now()>=(R.nextAt||0));
   const w=document.getElementById("wait");w.hidden=!on;document.getElementById("paws").hidden=!on;document.getElementById("gwrap").classList.toggle("on",on);
   if(on)document.getElementById("wsil").innerHTML=foxArt(f).replace(/ filter="url\(#wobble\)"/g,"")}

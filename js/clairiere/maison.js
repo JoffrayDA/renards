@@ -92,6 +92,7 @@ function souvIcon(id){const l=hL(1.6);return ({
   paillette:`<circle cx="0" cy="-6" r="6" fill="#c8d2de" ${l}/><rect x="-1.8" y="-14" width="3.6" height="2.6" rx=".6" fill="#f2c45a" ${l}/><path d="M-3 -8.4 q1.4 -2 3.6 -2.2" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/>`,
   balafre:`<circle cx="0" cy="-6" r="6" fill="#fbfdff" ${l}/><path d="M-2.6 -8 q1.6 -1.6 3.8 -1.2" stroke="#cfdbea" stroke-width="1.2" fill="none"/><path d="M-6 -1 h12" stroke="#9ec3ef" stroke-width="1.4"/>`,
   barbeneige:`<path d="M0 -15 L2 -9.6 L7.6 -9.4 L3.2 -6 L4.8 -.6 L0 -3.8 L-4.8 -.6 L-3.2 -6 L-7.6 -9.4 L-2 -9.6Z" fill="#ffe27a" ${l}/>`,
+  guimauve:`<rect x="-7" y="-13" width="14" height="13" rx="1" fill="#fbf6ec" ${l}/><rect x="-5.4" y="-11.4" width="10.8" height="7.6" fill="#2e3c86"/><path d="M0 -10.6 L3 -5.4 H-3Z" fill="#5f9468"/><circle cx="-3.4" cy="-4.6" r="1.3" fill="#f39a5c"/><circle cx="3.4" cy="-4.6" r="1.3" fill="#e0505a"/><circle cx="0" cy="-4.4" r="1.3" fill="#fff"/>`,
   adieux:`<circle cx="0" cy="-6" r="6" fill="#fbfdff" ${l}/><path d="M-3 -9 l2.4 5 M-.6 -9.4 l2.4 5 M1.8 -9.8 l2.4 5" stroke="#3d2a35" stroke-width="1" stroke-linecap="round"/>`
 })[id]||`<rect x="-6" y="-11" width="12" height="11" rx="1.6" fill="#f6a5b4" ${l}/><path d="M0 -11 v11 M-6 -6 h12" stroke="#fff" stroke-width="1.6"/>`}
 // où va chaque souvenir : quelques-uns ont leur place à eux, les autres vont sur l'étagère, puis sur le linteau et le rebord de la fenêtre

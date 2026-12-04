@@ -179,6 +179,7 @@ $("sheet").onclick=e=>{if(e.target.id==="sheet"||e.target.closest("[data-close]"
   else if(b.dataset.push==="off")pushOff().then(()=>{toast("D'accord, plus de notifications.");drawBell();closeSheet()});
   else if(b.dataset.guess){const [id,n]=b.dataset.guess.split("|");guessInco(id,n)}
   else if(b.dataset.ask)askInco(b.dataset.ask);
+  else if(b.dataset.noelpic){closeSheet();playGame({k:"noelphoto",free:1,view:1},()=>photos())}
   else if(b.dataset.pfold)photoFolder(b.dataset.pfold);else if(b.dataset.go==="carnet")carnet();else if(b.dataset.go==="journal")journal();else if(b.dataset.go==="moi")moiSheet();else if(b.dataset.me)meBuy(b.dataset.me);else if(b.dataset.mcol!=null)meColor(b.dataset.mcol);else if(b.dataset.munlock)meUnlock(b.dataset.munlock);else if(b.dataset.mslide0){const m=meB();delete m[b.dataset.mslide0];mePut(m);meRefresh()}else if(b.dataset.metab)moiSheet(b.dataset.metab);else if(b.dataset.go==="photos")photos()};
 
 function hoursLeft(){if(!R.bowl)return "";const h=(R.bowl.until-Date.now())/36e5;return h>=1?`encore ${Math.round(h)} h`:"presque vide"}
