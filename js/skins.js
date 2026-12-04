@@ -8,18 +8,18 @@ const SKIN_PX={commun:150,rare:300,legend:600};
 const SKIN_RN={commun:"Commun",rare:"Rare",legend:"Légendaire"};
 // ev : un skin d'événement, en vente à partir de cette date (aaaa-mm-jj)
 const SKINS=[
-  {id:"ragnar",rar:"legend",ev:"2027-01-24",f:()=>({id:"ragnar",name:"Ragnar",acc:"vikingc",c:{b:"#f0c46a",ch:"#fffaf0",e:"#a9744a",s:"#a9744a",t:"#fffaf0"}})},
+  // Ragnar (légendaire, événement du 24/01/2027) : retiré pour l'instant (Joffray, 04/12/2026) ; à remettre avec sa date de vente au 24 janvier
   {id:"comete",rar:"legend",f:()=>FOX.comete},
   {id:"feufollet",rar:"rare",f:()=>FOX.feufollet},
   {id:"paillette",rar:"rare",f:()=>FOX.paillette},
-  {id:"barbeneige",rar:"rare",f:()=>FOX.barbeneige},
+  {id:"barbeneige",rar:"legend",f:()=>FOX.barbeneige},
   {id:"croquignol",rar:"rare",f:()=>FOX.croquignol},
   {id:"bouleneige",rar:"commun",f:()=>FOX.bouleneige},
   {id:"mirabelle",rar:"commun",f:()=>FOX.mirabelle},
   {id:"osselet",rar:"commun",f:()=>FOX.osselet}];
 // ev : se gagne pendant cet événement (pas en vente)
 const PIECES=[
-  {id:"viking",name:"Casque viking",acc:"viking",ev:"ragnar"},
+  // casque viking (acc "viking", à gagner pendant l'événement de Ragnar) : retiré pour l'instant
   {id:"vampire",name:"Cape de vampire",acc:"vampire",p:120},
   {id:"magicienne",name:"Chapeau de sorcière",acc:"magicienne",p:100},
   {id:"renne",name:"Bois de renne",acc:"renne",p:100},
