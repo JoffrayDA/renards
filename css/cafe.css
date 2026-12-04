@@ -846,3 +846,16 @@ button.home{padding:0;cursor:pointer}
 .sw i.lk{background:#f2c75c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='5' y='9' width='10' height='7.5' rx='2' fill='%235b4250'/%3E%3Cpath d='M7.4 9V7a2.6 2.6 0 0 1 5.2 0v2' fill='none' stroke='%235b4250' stroke-width='2'/%3E%3C/svg%3E") center/100% no-repeat}
 .stbuy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:2px dashed var(--line);font-size:14px}
 .stbuy .btn{display:inline-flex;align-items:center;gap:4px;padding:7px 14px}.stbuy .btn svg{width:18px;height:18px}
+/* ton renard devant le comptoir pendant le service (04/12/2026) */
+#mefox{position:absolute;inset:0;z-index:3;pointer-events:none}
+#mefox .mf{position:absolute;right:1%;bottom:-5%;width:31%}
+#mefox .mfi{transform-origin:50% 100%}
+#mefox .mfi.hop{animation:mehop .5s ease-out}
+#mefox .mfi.cheer{animation:mecheer .7s ease-out}
+#mefox .mfi.sulk{animation:mesulk .5s ease-in-out 2}
+@keyframes mehop{30%{transform:translateY(-10%) scaleY(1.04)}60%{transform:translateY(0) scaleY(.96)}}
+@keyframes mecheer{25%{transform:translateY(-16%) rotate(-6deg)}50%{transform:translateY(-4%) rotate(6deg)}75%{transform:translateY(-10%) rotate(-3deg)}}
+@keyframes mesulk{25%{transform:translateX(-3%) rotate(-3deg)}75%{transform:translateX(3%) rotate(3deg)}}
+@media (min-width:521px){#mefox .mf{width:22%;bottom:-4%}}
+@media (pointer:coarse){#mefox [filter="url(#wobble)"]{filter:none}}
+@media (prefers-reduced-motion:reduce){#mefox .mfi{animation:none!important}}

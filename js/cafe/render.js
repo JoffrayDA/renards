@@ -6,6 +6,8 @@ function renderHud(){
   if(HW)$("hwbtn").innerHTML=`${EV_ICO.hw}<b>Halloween</b><span class="hwn">${candySVG}${S.candy}</span>`;
   // pendant le service, plus de pièces en haut (07/11/2026, Joffray : la barre de l'objectif était toute petite) : la barre prend la place
   document.querySelector("header").classList.toggle("playing",!!(G&&G.run));
+  // ton renard devant le comptoir : seulement pendant le service (draw.js)
+  {const me=$("mefox"),on=!!(G&&G.run&&!G.tuto);if(me&&on!==!!me.innerHTML){if(on)drawMe();else me.innerHTML=""}}
   // pastille sur l'onglet Boutique quand une amélioration peut s'acheter
   if(!G||!G.run)for(const sb of document.querySelectorAll('.tabbar [data-act="shop"]'))sb.classList.toggle("hasdot",upAny());
   if(!G||!G.run){$("hud").innerHTML=`<span class="pill day">Jour ${curDay()}</span><span class="pill">★ ${WORLD?itStarSum():starSum()}</span>`;$("chips").innerHTML="";return}

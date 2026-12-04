@@ -108,9 +108,9 @@ function update(dt){
     // un sumo qui marche : boum à chaque pas, et la salle tremble
     if(c.slow&&(c.state==="walkin"||c.state==="walkout")){c.stepT=(c.stepT||0)-dt;if(c.stepT<=0){c.stepT=.62;bip("stomp");quake()}}
     if(c.state==="wait"){c.pat-=dt;if(c.pat<=0&&c.stay){G.lost++;G.combo=0;bip("angry");floatAt(custEl(c),"Grrr !");if(G.sumoDone)c.state="fin";else{c.order=sumoOrder();c.pat=c.patMax;c.low=0}dirty=true}
-      else if(c.pat<=0){c.state="angry";c.leave=1.3;c.lostIt=1;G.lost++;G.combo=0;dirty=true;bip("angry");setTimeout(()=>{const e=custEl(c);if(e)floatAt(e,"Hmpf !")},60)}
+      else if(c.pat<=0){c.state="angry";c.leave=1.3;c.lostIt=1;G.lost++;G.combo=0;dirty=true;bip("angry");meReact("sad");setTimeout(()=>{const e=custEl(c);if(e)floatAt(e,"Hmpf !")},60)}
       else if(c.pat/c.patMax<.3&&!c.low){c.low=1;dirty=true}}
-    else if(c.state==="queue"){c.qp-=dt;if(c.qp<=0){c.state="angry";c.leave=.9;c.gave=1;c.lostIt=1;G.lost++;G.combo=0;dirty=true;bip("angry")}}
+    else if(c.state==="queue"){c.qp-=dt;if(c.qp<=0){c.state="angry";c.leave=.9;c.gave=1;c.lostIt=1;G.lost++;G.combo=0;dirty=true;bip("angry");meReact("sad")}}
     else if(c.state==="walkin"){c.walk-=dt;if(c.walk<=0){c.state="wait";c.born=G.t;dirty=true}}
     else if(c.state==="walkout"){c.walk-=dt;if(c.walk<=0){c.gone=1;dirty=true}}
     else if(c.state==="fin"){}
@@ -163,7 +163,7 @@ function complete(c){
   {const m=noelEvent("serve");if(m)toast(m)} // la quête de Noël du jour (tenues.js)
   const frac=Math.max(0,c.pat/c.patMax),base=c.order.reduce((a,o)=>a+itemPrice(itemKey(o)),0);
   let tip=Math.round(base*.45*frac*tipMult());
-  if(frac>=.5){S.happy[c.fox]=(S.happy[c.fox]||0)+1;G.combo++;G.bestCombo=Math.max(G.bestCombo,G.combo);qEvent("combo",G.combo);if(G.combo===3)qEvent("combo3");if(G.combo>=3)buddyHop()}else G.combo=0;
+  if(frac>=.5){S.happy[c.fox]=(S.happy[c.fox]||0)+1;G.combo++;G.bestCombo=Math.max(G.bestCombo,G.combo);qEvent("combo",G.combo);if(G.combo===3)qEvent("combo3");if(G.combo>=3)buddyHop();meReact(G.combo>=3?"cheer":"joy")}else{G.combo=0;meReact("joy")}
   const cb=G.combo>=3?Math.min(G.combo,6)-1:0;
   let tot=base+tip+cb;if(c.vip){tot*=3;G.vipServed++;qEvent("vip")}
   // la recette (objectif, étoiles) compte le prix payé ; on ne garde en pièces que le bénéfice, et la moitié quand on rejoue (30 % avant le 30/10/2026)

@@ -318,10 +318,21 @@ function counterSVG(){
   return `<svg class="full" viewBox="0 0 600 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${g("kTop2","#ffffff","#3d2a35",.3,.15)}${g("kPanel2","#3d2a35","#ffffff",.12,.12)}<linearGradient id="kJar2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8f4fb"/><stop offset="1" stop-color="#b9d8ea"/></linearGradient></defs><g filter="url(#wobble)">${s}</g></svg>`;
 }
 function renderDecor(){
-  $("bgl").innerHTML=bgSVG();$("counter").innerHTML=counterSVG();
+  $("bgl").innerHTML=bgSVG();$("counter").innerHTML=counterSVG();meMood="open";drawMe();
   // le compagnon : assis pendant le service, endormi quand le café est fermé
   $("helper").innerHTML=!G||!G.tuto?`<div class="buddy" style="position:absolute;left:3%;bottom:30%;width:11%"><div>${foxSVG({...FOX[buddy()],scale:1},{pose:G&&G.run?"sit":"sleep"})}</div></div>`:"";
 }
+// ton renard pendant le service (04/12/2026, version A de tools/comptoir.html, Joffray : « A tous les jours ») :
+// devant le comptoir, de ton côté, en bas à droite, coupé par le bas de la salle ; pour que ton look (et plus tard ton skin) se voie
+const meFox=()=>FOX.roussette;
+let meMood="open",meT=0;
+function drawMe(){const e=$("mefox");if(!e)return;
+  if(!G||!G.run||G.tuto){e.innerHTML="";return}
+  e.innerHTML=`<div class="mf"><div class="mfi">${foxSVG({...meFox(),scale:1},{pose:"sit",expr:meMood})}</div></div>`}
+// une réaction : joy (client servi), cheer (combo), sad (client parti fâché) ; l'expression revient à la normale ensuite
+function meReact(k){if(!G||!G.run||G.tuto)return;meMood=k==="sad"?"sad":"joy";drawMe();
+  const i=document.querySelector("#mefox .mfi");if(i){i.classList.remove("hop","cheer","sulk");void i.offsetWidth;i.classList.add(k==="sad"?"sulk":k==="cheer"?"cheer":"hop")}
+  clearTimeout(meT);meT=setTimeout(()=>{meMood="open";drawMe()},k==="sad"?1700:900)}
 // petit saut de joie du compagnon (combo, service)
 function buddyHop(){const b=document.querySelector("#helper .buddy>div");if(!b)return;b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop")
 }
