@@ -70,7 +70,7 @@ $("sheet").addEventListener("click",e=>{
   if(e.target.id==="sheet"&&!$("sheet").dataset.lock){closeUser();return}
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.close!==undefined){closeUser();return}
-  if(b.dataset.tab){shopTab=b.dataset.tab;shop();return}
+  if(b.dataset.tab){shopTab=b.dataset.tab;styleTry={};shop();return}
   if(b.dataset.uside){upSide=b.dataset.uside;shop();return}
   if(b.dataset.nside){nupSide=b.dataset.nside;noelShop();return}
   if(b.dataset.push){S.pushAsk=1;save();const box=b.closest(".pask");
@@ -84,8 +84,11 @@ $("sheet").addEventListener("click",e=>{
   if(b.dataset.nplay){closeSheet();newNight(+b.dataset.nplay);return}
   if(b.dataset.nbuy){noelBuy(b.dataset.nbuy);return}
   if(b.dataset.buy){const id=b.dataset.buy,u=ALLUP.find(x=>x.id===id),n=lv(id),nx=u.lv[n];if(!nx||S.coins<upPrice(nx)||upLocked(nx))return;S.coins-=upPrice(nx);OWN()[id]=n+1;fillQuests();save();renderDecor();renderHud();renderKitchen();bip("buy");toast(n?`${u.name} : niveau ${n+1} !`:`${u.name} : acheté !`);shop.y=$("sheet-in").scrollTop;if(id==="serveur"){serveurTalk();return}shop();return} // le compagnon explique ce qu'il fait (tuto.js)
+  if(b.dataset.stry){const [k,id]=b.dataset.stry.split(":"),it=STYLE[k].items.find(x=>x.id===id);bip("tap");
+    if((!it.c&&!it.cb&&!it.album)||S.own[`st-${k}-${id}`]){delete styleTry[k];S.style=S.style||{};S.style[k]=id;save();renderDecor()}else styleTry[k]=id;
+    shop.y=$("sheet-in").scrollTop;shop();return}
   if(b.dataset.sbuy||b.dataset.style){const [k,id]=(b.dataset.sbuy||b.dataset.style).split(":"),it=STYLE[k].items.find(x=>x.id===id),key=`st-${k}-${id}`;
-    if(b.dataset.sbuy){if(it.cb){if(S.candy<it.cb)return;S.candy-=it.cb}else{if(S.coins<it.c)return;S.coins-=it.c}S.own[key]=1;toast(`${it.name} : acheté !`)}
+    if(b.dataset.sbuy){if(it.cb){if(S.candy<it.cb)return;S.candy-=it.cb}else{if(S.coins<it.c)return;S.coins-=it.c}S.own[key]=1;delete styleTry[k];toast(`${it.name} : acheté !`)}
     S.style=S.style||{};S.style[k]=id;save();if(k==="acc"){const m=meB();m.a=id;if(id)m.own["a:"+id]=1;mePut(m)} // la page « C'est toi » suit (js/moi.js)
     renderDecor();renderHud();if(MAPL&&!$("map").hidden)renderMap();shop.y=$("sheet-in").scrollTop;shop();return}
   if(b.dataset.rushplay!==undefined){closeSheet();newRush();return}

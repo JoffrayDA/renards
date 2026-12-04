@@ -84,11 +84,27 @@ let shopTab="equip",upSide="",upFocus="";
 const upSideOf=id=>UPG.deco.some(x=>x.id===id)?"deco":"equip";
 const upCan=u=>{const nx=u.lv[lv(u.id)];return !!nx&&!upLocked(nx)&&S.coins>=upPrice(nx)};
 const upAny=g=>(g?UPG[g]:ALLUP).some(upCan);
+// onglet Style en pastilles (04/12/2026, Joffray : « 6 choix qui prennent une grosse ligne chacun, ça va pas ») :
+// un aperçu du café en haut, une ligne de carrés de couleur par rubrique ; toucher une couleur pas encore achetée l'essaie dans l'aperçu
+let styleTry={};
+const stPick=k=>{const it=STYLE[k].items;return it.find(x=>x.id===styleTry[k])||styleOf(k)};
+function styleSw(k,it){
+  if(k==="wall")return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="${it.w}"/>${[[11,10],[25,10],[18,18],[32,18],[11,25]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="${it.d}"/>`).join("")}<path d="M2 29h36v0a9 9 0 0 1-9 9H11a9 9 0 0 1-9-9z" fill="${it.b}"/><rect x="2" y="2" width="36" height="36" rx="9" fill="none" ${K}/></svg>`;
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="${it.f}"/><path d="M2 11a9 9 0 0 1 9-9h18a9 9 0 0 1 9 9v4H2z" fill="${it.t}"/><rect x="8" y="20" width="10" height="12" rx="2.5" fill="none" stroke="${it.p}" stroke-width="2.4"/><rect x="22" y="20" width="10" height="12" rx="2.5" fill="none" stroke="${it.p}" stroke-width="2.4"/><rect x="2" y="2" width="36" height="36" rx="9" fill="none" ${K}/></svg>`}
+function styleHTML(){
+  const w=stPick("wall"),c=stPick("counter");
+  const pv=`<div class="stpv"><svg viewBox="0 0 240 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="96" fill="${w.w}"/>${Array.from({length:18},(_,i)=>`<circle cx="${12+(i%9)*27+(Math.floor(i/9)%2)*13}" cy="${12+Math.floor(i/9)*18}" r="3" fill="${w.d}"/>`).join("")}<rect y="44" width="240" height="8" fill="${w.b}"/><path d="M0 44h240" stroke="${w.l}" stroke-width="2"/><rect x="40" y="56" width="160" height="10" rx="4" fill="${c.t}" ${K}/><rect x="46" y="66" width="148" height="34" fill="${c.f}" ${K}/>${[56,96,136,176].map(x=>`<rect x="${x-4}" y="72" width="26" height="20" rx="4" fill="none" stroke="${c.p}" stroke-width="3"/>`).join("")}<circle cx="70" cy="50" r="6" fill="#fff" ${K}/><path d="M64 50h12v5a6 6 0 0 1-12 0z" fill="#c8946a" ${K}/><rect x="150" y="38" width="22" height="18" rx="4" fill="#fff" ${K}/></svg></div>`;
+  return pv+["wall","counter"].map(k=>{const cur=styleOf(k),tr=stPick(k),items=STYLE[k].items.filter(it=>(!it.cb&&!it.album)||S.own[`st-${k}-${it.id}`]);
+    const own=it=>(!it.c&&!it.cb&&!it.album)||S.own[`st-${k}-${it.id}`],trOwn=own(tr);
+    return `<div class="stl"><div class="stlh"><b>${STYLE[k].name}</b><span>${tr.name}</span></div><div class="sws">${items.map(it=>`<button class="sw${it.id===cur.id?" on":""}${it.id===tr.id&&it.id!==cur.id?" try":""}${own(it)?"":" lock"}" data-stry="${k}:${it.id}" type="button" aria-label="${it.name}">${styleSw(k,it)}${it.id===cur.id?`<i class="ok"></i>`:own(it)?"":`<i class="lk"></i>`}</button>`).join("")}</div>
+      ${tr.id!==cur.id&&!trOwn?`<div class="stbuy"><span>Essai : <b>${tr.name}</b></span><button class="btn" data-sbuy="${k}:${tr.id}" type="button" ${S.coins>=tr.c?"":"disabled"}>${coinSVG}${tr.c}</button></div>`:""}</div>`}).join("");
+}
 function shop(){
   let list;
   if(shopTab==="boost"||shopTab==="hw"&&!HW)shopTab="style";
   if(shopTab==="deco")shopTab="equip"; // Équipement et Déco réunis (07/11/2026, un pote de Joffray : « la déco, je m'en fiche », alors que ce sont des améliorations)
-  if(shopTab==="style"||shopTab==="hw"){
+  if(shopTab==="style")list=styleHTML();
+  else if(shopTab==="hw"){
     S.style=S.style||{wall:"rose",counter:"bois",acc:""};
     const hw=shopTab==="hw";
     const ak=HWF.filter(f=>S.hwServed[f.id]).length;
