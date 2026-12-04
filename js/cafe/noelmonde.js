@@ -99,9 +99,7 @@ const NOEL_SCENES={
     ["barbeneige","sad","PARDON !!! <i>(il s'accroche aux bois de Ramure pour se relever)</i> … CRAC."],
     ["guimauve","shy","Ça, c'était Ramure."],
     ["barbeneige","surprise","<i>(ses lunettes pendent, toutes fêlées)</i> Je ne vois plus rien ! J'ai cassé toute l'équipe !",{over:"crack"}],
-    ["barbeneige","open","Guimauve, dis-moi la vérité… pourquoi tu as une anse ?",{over:"crack"}],
-    ["guimauve","shy","C'est la théière, chef. Moi, je suis là."],
-    ["barbeneige","joy","Ah. Bonsoir, madame la théière.",{over:"crack"}]]},
+    ["guimauve","shy","<i>(à toi, tout bas)</i> Bon. Je vais chercher la colle."]]},
   20:{d:22,l:()=>[["guimauve","shy","<i>(à toi, tout bas)</i> J'ai tout recollé. Il n'a rien vu."],
     ["barbeneige","joy","FINI ! 4 812 cadeaux ! Câlin d'équipe !"],
     ["nar",null,"Le balai tombe, la boule roule sous le comptoir, la boule de sapin rebondit, le nain tombe la tête la première."],
@@ -137,9 +135,10 @@ const NM_OVER={
   // le mot qu'elle lit (nuits 1 et 3) : une feuille griffonnée tenue devant elle
   note:`<g transform="rotate(-8 60 66)"><rect x="40" y="50" width="40" height="34" rx="2" fill="#fffaf0" stroke="${INK}" stroke-width="1.8"/><path d="M40 56 h40" stroke="#e8b0b8" stroke-width="1"/><path d="M45 60 q4 -2 8 0 t8 0 t8 0 M45 66 q4 -2 8 0 t8 0 t10 0 M45 72 q4 -2 8 0 t8 0" stroke="#7a8ac8" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M68 76 q4 -4 8 0" stroke="#e0505a" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="64" rx="5" ry="4.4" fill="#fff6ee" stroke="${INK}" stroke-width="1.8"/><ellipse cx="82" cy="64" rx="5" ry="4.4" fill="#fff6ee" stroke="${INK}" stroke-width="1.8"/></g>`,
   // nuit 16 : enseveli sous les lettres, on ne voit plus que son bonnet
-  pile:(()=>{const R=rng(77);let s="";for(let i=0;i<46;i++){const x=10+R()*92,y=44+R()*58,r=Math.round(R()*70-35),c=["#fffaf0","#fff2d8","#f4f0ff","#eaf6ff"][i%4];
+  pile:(()=>{const R=rng(77);let s="";for(let i=0;i<130;i++){const x=6+R()*108,y=48+Math.pow((x-60)/56,2)*8+R()*(56-Math.pow((x-60)/56,2)*8),r=Math.round(R()*70-35),c=["#fffaf0","#fff2d8","#f4f0ff","#eaf6ff"][i%4];
     s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r})"><rect x="-9" y="-6" width="18" height="12" rx="1.2" fill="${c}" stroke="${INK}" stroke-width="1.3"/><path d="M-9 -6 L0 1 L9 -6" fill="none" stroke="${INK}" stroke-width="1.1"/>${i%5===0?`<circle cy="1" r="1.8" fill="#e0505a"/>`:""}</g>`}
-    return `<path d="M4 100 Q6 52 30 46 Q60 38 90 46 Q114 52 116 100Z" fill="#fffaf0" stroke="${INK}" stroke-width="2"/>`+s})(),
+    // plus de tas blanc dessous (04/12/2026, Joffray : « on voit l'aplat blanc ») : 130 enveloppes serrées font le tas
+    return s})(),
   // nuit 18 : les lunettes fêlées, puis rafistolées au papier collant (nuit 20)
   crack:`<g fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M41 48 l5 5 -3 3 6 5 M46 53 l5 -3 M43 56 l-3 3"/><path d="M66 48 l4 6 5 -2 1 7 M70 54 l-4 5 M75 52 l4 -3"/></g><path d="M50 49 l-3 2 M78 57 l-2 2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
   fix:`<g fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"><path d="M43 49 l4 4 -2 3 5 4"/><path d="M68 50 l3 5 4 -1 1 6"/></g><g stroke="${INK}" stroke-width="1" stroke-linejoin="round"><rect x="52" y="48" width="16" height="6" rx="1" fill="#f6e7b0" fill-opacity=".95" transform="rotate(-8 60 51)"/><rect x="40" y="52" width="14" height="5" rx="1" fill="#f6e7b0" fill-opacity=".95" transform="rotate(30 47 54)"/><rect x="68" y="54" width="12" height="5" rx="1" fill="#f6e7b0" fill-opacity=".95" transform="rotate(-24 74 56)"/></g>`,
@@ -266,11 +265,28 @@ function nmLodge(cx,by,k=1){const I=INK,L=(w=2.6)=>`stroke="${I}" stroke-width="
   s+=`<path d="M-176 2 Q-150 -10 -128 0 M128 0 Q150 -10 176 2" fill="#fbfdff" stroke="${I}" stroke-width="2.4"/>`;
   return `<g transform="translate(${cx} ${by}) scale(${k})">${s}</g>`}
 // le grand sapin du sommet, décoré ; son étoile ne s'allume qu'après la Grande nuit
-function nmBigTree(cx,by,lit){const L=["#ffe08a","#ff9aae","#a8e2ff","#b8f0a0"];let b="";
-  [[-15,-47,15,-45],[-23,-21,23,-19],[-30,4,30,6]].forEach(([a,y1,c,y2],j)=>{for(let t=.1;t<.95;t+=.2){const x=a+(c-a)*t,y=y1+(y2-y1)*t+Math.sin(t*Math.PI)*6;b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="${L[(j*5+Math.round(t*10))%4]}" stroke="${INK}" stroke-width=".5"/>`}});
-  return `<g transform="translate(${cx} ${by}) scale(2.2)">${lit?`<circle cy="-80" r="20" fill="#fff3a8" opacity=".35"/>`:""}<g stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"><rect x="-5" y="6" width="10" height="12" fill="#7a4a2e"/><path d="M0 -72 L17 -44 H9 L25 -18 H14 L31 8 H-31 L-14 -18 H-25 L-9 -44 H-17Z" fill="#2f7050"/></g>
-    <path d="M0 -72 L7 -61 Q0 -57 -7 -61Z M-17 -44 Q0 -37 17 -44 L12 -51 Q0 -46 -12 -51Z M-25 -18 Q0 -9 25 -18 L19 -26 Q0 -19 -19 -26Z M-31 8 Q0 17 31 8 L25 0 Q0 8 -25 0Z" fill="#f4f8ff"/>${b}
-    <path d="M0 -88 l2.5 5.2 5.7.8 -4.1 4 1 5.6 -5.1 -2.7 -5.1 2.7 1 -5.6 -4.1 -4 5.7 -.8z" fill="${lit?"#ffe680":"#d8d2c0"}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/></g>`}
+// refait le 04/12/2026 (Joffray : « pas beau ») : quatre étages festonnés en dégradé, neige sur les bords, guirlande dorée,
+// lumières qui scintillent, boules, grande étoile, et des cadeaux au pied
+function nmBigTree(cx,by,lit){const I=INK,L=["#ffe08a","#ff8fa6","#9fdcff","#b8f0a0"],f=v=>v.toFixed(1);
+  const T=[[-40,10,42],[-60,-16,32],[-77,-40,23],[-91,-62,14]];let tiers="",snow="",gar="",lights="",balls="";
+  T.forEach(([yT,yB,w],j)=>{const n=Math.max(3,Math.round(w/7)),bw=2*w/n;let d=`M0 ${yT} Q${f(w*.35)} ${f(yT+(yB-yT)*.45)} ${w} ${yB}`;
+    let sn=`M${w-1} ${yB-1.2}`;for(let i=0;i<n;i++){const x1=w-bw*(i+1);d+=` Q${f(x1+bw/2)} ${f(yB+5)} ${f(x1)} ${yB}`;sn+=` Q${f(x1+bw/2)} ${f(yB+3.4)} ${f(i===n-1?x1+1:x1)} ${f(yB-1.2)}`}
+    snow+=`<path d="${sn}" fill="none" stroke="#f4f8ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    d+=` Q${f(-w*.35)} ${f(yT+(yB-yT)*.45)} 0 ${yT}Z`;
+    tiers+=`<path d="${d}" fill="url(#nc-tree)" stroke="${I}" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 ${yT} Q${f(w*.3)} ${f(yT+(yB-yT)*.5)} ${f(w*.92)} ${yB} L${f(w*.2)} ${yB+2}Z" fill="#1d4a35" opacity=".28"/>`;
+    if(j<3){const y1=yT+(yB-yT)*.42,x1=w*.56,y2=yT+(yB-yT)*.72,x2=w*.8,c=`M${f(-x1)} ${f(y1)} Q0 ${f(y2+6)} ${f(x2)} ${f(y2)}`;
+      gar+=`<path d="${c}" fill="none" stroke="#f2c45a" stroke-width="1.6" stroke-linecap="round"/><path d="${c}" fill="none" stroke="#fff3b8" stroke-width=".5" stroke-dasharray="1 2.5"/>`;
+      for(let t=.12;t<.95;t+=.19){const u=1-t,x=u*u*-x1+2*u*t*0+t*t*x2,y=u*u*y1+2*u*t*(y2+6)+t*t*y2,k=(j*5+Math.round(t*10))%4;
+        lights+=`<circle cx="${f(x)}" cy="${f(y+1.6)}" r="1.9" fill="${L[k]}" stroke="${I}" stroke-width=".5"><animate attributeName="opacity" values="1;.35;1" dur="${1.3+k*.3}s" begin="-${f(t*2+j)}s" repeatCount="indefinite"/></circle>`}}});
+  [[-20,-2,"#e0505a"],[16,-6,"#5b8fe0"],[-6,-26,"#f2c45a"],[12,-40,"#e0505a"],[-12,-49,"#5b8fe0"],[22,4,"#f2c45a"],[-2,-62,"#e0505a"]].forEach(([x,y,c])=>{
+    balls+=`<g><path d="M${x} ${y-4} v-2" stroke="${I}" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="3.3" fill="${c}" stroke="${I}" stroke-width=".9"/><circle cx="${x-1.1}" cy="${y-1.1}" r="1" fill="#fff" opacity=".8"/></g>`});
+  // les cadeaux au pied : x, largeur, hauteur, papier, ruban
+  const G=[[-46,15,12,"#e0505a","#ffe08a"],[-31,12,16,"#5b8fe0","#fff"],[-17,13,9,"#f2c45a","#e0505a"],[16,14,11,"#7ac08a","#e0505a"],[30,12,15,"#ff9aae","#fff"],[42,11,8,"#9b86d8","#ffe08a"]];
+  const gifts=G.map(([x,w,h,c,r])=>{const y=18-h;return `<g stroke="${I}" stroke-width="1" stroke-linejoin="round"><rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="1.2" fill="${c}"/><rect x="${x-w/2-1}" y="${y}" width="${w+2}" height="3" rx="1" fill="${c}"/><path d="M${x} ${y} V18" stroke="${r}" stroke-width="2.2"/><path d="M${x} ${y} V18 M${x-w/2} ${y+1.5} H${x+w/2}" stroke="none"/><rect x="${x-w/2-1}" y="${y+.6}" width="${w+2}" height="1.6" fill="${r}" stroke="none"/><path d="M${x} ${y} q-4 -4 -5 -1 q1 3 5 1 q4 -4 5 -1 q-1 3 -5 1z" fill="${r}" stroke-width=".8"/></g>`}).join("");
+  const star=`<path d="M0 -104 l3.4 7 7.7 1.1 -5.6 5.4 1.3 7.6 -6.8 -3.6 -6.8 3.6 1.3 -7.6 -5.6 -5.4 7.7 -1.1z" fill="${lit?"#ffe680":"#e4dcc4"}" stroke="${I}" stroke-width="1.1" stroke-linejoin="round"/>`;
+  return `<g transform="translate(${cx} ${by}) scale(2.2)"><defs><linearGradient id="nc-tree" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f9a68"/><stop offset=".55" stop-color="#357a52"/><stop offset="1" stop-color="#245a3e"/></linearGradient></defs>
+    <ellipse cx="0" cy="18" rx="56" ry="6" fill="#dfe6f6"/>${lit?`<circle cy="-92" r="26" fill="url(#nc-glow)"><animate attributeName="r" values="22;28;22" dur="2.4s" repeatCount="indefinite"/></circle>`:""}
+    <rect x="-5" y="8" width="10" height="10" fill="#7a4a2e" stroke="${I}" stroke-width="1.2"/>${tiers}${snow}${gar}${lights}${balls}${star}${gifts}</g>`}
 // la carte elle-même (nmSVG) est dans noelcarte.js, chargé juste après
 function renderNoelMap(){
   const m=$("nmap"),cur=noelCur(),tot=Object.values(S.noelStars).reduce((a,b)=>a+b,0),H=NM_H;
