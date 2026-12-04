@@ -130,6 +130,5 @@ function noelNightSheet(n){
   ${st<3?itRow(sucreSVG,"Hotte de sucres d'orge","Chaque nouvelle étoile rapporte 2 sucres d'orge, et ★★★ ouvre la grande hotte (+5)."):""}
   ${n===NOEL_NIGHTS.length&&!S.noelKeep?itRow(foxSVG(FOX.guimauve,{pose:"happy"}),"Récompense : Guimauve","Réussis cette nuit et elle restera au café toute l'année.","background:#fde8ea"):""}
   ${st?itRow(icon("coeur"),"Nuit déjà réussie","La rejouer ne rapporte qu'un quart des pièces."):""}
-  ${boostHTML(()=>noelNightSheet(n))}
   <div class="col" style="margin-top:6px"><button class="btn big wide" data-nnplay="${n}" type="button">Commencer la nuit</button><button class="btn ghost wide" data-act="noelmap" type="button">Retour</button></div>`);
 }

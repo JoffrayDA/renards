@@ -7,9 +7,9 @@
    ?avent=12 fait comme si on était le 12 décembre (25 = après Noël, 0 = pas de calendrier). */
 const AV_GELS=2;
 const AV=[null,
-  [{coins:100}],[{sucres:20}],[{bells:3}],[{deco:"bonhomme"}],[{coins:150}],[{sucres:25}],[{boost:"patience"}],[{deco:"guirlpin"}],
-  [{bells:4}],[{coins:200}],[{sucres:30}],[{noel:"bonnet"}],[{boost:"tips",n:2}],[{coins:250}],[{bells:5}],[{deco:"luge"}],
-  [{sucres:35}],[{coins:300}],[{boost:"vip"}],[{noel:"houx"}],[{bells:6}],[{sucres:40}],[{coins:400}],[{deco:"traineau"},{noel:"echarpe"}]];
+  [{coins:100}],[{sucres:20}],[{bells:3}],[{deco:"bonhomme"}],[{coins:150}],[{sucres:25}],[{coins:250}],[{deco:"guirlpin"}],
+  [{bells:4}],[{coins:200}],[{sucres:30}],[{noel:"bonnet"}],[{bells:5}],[{coins:250}],[{bells:5}],[{deco:"luge"}],
+  [{sucres:35}],[{coins:300}],[{coins:350}],[{noel:"houx"}],[{bells:6}],[{sucres:40}],[{coins:400}],[{deco:"traineau"},{noel:"echarpe"}]];
 // les cases dans le désordre, comme un vrai calendrier ; la 24, double, en bas à droite
 const AV_ORDER=[7,15,2,20,11,18,4,13,9,22,1,23,16,6,10,12,19,3,21,14,8,5,17,24];
 function avToday(){const d=new Date(),q=new URLSearchParams(location.search).get("avent");

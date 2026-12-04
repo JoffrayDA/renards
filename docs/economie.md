@@ -94,13 +94,13 @@ Les objets à clochettes coûtent 10 à 40 clochettes.
 
 | Jour | Cadeau | Jour | Cadeau |
 |---|---|---|---|
-| 1 | 100 pièces | 13 | 2 Pots à pourboires |
+| 1 | 100 pièces | 13 | 5 clochettes |
 | 2 | 20 sucres d'orge | 14 | 250 pièces |
 | 3 | 3 clochettes | 15 | 5 clochettes |
 | 4 | **Bonhomme de neige** (Clairière) | 16 | **Luge** (Clairière, un renard s'y assoit) |
 | 5 | 150 pièces | 17 | 35 sucres d'orge |
 | 6 | 25 sucres d'orge | 18 | 300 pièces |
-| 7 | 1 Tisane calmante | 19 | 1 Invitations dorées |
+| 7 | 250 pièces | 19 | 350 pièces |
 | 8 | **Guirlande de pommes de pin** (maison) | 20 | **Couronne de houx** (porte du Café) |
 | 9 | 4 clochettes | 21 | 6 clochettes |
 | 10 | 200 pièces | 22 | 40 sucres d'orge |
@@ -114,7 +114,6 @@ Du 25 décembre au 6 janvier, l'événement continue sans calendrier : les Nuits
 - On pourra vendre :
   - des packs de clochettes ;
   - des tenues et des objets exclusifs ;
-  - des bonus (Tisane, Pot à pourboires…) ;
   - un « sans pub » si on met des pubs récompensées.
 - Tout doit rester gagnable en jouant, juste plus lentement.
 - Public mineur : prix affichés clairement, pas de boîte surprise, contrôle parental des stores.

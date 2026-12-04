@@ -419,7 +419,6 @@ function itDaySheet(d){
   <p class="sub" style="margin-bottom:6px">Objectif de recette (en pièces)</p><div class="goals"><span><em>★</em>${g}</span><span><em>★★</em>${Math.ceil(g*cuts(d)[1])}</span><span><em>★★★</em>${Math.ceil(g*cuts(d)[2])}</span></div>
   ${equipBonus(d)?`<p class="sub" style="margin:6px 0 0;font-size:12.5px">Objectif relevé de <b>${Math.round(equipBonus(d)*100)} %</b> : ton équipement dépasse celui prévu pour ce jour.</p>`:""}
   ${rw.join("")}
-  ${boostHTML(()=>itDaySheet(d))}
   <div class="col" style="margin-top:10px"><button class="btn big wide" data-itplay="${d}" type="button">Ouvrir le ${Q.short}</button></div>`);
 }
 function itGuestSheet(){const Q=WD(),f=FOX[Q.guest],ok=Q.sv().guest,N=itLast();

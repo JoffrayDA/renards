@@ -14,7 +14,7 @@ const rushTime=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0"
 const HEART=on=>`<svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 16.5 C4 12 1.5 9 1.5 5.8 C1.5 3.3 3.4 1.5 5.8 1.5 C7.6 1.5 9 2.6 10 4 C11 2.6 12.4 1.5 14.2 1.5 C16.6 1.5 18.5 3.3 18.5 5.8 C18.5 9 16 12 10 16.5Z" fill="${on?"#f0707a":"#e8dcd6"}" stroke="#5b4250" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 
 function newRush(){
-  const Q=WD(),N=Q.days.length;boostSel.clear();
+  const Q=WD(),N=Q.days.length;
   newDay(N);
   G.rush=1;G.duel=0;G.replay=true;G.rng=rng(424242+N*31+WORLD.length*977);
   // départ : le rythme du jour 40 du premier café, sans le « hard » des derniers jours, un peu plus doux (échauffement)

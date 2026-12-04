@@ -23,8 +23,10 @@ function retroBells(b){if(b.retro)return;b.retro=1;let n=0;
   try{const C=JSON.parse(localStorage.getItem("cafe-renards-v1"));for(const st of Object.values((C&&C.stars)||{}))n+=st+(st===3?2:0)}catch(e){}
   try{const R=JSON.parse(localStorage.getItem("clairiere-renards-v2"));n+=2*Object.keys((R&&R.souv)||{}).length}catch(e){}
   b.bells=Math.max(b.bells||0,n);putBourse(b)}
+// prix des anciens bonus du Café (retirés le 04/12/2026) : un cadeau en bonus arrive en pièces
+const BOOST_PX={patience:270,tips:360,four:240,vip:420};
 function deliverGifts(){const b=bourse(),g=b.gift;retroBells(b);if(!g)return;
   const rw=(k,ok,f)=>{let s=null;try{s=JSON.parse(localStorage.getItem(k))}catch(e){}if(!s||!ok(s))return false;f(s);try{localStorage.setItem(k,JSON.stringify(s));return true}catch(e){return false}};
-  if((g.coins||g.boost)&&rw("cafe-renards-v1",C=>C.own,C=>{C.coins=(C.coins||0)+(g.coins||0);C.boost=C.boost||{};for(const k in g.boost||{})C.boost[k]=(C.boost[k]||0)+g.boost[k]})){delete g.coins;delete g.boost}
+  if((g.coins||g.boost)&&rw("cafe-renards-v1",C=>C.own,C=>{C.coins=(C.coins||0)+(g.coins||0);for(const k in g.boost||{})C.coins+=g.boost[k]*(BOOST_PX[k]||0)})){delete g.coins;delete g.boost}
   if(g.deco&&rw("clairiere-renards-v2",R=>R.ver===2,R=>{R.deco=R.deco||{inv:{},out:[],home:[],n:0,sold:{}};for(const k in g.deco)R.deco.inv[k]=(R.deco.inv[k]||0)+g.deco[k]}))delete g.deco;
   if(!g.coins&&!g.boost&&!g.deco)delete b.gift;putBourse(b)}

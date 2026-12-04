@@ -10,11 +10,10 @@ function newDay(d){
   // dans un quartier (italie.js, paris.js), d est la journée du quartier : rythme d'un jour de référence du premier monde, graine et objectif à elle
   const it=WORLD&&WD().days[d-1];
   const cfg=it?itCfg(d):cfgOf(d),st={};SEA=it?WORLD:chapOf(d).sea;
-  const bo={};for(const id of boostSel)if(S.boost[id]>0){S.boost[id]--;bo[id]=1}boostSel.clear();
   for(const k in REC)if(REC[k].kind==="drink"&&onMenu(k,d)&&!(it&&k==="smoothie"))st[k]=Array.from({length:k==="cafe"?1+lv("double"):OWN().machines?2:1},()=>({t:0,busy:0,ready:0}));
   const vit={};for(const k in REC)if(REC[k].kind==="bake"&&onMenu(k,d))vit[k]=k==="croissant"?2:0;
   // commandes, VIP et arrivées tirées avec une graine propre au jour : une journée est la même à chaque essai
-  G={rng:it?rng(it.base*7919+it.seed+1):rng(d*7919+SEED[d-1]+1),it:it?1:0,run:1,paused:0,day:d,t:0,cfg,spawned:0,next:1,cust:[],tray:[],st,oven:{state:"idle"},vit,earned:0,served:0,lost:0,combo:0,bestCombo:0,newFox:[],helperT:2,vipServed:0,boost:bo,candy:0,cost:0,gain:0,replay:((it?WD().sv().stars:S.stars)[d]||0)>0,q0:Object.fromEntries(S.quests.map(q=>[q.t,q.p])),wq0:S.wq?S.wq.p:0,cone:"",cone2:""};
+  G={rng:it?rng(it.base*7919+it.seed+1):rng(d*7919+SEED[d-1]+1),it:it?1:0,run:1,paused:0,day:d,t:0,cfg,spawned:0,next:1,cust:[],tray:[],st,oven:{state:"idle"},vit,earned:0,served:0,lost:0,combo:0,bestCombo:0,newFox:[],helperT:2,vipServed:0,candy:0,cost:0,gain:0,replay:((it?WD().sv().stars:S.stars)[d]||0)>0,q0:Object.fromEntries(S.quests.map(q=>[q.t,q.p])),wq0:S.wq?S.wq.p:0,cone:"",cone2:""};
   // les fours : un seul d'habitude, deux à Kyoto à partir du jour 8 (WD().ovens) ; G.oven reste le premier (leçon, conseils)
   G.ovens=Array.from({length:it&&WD().ovens?WD().ovens(d):1},()=>({state:"idle"}));G.oven=G.ovens[0];
   // pas de deuxième four sans un plat de sa rangée à la carte
@@ -36,7 +35,6 @@ function newDay(d){
   if(!it&&SEA_DUEL[d])G.duel=seaDuelScore(d);
   $("closed").hidden=true;closeMap();renderDecor();dirty=true;(MUSIC.again||MUSIC.want)(it?WD().music(d):d%2?"service":"rush");
   // en Petite Italie, tarentelle et polka une journée sur deux (Joffray, 04/11/2026) ; au premier café, Coup de feu et Rush du goûter (18/11/2026)
-  const bn=BOOSTS.filter(b=>bo[b.id]).map(b=>b.name);if(bn.length){save();toast(`Bonus actif${bn.length>1?"s":""} : ${bn.join(", ")}`)}
   // au premier vrai service (après la leçon), le compagnon se présente : la partie attend la fin du dialogue (buddyIntro)
   setTimeout(()=>{if(!G||!G.sumoWait)buddyIntro()},0)}
 // 17/11/2026, Joffray : « qu'il explique que c'est super important, que ça change la manière de jouer » ; une seule fois par partie
@@ -79,14 +77,14 @@ function sumoOrder(n){n=n||(G&&G.sumo?2:4);let o=[];while(o.length<n)o=o.concat(
 function spawn(){
   if(G.cust.filter(c=>c.state==="queue").length>=QMAX)return false;
   const here=new Set(G.cust.map(c=>c.fox));
-  const vipCh=G.day>=3?(.07*[1,2,2.5][lv("coussins")]*(G.boost.vip?2:1)):0,guests=[...CHAP.filter(c=>S.guest[c.guest]).map(c=>FOX[c.guest]),...(S.hwKeep?[FOX.feufollet]:[]),...(S.noelKeep?[FOX.guimauve]:[]),...(S.it&&S.it.guest?[FOX.donnalimone]:[]),...(S.pa&&S.pa.guest?[FOX.celeste]:[]),...(S.ky&&S.ky.guest?[FOX.kyubi]:[])];
+  const vipCh=G.day>=3?(.07*[1,2,2.5][lv("coussins")]):0,guests=[...CHAP.filter(c=>S.guest[c.guest]).map(c=>FOX[c.guest]),...(S.hwKeep?[FOX.feufollet]:[]),...(S.noelKeep?[FOX.guimauve]:[]),...(S.it&&S.it.guest?[FOX.donnalimone]:[]),...(S.pa&&S.pa.guest?[FOX.celeste]:[]),...(S.ky&&S.ky.guest?[FOX.kyubi]:[])];
   let f,vip=false;
   // Math.random (et pas G.rng) pour le choix du client : la journée reste la même, l'équilibrage aussi
   if(G.rng()<vipCh){vip=true;const pool=(G.noel?NOELF:HW&&(G.night||Math.random()<.7)?HWF:guests.length&&Math.random()<.6?guests:[...VIPS,...wildMet()]).filter(x=>!here.has(x.id));f=pool.length?pick(pool):null}
   // dans un quartier, les gens du quartier viennent souvent, mêlés aux habitués du premier café
   if(!f){vip=false;const pool=(G.it?[...WD().reg(),...REG]:REG.slice(0,Math.min(REG.length,4+2*(G.day-1)))).filter(x=>!here.has(x.id));f=pick(pool)}
   // les VIP paient ×3 mais n'attendent que moitié moins longtemps
-  const pat=G.cfg.pat*patMult()*(vip?.5:1)*(G.boost.patience?1.3:1);
+  const pat=G.cfg.pat*patMult()*(vip?.5:1);
   const costume=HW&&!G.noel&&!vip&&(G.night||Math.random()<.5)?pick(COSTUMES):""; // la nuit, tout le monde est déguisé
   // dans la file, il patiente aussi, mais plus longtemps (il voit qu'on s'active)
   // un sumo venu en client ordinaire commande aussi quatre plats, et patiente un peu plus
@@ -164,7 +162,7 @@ function deliver(c,el){
 function complete(c){
   {const m=noelEvent("serve");if(m)toast(m)} // la quête de Noël du jour (tenues.js)
   const frac=Math.max(0,c.pat/c.patMax),base=c.order.reduce((a,o)=>a+itemPrice(itemKey(o)),0);
-  let tip=Math.round(base*.45*frac*tipMult()*(G.boost.tips?2:1));
+  let tip=Math.round(base*.45*frac*tipMult());
   if(frac>=.5){S.happy[c.fox]=(S.happy[c.fox]||0)+1;G.combo++;G.bestCombo=Math.max(G.bestCombo,G.combo);qEvent("combo",G.combo);if(G.combo===3)qEvent("combo3");if(G.combo>=3)buddyHop()}else G.combo=0;
   const cb=G.combo>=3?Math.min(G.combo,6)-1:0;
   let tot=base+tip+cb;if(c.vip){tot*=3;G.vipServed++;qEvent("vip")}
@@ -206,6 +204,6 @@ function scoop2(f){
 // WD().ovenOf[k] dit quel four cuit k ; avec un seul four, il cuit tout. On sort la fournée d'un four (i), ou du premier qui est prêt.
 const ovenOf=k=>G.ovens.length>1&&WORLD&&WD().ovenOf?WD().ovenOf[k]||0:0,ovenFor=k=>G.ovens[ovenOf(k)];
 const ovenIdle=()=>G.ovens.find(o=>o.state==="idle"),ovenReady=()=>G.ovens.find(o=>o.state==="ready");
-function bake(k){const o=ovenFor(k);if(o.state!=="idle")return;bip("tap");Object.assign(o,{state:"bake",r:k,t:0,dur:REC[k].time*[1,.88,.8][lv("fourpro")]*(G.boost.four?.5:1)});dirty=true}
+function bake(k){const o=ovenFor(k);if(o.state!=="idle")return;bip("tap");Object.assign(o,{state:"bake",r:k,t:0,dur:REC[k].time*[1,.88,.8][lv("fourpro")]});dirty=true}
 function unload(i){const o=i!=null?G.ovens[i]:ovenReady();if(!o||o.state!=="ready")return;G.vit[o.r]=Math.min(OWN().four2?14:9,(G.vit[o.r]||0)+batchOf(o.r));o.state="idle";bip("pop",-3);dirty=true}
 function fromVit(k,el){if(!G.vit[k])return;if(G.tray.length>=trayCap()){shake($("tray"));toast("Plateau plein !");return}G.vit[k]--;bip("pop");G.tray.push(k);G.popI=G.tray.length-1;G.arm=null;dirty=true}

@@ -54,9 +54,9 @@ function onAct(a){
   else if(a==="rename")renameSheet();else if(a==="italie")goWorld("italie");else if(a==="paris")goWorld("paris");else if(a==="kyoto")goWorld("kyoto");else if(a==="yuzu")kyCarnet();else if(a==="yuzuintro")yuzuIntro();else if(a==="kyparade"){closeSheet();kyParade(kyCarnet)}else if(a==="kyreset")openSheet(`<h2>Recommencer Kyoto ?</h2><p class="sub">Tu repars du jour 1 du quartier : journées, étoiles, recettes, équipement du Shokudō et scènes. Tes pièces, tes clochettes et les autres mondes ne bougent pas.</p><div class="col"><button class="btn big wide" data-act="kyreset2" type="button">Oui, recommencer</button><button class="btn ghost wide" data-act="yuzu" type="button">Non, garder ma partie</button></div>`);else if(a==="kyreset2")kyReset();else if(a==="anatole")paCarnet();else if(a==="anatoleintro")anatoleIntro();else if(a==="finale")paFinaleSheet();else if(a==="monde1")goWorld("");else if(a==="lorenzo")itCarnet();else if(a==="lorenzointro")lorenzoIntro();else if(a==="nonno")nonnoSheet();
   else if(a==="resume"){closeSheet();G.paused=0}
   else if(a==="tuto"){closeSheet();startTuto()}
-  // recommencer (09/11/2026, Joffray : « un bouton recommencer ») : la même journée (ou nuit, ou leçon) depuis le début, avec les mêmes bonus
+  // recommencer (09/11/2026, Joffray : « un bouton recommencer ») : la même journée (ou nuit, ou leçon) depuis le début
   else if(a==="restart"){closeSheet();const g=G;if(g.tuto){tuEnd(false);G=null;startTuto();return}
-    G=null;if(g.rush){newRush();dirty=true;return}if(g.noel)newNoel(g.noel);else if(g.night)newNight(g.night);else newDay(g.day);if(G)G.boost=g.boost;dirty=true}
+    G=null;if(g.rush){newRush();dirty=true;return}if(g.noel)newNoel(g.noel);else if(g.night)newNight(g.night);else newDay(g.day);dirty=true}
   else if(a==="quit"){closeSheet();tuEnd(false);G=null;$("closed").hidden=false;$("hint").textContent="";dirty=true;save();openMap()}
 }
 $("map").addEventListener("click",e=>{
@@ -77,9 +77,6 @@ $("sheet").addEventListener("click",e=>{
     if(b.dataset.push==="no"){if(box)box.remove();return}
     pushEnable(cafePlan()).then(ok=>{toast(ok?"C'est noté : Petit Pois te préviendra.":"Les notifications sont bloquées. Tu peux les autoriser dans les réglages du téléphone.");if(box)box.remove()}).catch(()=>{toast("Impossible pour l'instant. Réessaie plus tard.");if(box)box.remove()});return}
   if(b.dataset.upgo){upGo(b.dataset.upgo);return}
-  if(b.dataset.boost){const id=b.dataset.boost;boostSel.has(id)?boostSel.delete(id):boostSel.add(id);const y=$("sheet-in").scrollTop;boostCtx();$("sheet-in").scrollTop=y;return}
-  if(b.dataset.bbuy){const bo=BOOSTS.find(x=>x.id===b.dataset.bbuy);if(S.coins<bo.c)return;S.coins-=bo.c;S.boost[bo.id]=(S.boost[bo.id]||0)+1;save();renderHud();toast(`${bo.name} : +1 en réserve`);
-    const y=$("sheet-in").scrollTop;if(boostCtx){boostSel.add(bo.id);boostCtx()}else shop();$("sheet-in").scrollTop=y;return}
   if(b.dataset.hwshop!==undefined){shopTab="hw";shop();return}
   if(b.dataset.noelnight){noelNightSheet(+b.dataset.noelnight);return}
   if(b.dataset.nnplay){closeSheet();newNoel(+b.dataset.nnplay);return}

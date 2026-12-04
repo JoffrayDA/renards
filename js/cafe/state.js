@@ -29,7 +29,10 @@ S.sread=S.sread||{};S.sduel=S.sduel||{};S.guest=S.guest||{};if(S.guest.paquerett
 // de la Clairière, lue sans y écrire), Petit Pois par défaut. S.together[id] = {n : journées ensemble (une par jour réel), last}
 function buddy(){try{const R=JSON.parse(localStorage.getItem("clairiere-renards-v2"));const id=R&&R.buddy;if(id&&R.res&&R.res[id]&&FOX[id])return id}catch(e){}return "petitpois"}
 S.together=S.together||{};
-S.candy=S.candy||0;S.boost=S.boost||{};S.happy=S.happy||{}; // happy : clients servis contents, par renard (ils peuvent suivre Roussette au refuge)
+S.candy=S.candy||0;
+// bonus avant journée retirés (04/12/2026) : la réserve est remboursée une fois au prix d'achat
+if(S.boost){let n=0;for(const k in S.boost)n+=(S.boost[k]||0)*(BOOST_PX[k]||0);delete S.boost;if(n>0){S.coins+=n;setTimeout(()=>{try{toast(`Les bonus ont disparu de la boutique : ${n} pièces rendues pour ta réserve.`)}catch(e){}},2500)}}
+S.happy=S.happy||{}; // happy : clients servis contents, par renard (ils peuvent suivre Roussette au refuge)
  // bonbons d'Halloween (gardés d'une année sur l'autre)
 S.hwStars=S.hwStars||{};S.hwServed=S.hwServed||{};S.costSeen=S.costSeen||{}; // costSeen["renard:déguisement"] = nombre de visites // étoiles des Nuits, album des invités d'Halloween servis (S.hwKeep : Feu Follet reste)
 function nightOpen(n){const N=NIGHTS[n-1];return HW&&S.day>N.base&&(n===1||(S.hwStars[n-1]||0)>0)}

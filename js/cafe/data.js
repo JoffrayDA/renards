@@ -137,14 +137,8 @@ const upPrice=nx=>Math.round(nx.c*(WPRICE[WORLD]||1.4)*(nx.i?LV2:1)/10)*10;
 // à ce blocage (11/11/2026), mais il n'était écrit nulle part : la boutique montre maintenant un cadenas et le jour (upWhen)
 const upLocked=nx=>!!nx.from&&(WORLD?WD().sv().day<IT_FROM[nx.from]:S.day<nx.from);
 const upWhen=nx=>WORLD?`Jour ${IT_FROM[nx.from]}`:chapOf(nx.from).name;
-// Bonus à usage unique (S.boost[id] = nombre en réserve) : on les choisit avant une journée, ils ne servent qu'une fois.
-const BOOSTS=[
-  {id:"patience",name:"Tisane calmante",d:"Les clients patientent 30 % plus longtemps.",s:"Patience +30 %",c:270,ic:"the"},
-  {id:"tips",name:"Pot à pourboires",d:"Pourboires doublés.",s:"Pourboires ×2",c:360,ic:"coin"},
-  {id:"four",name:"Bûches de hêtre",d:"Le four cuit deux fois plus vite.",s:"Four ×2",c:240,ic:"fourpro"},
-  {id:"vip",name:"Invitations dorées",d:"Deux fois plus de clients VIP.",s:"VIP ×2",c:420,ic:"coussins"}
-];
-let boostSel=new Set(),boostCtx=null;
+// Bonus à usage unique (Tisane, Pot à pourboires, Bûches, Invitations) : retirés le 04/12/2026 (Joffray : « jamais utilisés en 3 mois »).
+// Les réserves sont remboursées au prix d'achat (state.js) ; les cadeaux en bonus arrivent en pièces (bourse.js, BOOST_PX).
 // Style : purement décoratif (papier peint, comptoir, tenue de Roussette sur la carte). S.style garde le choix.
 const STYLE={
   wall:{name:"Papier peint",items:[

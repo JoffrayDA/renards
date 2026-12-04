@@ -289,7 +289,7 @@ function renderPotager(){if(!zoneEl)return;stopZone();potTick();
 function plotTap(i){const p=R.pot.p[i];
   if(!p){cropSheet(i);return}
   if(p.s>=2){const C=CROPS[p.c];R.pot.p[i]=null;
-    if(C.give==="tisane"){const b=bourse();b.gift=b.gift||{};b.gift.boost=b.gift.boost||{};b.gift.boost.patience=(b.gift.boost.patience||0)+C.n;putBourse(b);deliverGifts();toast("Une Tisane calmante part au Café (onglet Bonus, avant une journée).")}
+    if(C.give==="tisane"){const b=bourse();b.gift=b.gift||{};b.gift.coins=(b.gift.coins||0)+270*C.n;putBourse(b);deliverGifts();toast(`La camomille se vend au Café : +${270*C.n} pièces.`)}
     else{R.pot[C.give]+=C.n;const need=POT_NEED[C.give];toast(`${C.name} : +${C.n} ${C.give==="baies"?"poignées de baies":"pot de miel"} (${R.pot[C.give]} / ${need} pour la gamelle).`)}
     save();bip("acorn");renderPotager();return}
   if(!p.t){p.t=Date.now();save();bip("splash");renderPotager();toast(`Arrosé ! ${CROPS[p.c].name} : ça pousse.`);return}

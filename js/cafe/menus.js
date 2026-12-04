@@ -23,14 +23,6 @@ function dailyBonus(){
   S.streak=S.lastDay===ys?S.streak+1:1;S.lastDay=td;const b=10+Math.min(S.streak,7)*5;S.coins+=b;save();renderHud();
   openSheet(`<h2>Bonus du jour</h2>${itRow(icon("chest"),`+${b} pièces`,S.streak>1?`${S.streak} jours d'affilée ! Reviens demain pour un bonus plus gros.`:"Reviens demain pour un bonus plus gros.")}`);
 }
-const boostIc=b=>b.ic==="coin"?coinSVG:icon(b.ic,"base");
-// les bonus avant une journée (ctx : la feuille à réafficher après un choix)
-function boostHTML(ctx){
-  boostCtx=ctx;
-  // (05/11/2026, Joffray : « trop de texte ») : quatre petites cases
-  return `<p class="sub" style="margin:10px 0 6px"><b>Bonus</b> · un seul usage</p><div class="bgrid">${BOOSTS.map(b=>{const n=S.boost[b.id]||0,on=boostSel.has(b.id);
-    return `<div class="bt${on?" bon":""}"><span class="ic">${boostIc(b)}</span><b>${b.s}</b>${n?`<button class="btn${on?"":" ghost"}" data-boost="${b.id}" type="button">${on?"Pris":`Prendre (${n})`}</button>`:`<button class="btn ghost" data-bbuy="${b.id}" type="button" ${S.coins>=b.c?"":"disabled"}>${coinSVG}${b.c}</button>`}</div>`}).join("")}</div>`;
-}
 function daySheet(d){
   if(!dayOpen(d)){toast(d>S.day?"Réussis la journée précédente pour ouvrir celle-ci.":"La porte de la saison est encore fermée.");return}
   const c=cfgOf(d),g=c.goal,st=S.stars[d]||0,ch=chapOf(d),rk=Object.keys(REC).find(k=>REC[k].day===d);
@@ -47,7 +39,6 @@ function daySheet(d){
   <p class="sub" style="margin-bottom:6px">Objectif (en pièces)</p><div class="goals"><span><em>★</em>${g}</span><span><em>★★</em>${Math.ceil(g*cuts(d)[1])}</span><span><em>★★★</em>${Math.ceil(g*cuts(d)[2])}</span></div>
   ${equipBonus(d)?`<p class="sub" style="margin:6px 0 0;font-size:12.5px">Objectif +${Math.round(equipBonus(d)*100)} % : tu es très bien équipé.</p>`:""}
   ${rw.join("")}
-  ${d>=3?boostHTML(()=>daySheet(d)):""}
   <div class="col" style="margin-top:10px"><button class="btn big wide" data-play="${d}" type="button">Ouvrir le café</button></div>`);
 }
 function gateSheet(i){
@@ -84,7 +75,6 @@ function nightSheet(n){
   ${st<3?itRow(candySVG,"Coffre de bonbons","Chaque nouvelle étoile rapporte 8 bonbons, et ★★★ ouvre le grand coffre (+15)."):""}
   ${n===5&&!S.hwKeep?itRow(foxSVG(FOX.feufollet,{pose:"happy"}),"Récompense : Feu Follet","Réussis cette nuit et il restera au café toute l'année.","background:#efe4fb"):""}
   ${st?itRow(icon("coeur"),"Nuit déjà réussie","La rejouer ne rapporte qu'un quart des pièces."):""}
-  ${boostHTML(()=>nightSheet(n))}
   <div class="col" style="margin-top:6px"><button class="btn big wide" data-nplay="${n}" type="button">Commencer la nuit</button><button class="btn ghost wide" data-act="hw" type="button">Retour</button></div>`);
 }
 function questsSheet(){openSheet(`<h2>Quêtes</h2>${questHTML()}`)}
@@ -96,10 +86,8 @@ const upCan=u=>{const nx=u.lv[lv(u.id)];return !!nx&&!upLocked(nx)&&S.coins>=upP
 const upAny=g=>(g?UPG[g]:ALLUP).some(upCan);
 function shop(){
   let list;
-  if(shopTab==="hw"&&!HW)shopTab="style";
+  if(shopTab==="boost"||shopTab==="hw"&&!HW)shopTab="style";
   if(shopTab==="deco")shopTab="equip"; // Équipement et Déco réunis (07/11/2026, un pote de Joffray : « la déco, je m'en fiche », alors que ce sont des améliorations)
-  boostCtx=null;
-  if(shopTab==="boost")list=`<p class="sub" style="margin:0 0 8px">À choisir avant une journée, dès le jour 3. Un seul usage.</p>`+BOOSTS.map(b=>`<div class="it"><span class="ic">${boostIc(b)}</span><span class="tx"><strong>${b.name}</strong><span>${b.d} En réserve : <b>${S.boost[b.id]||0}</b>.</span></span><span class="side"><span class="price">${coinSVG}${b.c}</span><button class="btn" data-bbuy="${b.id}" type="button" ${S.coins>=b.c?"":"disabled"}>Acheter</button></span></div>`).join("");else
   if(shopTab==="style"||shopTab==="hw"){
     S.style=S.style||{wall:"rose",counter:"bois",acc:""};
     const hw=shopTab==="hw";
@@ -115,7 +103,7 @@ function shop(){
     return `<div class="it${upFocus===u.id?" ufocus":""}" data-uid="${u.id}"><span class="ic">${icon((nx||u.lv[n-1]).ic||u.id)}</span><span class="tx"><strong>${u.name}${dots}</strong><span>${desc}</span></span><span class="side">${nx?`<span class="price">${coinSVG}${upPrice(nx)}</span>${early?`<span class="ulock" aria-label="Se débloque : ${upWhen(nx)}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2.5" fill="#f2c75c" ${K}/><path d="M7 9 V6.5 a3 3 0 0 1 6 0 V9" fill="none" ${K}/></svg>${upWhen(nx)}</span>`:`<button class="btn" data-buy="${u.id}" type="button" ${S.coins>=upPrice(nx)?"":"disabled"}>${n?"Améliorer":"Acheter"}</button>`}`:`<span class="owned">${max>1?"Niveau max":"Acheté"}</span>`}</span></div>`}).join("")).join("")}
   // la cagnotte bien visible, collée en haut pendant qu'on fait défiler (18/11/2026, Joffray : « je vois pas combien d'argent j'ai »)
   const wal=`<div class="wallet"><span>${coinSVG}<b>${S.coins}</b></span>${shopTab==="hw"?`<span>${candySVG}<b>${S.candy}</b></span>`:""}</div>`;
-  openSheet(`<div class="shophd"><h2>${WORLD?`Boutique du ${WD().short}`:"Boutique"}</h2>${wal}</div>${WORLD?`<p class="sub" style="background:#fff3d6;border-radius:12px;padding:8px 10px">L'équipement d'ici ne sert qu'au ${WD().cafe}. Bonus et style : communs.</p>`:""}<div class="tabs">${[["equip","Améliorations"],["boost","Bonus"],["style","Style"],...(HW?[["hw","Halloween"]]:[])].map(([k,n])=>`<button class="tab${shopTab===k?" on":""}" data-tab="${k}" type="button">${n}</button>`).join("")}</div><div class="shop">${list}</div>`);
+  openSheet(`<div class="shophd"><h2>${WORLD?`Boutique du ${WD().short}`:"Boutique"}</h2>${wal}</div>${WORLD?`<p class="sub" style="background:#fff3d6;border-radius:12px;padding:8px 10px">L'équipement d'ici ne sert qu'au ${WD().cafe}. Le style est commun.</p>`:""}<div class="tabs">${[["equip","Améliorations"],["style","Style"],...(HW?[["hw","Halloween"]]:[])].map(([k,n])=>`<button class="tab${shopTab===k?" on":""}" data-tab="${k}" type="button">${n}</button>`).join("")}</div><div class="shop">${list}</div>`);
   const sc=$("sheet-in");if(shop.y!=null){sc.scrollTop=shop.y;shop.y=null}
   if(upFocus){const e=sc.querySelector(".ufocus");if(e)e.scrollIntoView({block:"center"});upFocus=""}
 }
