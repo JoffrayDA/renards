@@ -9,7 +9,7 @@
 .trwal{display:flex;gap:8px;justify-content:flex-end;margin:4px 0 6px}
 .trwal span{display:flex;align-items:center;gap:4px;background:var(--card-2);border-radius:999px;padding:2px 10px 2px 4px;font-weight:900;font-size:14px}.trwal svg{width:20px;height:20px}
 /* deux rangées de quatre : rien n'est coupé, même sur un petit écran (05/12/2026) */
-.trtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:4px}
+.trtabs{display:flex;gap:4px;margin-top:4px}.trtabs .trtab{flex:1 1 auto;padding:6px 5px;font-size:12px;text-overflow:clip}
 .trtab{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:inherit;font-weight:800;font-size:12.5px;padding:6px 2px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .trtab.on{background:var(--coral);border-color:var(--ink);color:#fff}
 .trsec{margin:14px 0 6px;font-size:15px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.trsec small{font-size:12px;font-weight:700;color:var(--ink-soft)}
@@ -38,4 +38,4 @@
 .trslide input{flex:1;accent-color:var(--coral);height:28px}
 .trslide .btn{flex:1;font-size:12.5px;padding:6px 10px;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:4px}.trslide .btn svg{width:14px;height:14px}
 .trreset{background:none;border:2px solid var(--ink);border-radius:50%;width:28px;height:28px;font:inherit;font-weight:900;cursor:pointer;color:var(--ink);padding:0}
-.trtab[data-trtab="une"]:not(.on){background:#fff3d6;border-color:#f2c75c}
+.trtab[data-trtab="skins"]:not(.on){background:#fff3d6;border-color:#f2c75c}

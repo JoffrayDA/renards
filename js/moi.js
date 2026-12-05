@@ -27,8 +27,10 @@ const ME_ACC=[{id:"",name:"Rien",p:0},{id:"feuille",name:"Feuille",p:300},{id:"f
   {id:"gland",name:"Chapeau gland",p:600},{id:"casquette",name:"Casquette",p:800},{id:"coppola",name:"Casquette gavroche",p:900},{id:"bob",name:"Bob d'été",p:900},
   {id:"ruban",name:"Gros ruban",p:900},{id:"bonnet",name:"Bonnet",p:1000},{id:"beret",name:"Béret de peintre",p:1100},{id:"paquerettes",name:"Couronne de pâquerettes",p:1100},
   {id:"fleurs",name:"Couronne de fleurs",p:1200},{id:"lutin",name:"Bonnet de lutin",p:1400},{id:"sorciere",name:"Chapeau de sorcière",p:1500},
-  {id:"hautforme",name:"Haut-de-forme",b:20},{id:"vikingc",name:"Guerrier viking",b:30},{id:"couronneor",name:"Couronne d'or",b:40}];
-const ME_NECK=[{id:"",name:"Rien",p:0},{id:"noeud",name:"Petit nœud",p:400},{id:"noeudpap",name:"Nœud papillon",p:600},{id:"echarpe",name:"Écharpe",p:700},{id:"clochette",name:"Clochette",p:800}];
+  {id:"hautforme",name:"Haut-de-forme",b:20},{id:"vikingc",name:"Guerrier viking",b:30},{id:"couronneor",name:"Couronne d'or",b:40},
+  // les anciennes « pièces » (js/skins.js) deviennent des accessoires comme les autres (05/12/2026, Joffray : « je vois pas ce que ça change avec le skin complet »)
+  {id:"magicienne",name:"Chapeau de magicienne",b:50},{id:"renne",name:"Bois de renne",b:50},{id:"barbe",name:"Bonnet et barbe de Barbe-Neige",b:70}];
+const ME_NECK=[{id:"",name:"Rien",p:0},{id:"noeud",name:"Petit nœud",p:400},{id:"noeudpap",name:"Nœud papillon",p:600},{id:"echarpe",name:"Écharpe",p:700},{id:"clochette",name:"Clochette",p:800},{id:"vampire",name:"Cape de vampire",b:60}];
 const ME_FACE=[{id:"",name:"Rien",p:0},{id:"lunettes",name:"Lunettes rondes",p:1300},{id:"etoile",name:"Étoile filante",p:2000}];
 const ME_HELD=[{id:"",name:"Rien",p:0},{id:"sucette",name:"Sucette",p:300},{id:"croissant",name:"Croissant",p:300},{id:"champignon",name:"Champignon",p:400},
   {id:"tournesol",name:"Tournesol",p:500},{id:"glace",name:"Glace",p:500},{id:"tasse",name:"Tasse de café",p:700},{id:"drapeau",name:"Fanion",p:700},
@@ -53,6 +55,9 @@ const ME_TAIL=[{id:"",name:"Classique",p:0},{id:"pompon",name:"Pompon",p:800,fx:
 const ME_PAL=["#e2546e","#f4877a","#f2a35c","#f2c45a","#a9d68f","#5ea86c","#7fd0c8","#7ab8e8","#4a5a9a","#a58ad8","#f6a5c8","#8a5a42","#5b4250","#f6f1ea"];
 const ME_MCOL=["taches","liste","coeur","neige","pepites","oeil","masque"]; // les motifs dont on choisit la couleur
 // les rubriques à choix (le reste : curseurs et couleurs)
+// prix relevés le 05/12/2026 (Joffray : « les tenues sont vraiment pas chères, il faut pas qu'un joueur achète tout directement ») :
+// tout le look ×3, en pièces comme en clochettes ; ce qui est déjà acheté reste à soi
+for(const L of [ME_FUR,ME_MARK,ME_ACC,ME_NECK,ME_FACE,ME_HELD,ME_EYE,ME_EYES,ME_NOSE,ME_TAIL,ME_SHAPE])for(const it of L){if(it.p)it.p*=3;if(it.b)it.b*=3}
 const ME_LIST={c:ME_FUR,m:ME_MARK,y:ME_EYE,ys:ME_EYES,n:ME_NOSE,q:ME_TAIL,a:ME_ACC,k:ME_NECK,v:ME_FACE,p:ME_HELD};
 const ME_TABS=[["corps","Corps"],["visage","Visage"],["tenue","Tenue"],["objet","Objets"]];
 // l'ancien accessoire unique (a) pouvait être une écharpe, un nœud, des lunettes ou l'étoile : ils passent dans leur rubrique ;
