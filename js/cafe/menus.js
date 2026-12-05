@@ -20,8 +20,10 @@ function welcome(){
 function dailyBonus(){
   const td=todayStr();if(S.lastDay===td)return;
   const y=new Date(Date.now()-864e5),ys=`${y.getFullYear()}-${y.getMonth()+1}-${y.getDate()}`;
-  S.streak=S.lastDay===ys?S.streak+1:1;S.lastDay=td;const b=10+Math.min(S.streak,7)*5;S.coins+=b;save();renderHud();
-  openSheet(`<h2>Bonus du jour</h2>${itRow(icon("chest"),`+${b} pièces`,S.streak>1?`${S.streak} jours d'affilée ! Reviens demain pour un bonus plus gros.`:"Reviens demain pour un bonus plus gros.")}`);
+  S.streak=S.lastDay===ys?S.streak+1:1;S.lastDay=td;const b=10+Math.min(S.streak,7)*5;S.coins+=b;
+  // et des clochettes : une par jour d'affilée, cinq au plus (05/12/2026, Joffray : une source pour les joueurs qui ont tout fini)
+  const bl=Math.min(S.streak,5);addBells(bl);save();renderHud();
+  openSheet(`<h2>Bonus du jour</h2>${itRow(icon("chest"),`+${b} pièces · +${bl} clochette${bl>1?"s":""}`,S.streak>1?`${S.streak} jours d'affilée ! Reviens demain pour un bonus plus gros.`:"Reviens demain pour un bonus plus gros.")}`);
 }
 function daySheet(d){
   if(!dayOpen(d)){toast(d>S.day?"Réussis la journée précédente pour ouvrir celle-ci.":"La porte de la saison est encore fermée.");return}

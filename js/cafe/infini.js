@@ -47,17 +47,20 @@ function rushSheet(){
   <div class="col"><button class="btn big wide" data-rushplay type="button">C'est parti !</button></div>`);
   rushBoard($("rtop"),R.best,5);
 }
+const RUSH_BELLS=10;
 function endRush(){
   if(!G||!G.rush)return;
   const R=rushRec(),e=G.earned,sec=Math.floor(G.t),rec=e>R.best;
   G.run=0;if(rec){R.best=e;R.sec=sec}
   const coins=Math.floor(sec/60*RUSH_PAY),bRow=buddyRow();S.coins+=coins;S.total+=coins;
+  // une clochette par minute tenue, 10 par jour au plus (05/12/2026, Joffray : de quoi s'acheter un skin quand le jeu est fini)
+  const td=todayStr();if(!S.rushB||S.rushB.d!==td)S.rushB={d:td,n:0};const bells=Math.max(0,Math.min(Math.floor(sec/60),RUSH_BELLS-S.rushB.n));if(bells){S.rushB.n+=bells;addBells(bells)}
   fillQuests();save();
   G=null;$("closed").hidden=false;$("hint").textContent="";renderDecor();dirty=true;
   endFx(rec?3:1);
   openSheet(`<h2>${rec?"Nouveau record !":"Fin du rush"}</h2><div class="rbig"><b>${e}</b><small>points en ${rushTime(sec)}</small></div>
   ${rec?"":`<p class="sub" style="text-align:center">Ton record : <b>${R.best}</b> (${rushTime(R.sec)})</p>`}
-  <p class="sub" style="text-align:center">+${coins} pièces</p>${bRow}
+  <p class="sub" style="text-align:center">+${coins} pièces${bells?` · +${bells} clochette${bells>1?"s":""}`:""}${S.rushB.n>=RUSH_BELLS?`<br><small>Clochettes du jour : ${RUSH_BELLS} sur ${RUSH_BELLS}, reviens demain</small>`:""}</p>${bRow}
   <div id="rtop" class="rtop"><p class="sub" style="text-align:center">${rec?"Envoi de ton score…":"Chargement du classement…"}</p></div>
   <div class="col"><button class="btn big wide" data-rushplay type="button">Rejouer</button><button class="btn ghost wide" data-rushall type="button">Tout le classement</button><button class="btn ghost wide" data-act="map" type="button">Carte</button></div>`,true);
   const w=WORLD,go=()=>rushBoard($("rtop"),R.best,5);

@@ -433,7 +433,7 @@ function endIt(){
   V.stars[d]=Math.max(prev,st);V.best[d]=Math.max(V.best[d]||0,e);
   const news=[];
   // plus de coffre (20/11/2026, voir end.js)
-  const bl=st>prev?st-prev+(st===3?2:0):0;if(bl)addBells(bl);
+  const bl=st>prev?st-prev+(st===3?2:0):0;if(bl)addBells(bl);if(st===3)setTimeout(fullWorlds,0);
   if(st&&d===V.day)V.day++; // V.day passe à 21 quand le quartier est fini (itCur le borne à 20)
   const rk=wRecAt(d);
   if(st&&rk&&!V.own[rk]){V.own[rk]=1;news.push(itRow(icon(rk,WORLD),`Nouvelle ${OPTS[rk]?"option":"recette"} : ${OPTS[rk]?(Q.optWords&&Q.optWords[rk]||Q.optWord):VAR[WORLD][rk][0]}`,OPTS[rk]?(Q.optNews&&Q.optNews[rk]||Q.optNew):rk==="smoothie"?Q.gelNew:rk==="dango"?Q.gel2.new:`Elle arrive sur la carte du ${Q.short} dès la prochaine journée.`,"background:#e3f2d6"))}

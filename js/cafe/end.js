@@ -57,7 +57,7 @@ function endDay(){
   // plus de coffre (20/11/2026, Joffray : « c'est quoi un coffre… c'est même pas expliqué », « on supprime ») : les pièces viennent
   // seulement des clients ; une journée déjà réussie, rejouée, rapporte 40 % du bénéfice (G.replay)
   // les nouvelles étoiles donnent aussi des clochettes, la monnaie rare des deux jeux (bourse.js) : une par étoile, deux de plus à ★★★
-  const bl=st>prev?st-prev+(st===3?2:0):0;if(bl)addBells(bl);
+  const bl=st>prev?st-prev+(st===3?2:0):0;if(bl)addBells(bl);if(st===3)fullWorlds();
   if(st&&d===S.day)S.day++;
   // le jour 1 réussi, Petit Pois invite à découvrir la Clairière (01/12/2026, retour d'un testeur : d'abord le Café, ensuite le refuge)
   const inv=st&&d===1&&!S.clInv;if(inv)S.clInv=1;
@@ -118,3 +118,12 @@ function questHTML(list=S.quests){
   const w=S.wq,wl=w?7-Math.floor((Date.now()-monday().getTime()+432e5)/864e5):0,wg=w&&G&&G.wq0!=null?w.p-G.wq0:0;
   return `${w?`<p class="sub" style="margin:0 0 6px"><b>Quête de la semaine</b> · ${w.done?"à la semaine prochaine":wl>1?`encore ${wl} jours`:"dernier jour"}</p><div class="col" style="margin-bottom:12px">${row(w,wg,"wk")}</div>`:""}<p class="sub" style="margin:0 0 6px"><b>Quêtes du jour</b> · nouvelles demain</p><div class="col" style="margin-bottom:14px">${list.map(q=>row(q,q.gain)).join("")}</div>`;
 }
+
+// un monde fini tout en ★★★ : +50 clochettes, une fois par monde (05/12/2026, Joffray : « quand le jeu est fini, le joueur ne gagne
+// plus de clochettes, faut quand même qu'il puisse s'acheter un skin de temps en temps ») ; vérifié aussi au chargement (main.js)
+const FULL_BELLS=50;
+function fullWorlds(){S.fullW=S.fullW||{};const got=[];
+  const all=(stars,n)=>{for(let d=1;d<=n;d++)if((stars||{})[d]!==3)return false;return true};
+  const ws=[["",S.stars,GOALS.length,"Le premier café"],...Object.values(WORLDS).map(Q=>[Q.id,(Q.sv()||{}).stars,Q.days.length,Q.name])];
+  for(const [id,stars,n,name] of ws)if(!S.fullW[id||"cafe"]&&n&&all(stars,n)){S.fullW[id||"cafe"]=1;addBells(FULL_BELLS);got.push(name)}
+  if(got.length){save();setTimeout(()=>toast(`${got.join(", ")} en ★★★ partout : +${FULL_BELLS*got.length} clochettes !`),1600)}}
