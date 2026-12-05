@@ -65,6 +65,9 @@ a.game.nope{animation:nope .4s}
 @media (prefers-reduced-motion:reduce){.sp img,.enter{animation:none}}
 /* un jeu s'ouvre par-dessus l'accueil, qui garde la musique */
 #game{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;background:var(--bg)}
+/* jeu ouvert : l'accueil derrière ne défile plus et ne se voit plus (05/12/2026 : sur iPhone, des touchers rapides
+   faisaient rebondir l'accueil, le cadre descendait de 2 cm et le bandeau de l'Avent apparaissait) */
+html.ingame,html.ingame body{overflow:hidden;height:100%;touch-action:none}html.ingame main{visibility:hidden}
 footer{color:var(--soft);font-size:12.5px;text-align:center}
 /* Mes chiffres : ce que les testeurs lisent à Joffray au bout d'une semaine (jours joués, histoires…) */
 .stats{font:inherit;color:var(--soft);background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px}
@@ -214,8 +217,8 @@ document.getElementById("splash").addEventListener("click",enter);
 const frame=document.getElementById("game");
 // location.replace : charger un jeu dans le cadre n'ajoute pas d'entrée à l'historique (sinon « retour » rouvrirait l'ancien jeu)
 const load=url=>frame.contentWindow.location.replace(url);
-function openGame(url){load(url);frame.hidden=false;history.pushState({game:url},"")}
-function hide(){frame.hidden=true;load("about:blank");M("boite");try{clLock()}catch(e){}try{waiting()}catch(e){}try{avCard()}catch(e){}backup()}
+function openGame(url){load(url);frame.hidden=false;document.documentElement.classList.add("ingame");scrollTo(0,0);history.pushState({game:url},"")}
+function hide(){frame.hidden=true;document.documentElement.classList.remove("ingame");load("about:blank");M("boite");try{clLock()}catch(e){}try{waiting()}catch(e){}try{avCard()}catch(e){}backup()}
 // le Café ouvre la Clairière (invitation de Petit Pois après le jour 1) sans ajouter d'entrée à l'historique
 function switchGame(url){load(url);try{clLock()}catch(e){}}
 // la Clairière s'ouvre quand le jour 1 du Café est réussi (ou si on y a déjà joué)
