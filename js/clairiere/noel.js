@@ -239,7 +239,7 @@ function nDefs(N){const g=(id,a,b,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0"
   ${ball("nbR","#ff7a8f","#c0304e")}${ball("nbB","#8fd0ff","#3f86c4")}${ball("nbY","#ffe48a","#d99a2a")}${ball("nbP","#d6b0ff","#7a52c4")}</defs>`}
 function nSky(N){const r=rng(5);let s=`<rect width="400" height="200" fill="url(#nSky)"/>`;
   const ph=phaseNow();
-  if(N){for(let i=0;i<40;i++)s+=`<circle class="${i%3?"":"tw"}" style="animation-delay:${f1(-r()*2)}s" cx="${f1(r()*400)}" cy="${f1(r()*110)}" r="${f1(.5+r()*1.1)}" fill="#fff8dc"/>`;
+  if(N){for(let i=0;i<40;i++)s+=`<circle class="${i%3?"":"twinkle"}" style="animation-delay:${f1(-r()*2)}s" cx="${f1(r()*400)}" cy="${f1(r()*110)}" r="${f1(.5+r()*1.1)}" fill="#fff8dc"/>`;
     s+=`<circle cx="332" cy="40" r="34" fill="#fff6d0" opacity=".12"/><circle cx="332" cy="40" r="14" fill="#fff6dc"/><circle cx="327" cy="37" r="3" fill="#ece0b8"/><circle cx="337" cy="45" r="2" fill="#ece0b8"/>`}
   else s+=ph==="aube"?`<circle cx="70" cy="108" r="60" fill="url(#cSun)"/><circle cx="70" cy="108" r="14" fill="#fff0d8"/>`:ph==="crepu"?`<circle cx="310" cy="104" r="64" fill="url(#cSun)"/><circle cx="310" cy="104" r="15" fill="#ffd9a8"/>`
     :`<circle cx="320" cy="34" r="70" fill="url(#cSun)"/><circle cx="320" cy="34" r="13" fill="#fffdf2" opacity=".9"/>`;
@@ -262,7 +262,7 @@ function nGround(){const r=rng(23);let s=`<path d="M0 160 Q60 150 120 158 Q200 1
   s+=nExt()+nRamTracks();
   [[200,272],[193,296],[206,322],[196,350],[205,392],[196,430],[204,466],[195,504],[205,544],[196,586],[204,626]].filter(([,y])=>y<H-6).forEach(([x,y],i)=>{const w=13-i*.3;
     s+=nSh(x+3,y+3,w+4,7,.7)+`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="6" fill="#d9d2c8" ${L(2.2)}/><ellipse cx="${x-2}" cy="${y-1.6}" rx="${f1(w*.62)}" ry="2.6" fill="#ece6dd"/><path d="M${f1(x-w*.8)} ${y-2} Q${x-2} ${y-7} ${f1(x+w*.5)} ${y-3.4} Q${x} ${y-1.6} ${f1(x-w*.8)} ${y-2}Z" fill="#fff"/>`});
-  for(let i=0;i<26+Math.round(EXT/12);i++){const x=r()*400,y=175+r()*(H-185),k=.6+r()*.8;s+=`<path class="${i%2?"tw":""}" style="animation-delay:${f1(-r()*2)}s" d="M${f1(x)} ${f1(y-3*k)} L${f1(x+.8*k)} ${f1(y-.8*k)} L${f1(x+3*k)} ${f1(y)} L${f1(x+.8*k)} ${f1(y+.8*k)} L${f1(x)} ${f1(y+3*k)} L${f1(x-.8*k)} ${f1(y+.8*k)} L${f1(x-3*k)} ${f1(y)} L${f1(x-.8*k)} ${f1(y-.8*k)}Z" fill="#fff"/>`}
+  for(let i=0;i<26+Math.round(EXT/12);i++){const x=r()*400,y=175+r()*(H-185),k=.6+r()*.8;s+=`<path class="${i%2?"twinkle":""}" style="animation-delay:${f1(-r()*2)}s" d="M${f1(x)} ${f1(y-3*k)} L${f1(x+.8*k)} ${f1(y-.8*k)} L${f1(x+3*k)} ${f1(y)} L${f1(x+.8*k)} ${f1(y+.8*k)} L${f1(x)} ${f1(y+3*k)} L${f1(x-.8*k)} ${f1(y+.8*k)} L${f1(x-3*k)} ${f1(y)} L${f1(x-.8*k)} ${f1(y-.8*k)}Z" fill="#fff"/>`}
   return s}
 // la neige en plus sous la scène (EXT, la même que l'herbe en plus) : traces de pattes jusqu'en bas, congères, petits sapins et houx sur les bords
 function nExt(){if(EXT<8)return "";const band=Math.max(EXT-80,40),Y=k=>Math.round(480+band*k);let s="";
@@ -402,7 +402,7 @@ function noelBg(){const ph=phaseNow(),N=ph==="nuit",r=rng(11),st=sapinStage(),cl
 function noelGlow(){const st=sapinStage();if(st!=="3")return "";let s=`<defs><radialGradient id="gStar"><stop offset="0" stop-color="#fffbe0"/><stop offset=".3" stop-color="#fff2a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient></defs>`;
   if(sapinStar())s+=nStarGlow();
   if(dark()){const r=rng(9);for(let i=0;i<40;i++){const k=Math.floor(r()*6),yb=SB-k*52,h=92-k*3.7,w=68-k*10.4,t=.18+r()*.75,y=yb-h*t,x=SX+(r()*2-1)*w*t*.85;if(y<6)continue;
-      s+=`<circle class="tw" style="animation-delay:${f1(-r()*2)}s" cx="${f1(x)}" cy="${f1(y)}" r="5.5" fill="${["#ffe08a","#ffb0c0","#bfe6ff"][i%3]}" opacity=".55"/><circle cx="${f1(x)}" cy="${f1(y)}" r="1.6" fill="#fffbe8"/>`}}
+      s+=`<circle class="twinkle" style="animation-delay:${f1(-r()*2)}s" cx="${f1(x)}" cy="${f1(y)}" r="5.5" fill="${["#ffe08a","#ffb0c0","#bfe6ff"][i%3]}" opacity=".55"/><circle cx="${f1(x)}" cy="${f1(y)}" r="1.6" fill="#fffbe8"/>`}}
   return s}
 
 /* ---------- le record du monde de Boule-de-Neige (Joffray, 02/11/2026) ----------
