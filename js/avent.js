@@ -47,7 +47,7 @@ const NOEL_N={bonnet:["Ton bonnet à pompon","Le tien, rouge à flocons : Rousse
 function avLabel(g){
   if(g.coins)return [AV_ART.coins,`${g.coins} pièces`,"Dans ta bourse du Café."];
   if(g.sucres)return [AV_ART.sucres,`${g.sucres} sucres d'orge`,"La monnaie de Noël, pour la boutique de Noël."];
-  if(g.bells)return [AV_ART.bells,`${g.bells} clochettes`,"Pour les beaux objets de la boutique du jour."];
+  if(g.bells)return [AV_ART.bells,`${g.bells} clochettes`,"Pour les beaux objets de la boutique."];
   if(g.boost)return [AV_ART[g.boost],`${g.n>1?g.n+" × ":""}${BOOST_N[g.boost]}`,"Un bonus du Café, rangé dans ta réserve."];
   if(g.deco)return [AV_ART[g.deco],...DECO_N[g.deco]];
   return [AV_ART[g.noel],...NOEL_N[g.noel]]}

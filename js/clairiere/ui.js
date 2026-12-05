@@ -131,7 +131,7 @@ const PP_TIPS={
   terrain:[["joy","Le terrain de jeu ! Copeau y monte de gros jeux, payés en clochettes."],["open","Touche un jeu pour le relancer : plus vite, plus haut. Ceux qui jouent ont droit à leur câlin."]],
   potager:[["joy","Le potager ! On plante, on arrose deux fois, on récolte."],["open","Les baies et le miel remplissent la gamelle. La camomille part au Café, en Tisane calmante."]],
   gamelle:[["joy","La gamelle ! Ce que tu y mets attire des renards sauvages."],["open","Baies, poisson, miel : chacun attire d'autres renards. La petite jauge dessous dit ce qu'il reste."],["shy","Ils passent surtout quand tu n'es pas là. Mais ils laissent toujours une photo !"]],
-  boutique:[["joy","La boutique ! Les objets du jour changent chaque nuit."],["open","Les pièces viennent du Café, les clochettes de tes étoiles. Les glands, eux, se trouvent ici, au refuge : chaque jour, un objet se paie en glands."],["joy","Dans Refuge, Copeau construit contre des glands. Dans Mes objets, tu retrouves tout ce que tu as."]],
+  boutique:[["joy","La boutique ! Tous les objets sont dans le catalogue, du moins cher au plus cher."],["open","Les pièces viennent du Café, les clochettes de tes étoiles. Les glands, eux, se trouvent ici, au refuge : chaque jour, un objet se paie en glands."],["joy","Dans Refuge, Copeau construit contre des glands. Dans Mes objets, tu retrouves tout ce que tu as."]],
   glands:[["surprise","Des glands ! Les renards du refuge t'en rapportent chaque jour."],["joy","Un câlin par renard et par jour en donne un, et les histoires beaucoup plus. Ramasse-les dans l'herbe !"]],
   photos:[["joy","L'album ! Chaque renard a son dossier, une photo par pose."],["open","Touche l'appareil en haut de l'écran, puis un renard. Dans un objet ou sur une déco, c'est une pose de plus !"]],
   appareil:[["joy","Clic-clac ! Touche un renard pour le prendre en photo."],["shy","Il ne doit pas bouger. Les sauvages, eux, sont trop farouches : c'est la gamelle qui les photographie."]],
@@ -177,7 +177,7 @@ $("sheet").onclick=e=>{if(e.target.id==="sheet"||e.target.closest("[data-close]"
   else if(b.dataset.jeu)buyJeu(b.dataset.jeu);
   else if(b.dataset.crop){const [i,k]=b.dataset.crop.split("|");plantCrop(+i,k)}
   else if(b.dataset.buyp)buyBowlPot(b.dataset.buyp);
-  else if(b.dataset.dbuy)buyDeco(b.dataset.dbuy);
+  else if(b.dataset.dbuy)buyDeco(b.dataset.dbuy,b.dataset.dgl!==undefined);
   else if(b.dataset.dtab==="noel"&&!R.tips.noel){R.tips.noel=1;save();closeSheet();noelHello()}
   else if(b.dataset.dtab)shopSheet(b.dataset.dtab);
   else if(b.dataset.dput)decoStart(b.dataset.dput);

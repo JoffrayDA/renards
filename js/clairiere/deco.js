@@ -228,14 +228,17 @@ const SHOP_P=["tulipes","banc","tableau","lanterne","hamac","plante","coussin","
   SHOP_B=["lampions","carillon","photos","topiaire","fontaine","coffre"];
 const dayN=()=>{const d=new Date();return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(2026,0,1))/864e5)};
 const shopPool=a=>a.filter(k=>!DECO[k].home||houseOpen());
-const shopToday=()=>{const n=dayN(),P=shopPool(SHOP_P),B=shopPool(SHOP_B);return [0,1,2].map(i=>P[(3*n+i)%P.length]).concat(B[n%B.length],shopGland())};
 // et un objet en glands (06/11/2026, tools/glands-sim.py : sans lui, les glands s'entassaient une fois le refuge équipé), pris à l'autre bout de la liste
 // pour ne pas tomber sur ceux du jour en pièces ; prix en glands = un quart du prix en pièces
 const shopGland=()=>{const P=shopPool(SHOP_P);return P[(3*dayN()+Math.floor(P.length/2))%P.length]},glandPrice=k=>Math.round(DECO[k].p/40)*10,inGlands=k=>k===shopGland();
 const soldToday=k=>R.deco.sold.d===dayN()&&R.deco.sold.ks.includes(k);
-function buyDeco(k){const o=DECO[k];if(soldToday(k)||!shopToday().includes(k))return;
-  if(inGlands(k)){const g=glandPrice(k);if(R.glands<g)return;R.glands-=g;renderHud()}else if(o.b){if(bellsN()<o.b)return;addBells(-o.b)}else if(!spendCoins(o.p))return;
-  if(R.deco.sold.d!==dayN())R.deco.sold={d:dayN(),ks:[]};R.deco.sold.ks.push(k);
+/* Catalogue (05/12/2026, Joffray : la boutique du jour, « il y a énormément d'objets », on ne sait pas quoi faire) :
+   tout s'achète à tout moment, rangé par prix, dehors puis maison ; l'objet du jour (shopGland) se paie aussi en glands, une fois par jour. */
+const catalog=()=>shopPool(SHOP_P.concat(SHOP_B)).sort((a,b)=>(!!DECO[a].b-!!DECO[b].b)||((DECO[a].b||DECO[a].p)-(DECO[b].b||DECO[b].p)));
+function buyDeco(k,gl){const o=DECO[k];if(!catalog().includes(k))return;
+  if(gl){if(!inGlands(k)||soldToday(k))return;const g=glandPrice(k);if(R.glands<g)return;R.glands-=g;renderHud();
+    if(R.deco.sold.d!==dayN())R.deco.sold={d:dayN(),ks:[]};R.deco.sold.ks.push(k)}
+  else if(o.b){if(bellsN()<o.b)return;addBells(-o.b)}else if(!spendCoins(o.p))return;
   R.deco.inv[k]=(R.deco.inv[k]||0)+1;bip("buy");save();decoStart(k);toast(`${o.name} : fais-le glisser où tu veux, puis touche Terminé.`)} // on le pose tout de suite
 const untilMidnight=()=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),h=Math.ceil((m-d)/36e5);return h>1?`dans ${h} h`:"dans moins d'une heure"};
 
@@ -245,16 +248,19 @@ let shopTab="jour";
 function shopSheet(tab){if(tab)shopTab=tab;
   const own=Object.keys(DECO).filter(k=>R.deco.inv[k]||allDeco().some(d=>d.k===k)),has=h=>own.some(k=>!!DECO[k].home===h);
   // (05/11/2026, Joffray : « trop de texte ») : une grille d'images ; toucher l'image montre sa description
-  const card=(k,buy)=>{const o=DECO[k],sold=soldToday(k),gl=buy&&inGlands(k),can=gl?R.glands>=glandPrice(k):o.b?bellsN()>=o.b:cafeCoins()>=o.p,n=R.deco.inv[k]||0,on=allDeco().filter(d=>d.k===k).length;
-    return dTile(o.b?" rare":gl?" glands":"",dSvg(k,"all"),o.name,o.desc,buy?(o.home?"Maison":""):[on?`${on} posé${on>1?"s":""}`:"",n?`${n} en réserve`:""].filter(Boolean).join(" · "),
-      buy?`<button class="btn" data-dbuy="${k}" type="button" ${sold||!can?"disabled":""}>${sold?"Acheté":gl?`${acornSVG()} ${glandPrice(k)}`:dPrice(o)}</button>`:n?`<button class="btn" data-dput="${k}" type="button">Poser</button>`:"")};
+  const card=(k,buy)=>{const o=DECO[k],sold=soldToday(k),gl=buy===2,can=gl?R.glands>=glandPrice(k):o.b?bellsN()>=o.b:cafeCoins()>=o.p,n=R.deco.inv[k]||0,on=allDeco().filter(d=>d.k===k).length;
+    const mine=[on?`${on} posé${on>1?"s":""}`:"",n?`${n} en réserve`:""].filter(Boolean).join(" · ");
+    return dTile(o.b?" rare":gl?" glands":"",dSvg(k,"all"),o.name,o.desc,buy?(mine?"Déjà à toi":""):mine,
+      buy?`<button class="btn" data-dbuy="${k}"${gl?" data-dgl":""} type="button" ${gl&&sold||!can?"disabled":""}>${gl&&sold?"Acheté":gl?`${acornSVG()} ${glandPrice(k)}`:dPrice(o)}</button>`:n?`<button class="btn" data-dput="${k}" type="button">Poser</button>`:"")};
+  const cat=home=>catalog().filter(k=>!!DECO[k].home===home).map(k=>card(k,1)).join("");
   const sec=(home,t)=>{const ks=own.filter(k=>!!DECO[k].home===home);if(!ks.length||(home&&!houseOpen()))return "";
     return `<div class="dsec"><h3 class="sec">${t}</h3><button class="btn" data-deco="${home?"home":"out"}" type="button">Décorer</button></div><div class="dgrid">${ks.map(k=>card(k,0)).join("")}</div>`};
-  const body=shopTab==="jour"?`<p class="sub">Nouveaux objets ${untilMidnight()}.</p><div class="dgrid">${shopToday().map(k=>card(k,1)).join("")}</div>`
-    :shopTab==="mes"?(own.length?sec(false,"Clairière")+sec(true,"Maison"):`<p class="sub">Aucun objet pour l'instant. Va voir la boutique du jour !</p>`)+cpHTML()
+  const body=shopTab==="jour"?`<h3 class="sec">L'objet du jour, en glands</h3><p class="sub">Un autre ${untilMidnight()}.</p><div class="dgrid">${card(shopGland(),2)}</div>
+      <h3 class="sec">Pour dehors</h3><div class="dgrid">${cat(false)}</div>${houseOpen()?`<h3 class="sec">Pour la maison</h3><div class="dgrid">${cat(true)}</div>`:""}`
+    :shopTab==="mes"?(own.length?sec(false,"Clairière")+sec(true,"Maison"):`<p class="sub">Aucun objet pour l'instant. Va voir le catalogue !</p>`)+cpHTML()
     :shopTab==="noel"?noelTab():objList();
   openSheet(`<h2>Boutique</h2><div class="wallet"><span>${coinIcon()} ${cafeCoins()}</span><span>${bellSVG} ${bellsN()}</span><span>${acornSVG()} ${R.glands}</span>${atelierOn()?`<span>${sucreSVG} ${sucresN()}</span><span>${pelSVG} ${pelN()}</span>`:""}</div>
-    <div class="tabs">${[["jour","Du jour"],["mes","Mes objets"],["refuge","Refuge"],...(atelierOn()?[["noel","Noël"]]:[])].map(([k,n])=>`<button class="tab${shopTab===k?" on":""}" data-dtab="${k}" type="button">${n}${k==="noel"&&!R.tips.noel?`<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#e0564f;margin-left:5px;vertical-align:middle"></i>`:""}</button>`).join("")}</div>${body}
+    <div class="tabs">${[["jour","Catalogue"],["mes","Mes objets"],["refuge","Refuge"],...(atelierOn()?[["noel","Noël"]]:[])].map(([k,n])=>`<button class="tab${shopTab===k?" on":""}" data-dtab="${k}" type="button">${n}${k==="noel"&&!R.tips.noel?`<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#e0564f;margin-left:5px;vertical-align:middle"></i>`:""}</button>`).join("")}</div>${body}
 `)}
 const dTile=(cls,pic,name,desc,small,btn)=>`<div class="dtile${cls}"><button class="dpic" data-dinfo type="button">${pic}</button><b>${name}</b>${small?`<small>${small}</small>`:""}<p class="ddesc">${desc}</p>${btn}</div>`;
 
