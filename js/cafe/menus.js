@@ -24,7 +24,9 @@ function dailyBonus(){
   // une semaine de 7 coffres, un par jour (06/12/2026, Joffray : « je veux une barre des 7 jours », « un coffre par jour ») ;
   // après la 1re semaine, chaque jour donne le plus gros bonus et la barre recommence au jour 1
   const wk=Math.ceil(S.streak/7),p=(S.streak-1)%7+1;
-  const gainOf=j=>{const n=wk>1?7:j;return {c:10+n*5,b:j===7?10:Math.min(n,5)}};
+  // pièces relevées (06/12/2026, Joffray : « 20 c'est ridiculement bas ») : de 50 à 300, une journée jouée rapporte 150 à 400
+  const DBX_C=[50,75,100,125,150,200,300];
+  const gainOf=j=>{const n=wk>1?7:j;return {c:wk>1&&j<7?200:DBX_C[j-1],b:j===7?10:Math.min(n,5)}};
   // et des clochettes : une par jour d'affilée, cinq au plus, dix le 7e jour (grand coffre)
   const g=gainOf(p);S.coins+=g.c;addBells(g.b);save();renderHud();
   const cells=[1,2,3,4,5,6,7].map(j=>`<div class="dbx-d${j<p?" dbx-past":j===p?" dbx-now":""}${j===7?" dbx-big":""}"><span class="dbx-j">Jour ${j}</span><span class="dbx-ch">${dbxChest(j<p?2:0,j===7)}</span><span class="dbx-r">${j===7?bellSVG+gainOf(7).b:coinSVG+gainOf(j).c}</span></div>`).join("");
