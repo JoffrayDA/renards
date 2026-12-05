@@ -915,3 +915,29 @@ button.home{padding:0;cursor:pointer}
 .skrar.r-commun::before{background:#9bbf8a}.skrar.r-rare::before{background:#6ea8d8}.skrar.r-legend::before{background:linear-gradient(90deg,#f2a541,#e86a8a)}
 .skrar svg{width:15px;height:15px;vertical-align:-3px}
 .skt.flashsel{animation:skpick .35s ease-out}@keyframes skpick{50%{transform:scale(1.06)}}
+/* bonus du jour : une barre de 7 coffres, un par jour (menus.js, dailyBonus) */
+.dbx-top{text-align:center;font-size:15px;color:var(--ink-soft);margin:2px 0 10px}
+.dbx-top b{font-family:var(--display);font-weight:400;font-size:26px;color:#e07a98}
+.dbx-track{position:relative;display:flex;justify-content:space-between;gap:2px;margin:0 0 12px}
+.dbx-track::before,.dbx-track::after{content:"";position:absolute;top:39px;left:7%;height:8px;border-radius:8px}
+.dbx-track::before{right:7%;background:#eadde2}
+.dbx-track::after{width:calc(86% * var(--dbx));background:linear-gradient(90deg,#f6cc4e,#f48aa6)}
+.dbx-d{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dbx-j{font-size:10.5px;color:var(--ink-soft);white-space:nowrap;height:14px;line-height:14px}
+.dbx-now .dbx-j{font-weight:700;color:#fff;background:#f48aa6;border-radius:8px;padding:0 5px}
+.dbx-now{background:#fff0d4;border-radius:14px;box-shadow:0 0 0 2px #f6cc4e;padding:2px 0 3px;margin:-2px 0 -3px}
+.dbx-ch{display:block;width:44px;height:44px;border-radius:50%}
+.dbx-ch svg{width:100%;height:100%;display:block}
+.dbx-big .dbx-ch{width:52px;height:52px;margin-top:-8px}
+.dbx-past .dbx-ch{opacity:.75}
+.dbx-now .dbx-ch{width:50px;height:50px;margin-top:-3px}
+.dbx-now .dbx-ch{background:radial-gradient(circle,#fff3b8 30%,rgba(255,243,184,0) 70%);animation:dbxbob 1.1s ease-in-out infinite}
+.dbx-now.dbx-pop .dbx-ch{animation:dbxpop .5s cubic-bezier(.3,1.6,.5,1)}
+.dbx-r{display:inline-flex;align-items:center;gap:1px;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.dbx-r svg{width:14px;height:14px}
+.dbx-past .dbx-r{opacity:.5}
+.dbx-gain{text-align:center;margin:0 0 10px;animation:up .3s ease-out}
+.dbx-gain .sub{margin:4px 0 0}
+.dbx-rule{text-align:center;font-size:12.5px;margin:0 0 12px}
+@keyframes dbxbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+@keyframes dbxpop{0%{transform:scale(.7)}100%{transform:scale(1)}}

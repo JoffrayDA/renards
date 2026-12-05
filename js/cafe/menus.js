@@ -20,10 +20,37 @@ function welcome(){
 function dailyBonus(){
   const td=todayStr();if(S.lastDay===td)return;
   const y=new Date(Date.now()-864e5),ys=`${y.getFullYear()}-${y.getMonth()+1}-${y.getDate()}`;
-  S.streak=S.lastDay===ys?S.streak+1:1;S.lastDay=td;const b=10+Math.min(S.streak,7)*5;S.coins+=b;
-  // et des clochettes : une par jour d'affilée, cinq au plus (05/12/2026, Joffray : une source pour les joueurs qui ont tout fini)
-  const bl=Math.min(S.streak,5);addBells(bl);save();renderHud();
-  openSheet(`<h2>Bonus du jour</h2>${itRow(icon("chest"),`+${b} pièces · +${bl} clochette${bl>1?"s":""}`,S.streak>1?`${S.streak} jours d'affilée ! Reviens demain pour un bonus plus gros.`:"Reviens demain pour un bonus plus gros.")}`);
+  S.streak=S.lastDay===ys?S.streak+1:1;S.lastDay=td;
+  // une semaine de 7 coffres, un par jour (06/12/2026, Joffray : « je veux une barre des 7 jours », « un coffre par jour ») ;
+  // après la 1re semaine, chaque jour donne le plus gros bonus et la barre recommence (Semaine 2, 3…)
+  const wk=Math.ceil(S.streak/7),p=(S.streak-1)%7+1;
+  const gainOf=j=>{const n=wk>1?7:j;return {c:10+n*5,b:j===7?10:Math.min(n,5)}};
+  // et des clochettes : une par jour d'affilée, cinq au plus, dix le 7e jour (grand coffre)
+  const g=gainOf(p);S.coins+=g.c;addBells(g.b);save();renderHud();
+  const cells=[1,2,3,4,5,6,7].map(j=>`<div class="dbx-d${j<p?" dbx-past":j===p?" dbx-now":""}${j===7?" dbx-big":""}"><span class="dbx-j">Jour ${j}</span><span class="dbx-ch">${dbxChest(j<p?2:0,j===7)}</span><span class="dbx-r">${j===7?bellSVG+gainOf(7).b:coinSVG+gainOf(j).c}</span></div>`).join("");
+  const done=p===7;
+  openSheet(`<h2>Bonus du jour</h2><div class="dbx-top">${wk>1?`Semaine ${wk} · `:""}Jour <b>${p}</b> / 7</div>
+  <div class="dbx-track" style="--dbx:${(p-1)/6}">${cells}</div>
+  <div class="dbx-gain" id="dbx-gain" hidden><div class="egain"><span>${coinSVG}<b>+${g.c}</b></span><span>${bellSVG}<b>+${g.b}</b></span></div>
+  <p class="sub">${done?"Semaine complète, bravo ! Le grand coffre est à toi.":`Reviens demain pour le coffre du jour ${p+1}.`}</p></div>
+  <p class="sub dbx-rule">Un coffre par jour. 7 jours d'affilée = grand coffre. Un jour manqué, et ça repart au jour 1.</p>
+  <button class="btn big wide" id="dbx-open" type="button">Ouvrir le coffre</button>`,1);
+  $("dbx-open").onclick=e=>{const btn=e.currentTarget;
+    if(btn.dataset.done){closeSheet();return}
+    const now=$("sheet-in").querySelector(".dbx-now");now.querySelector(".dbx-ch").innerHTML=dbxChest(1,p===7);now.classList.add("dbx-pop");
+    $("dbx-gain").hidden=false;$("sheet-in").querySelector(".dbx-rule").hidden=true;btn.textContent="Merci !";btn.dataset.done=1;if(window.MUSIC&&MUSIC.sfx)MUSIC.sfx("good")};
+}
+// coffre du bonus du jour : st 0 fermé, 1 ouvert et plein (celui du jour), 2 déjà ouvert ; big = le grand coffre doré du 7e jour
+function dbxChest(st,big){
+  const K=`stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
+  const w1=big?"#f6cc4e":"#e0a868",w2=big?"#e0a52e":"#c8946a",bd=big?"#f48aa6":"#9b6f58",lk=big?"#fff6cf":"#f2c75c";
+  const body=`<path d="M6 25 H42 V40 Q42 43 39 43 H9 Q6 43 6 40Z" fill="${w2}" ${K}/><path d="M14 25 V43 M34 25 V43" fill="none" stroke="${bd}" stroke-width="3.4"/><path d="M6 25 H42 V40 Q42 43 39 43 H9 Q6 43 6 40Z" fill="none" ${K}/>`;
+  if(st===0)return `<svg viewBox="0 0 48 48" aria-hidden="true">${body}<path d="M6 26 V20 Q6 9 24 9 Q42 9 42 20 V26Z" fill="${w1}" ${K}/><path d="M14 10.6 V26 M34 10.6 V26" fill="none" stroke="${bd}" stroke-width="3.4"/><path d="M6 26 V20 Q6 9 24 9 Q42 9 42 20 V26Z" fill="none" ${K}/><path d="M11 16 Q13 12.4 18 11.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/><rect x="20" y="21" width="8" height="10" rx="2.4" fill="${lk}" ${K}/>${big?`<path d="M24 28.4 l-2.2 -2.2 a1.3 1.3 0 0 1 2.2 -1.5 a1.3 1.3 0 0 1 2.2 1.5Z" fill="#f48aa6"/>`:`<circle cx="24" cy="25.4" r="1.3" fill="${INK}"/>`}</svg>`;
+  const lid=`<path d="M7 25 L9.6 8 Q24 4.4 38.4 8 L41 25Z" fill="${w2}" ${K}/><path d="M10 25 L12 11 Q24 8.4 36 11 L38 25Z" fill="#7a5446" opacity=".55"/>`;
+  const fill=st===1?`<circle cx="17" cy="24" r="4.4" fill="#f7d77a" ${K} stroke-width="1.6"/><circle cx="31" cy="24" r="4.4" fill="#f7d77a" ${K} stroke-width="1.6"/><circle cx="24" cy="21.6" r="4.8" fill="#f7d77a" ${K} stroke-width="1.6"/>${big?`<path d="M24 19 l-2 -2 a1.2 1.2 0 0 1 2 -1.4 a1.2 1.2 0 0 1 2 1.4Z" fill="#f48aa6"/>`:""}`:"";
+  const spark=st===1?`<g fill="#fff6cf" ${K} stroke-width="1.4"><path d="M6 8 l1.4 3 3 1.4 -3 1.4 -1.4 3 -1.4 -3 -3 -1.4 3 -1.4Z"/><path d="M42 4 l1.1 2.4 2.4 1.1 -2.4 1.1 -1.1 2.4 -1.1 -2.4 -2.4 -1.1 2.4 -1.1Z"/></g>`:"";
+  const chk=st===2?`<circle cx="38" cy="38" r="7" fill="#8fd17a" ${K}/><path d="M34.6 38.2 l2.4 2.4 4.4 -4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`:"";
+  return `<svg viewBox="0 0 48 48" aria-hidden="true">${lid}<path d="M6 25 H42 V29 H6Z" fill="#5b3f36"/>${fill}${body}<rect x="20" y="27" width="8" height="6" rx="2" fill="${lk}" ${K}/>${spark}${chk}</svg>`;
 }
 function daySheet(d){
   if(!dayOpen(d)){toast(d>S.day?"Réussis la journée précédente pour ouvrir celle-ci.":"La porte de la saison est encore fermée.");return}
