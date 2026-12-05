@@ -33,7 +33,9 @@ service cloud.firestore {
         && request.resource.data.sec <= 3600
         && request.resource.data.score >= 0
         && request.resource.data.score <= request.resource.data.sec * 30 + 300
-        && (resource == null || request.resource.data.score > resource.data.score);
+        && (resource == null || request.resource.data.score > resource.data.score
+            || (request.resource.data.score == resource.data.score
+                && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sk'])));
     }
     match /rush_italie/{uid} {
       allow read: if true;
@@ -52,7 +54,7 @@ service cloud.firestore {
 ```
 
 - Chacun n'écrit que sa propre fiche, jamais celle d'un autre, et ne peut pas l'effacer.
-- Un score ne peut que monter.
+- Un score ne peut que monter. Seule exception : changer son skin (`sk`) sans toucher au reste (`rushSkSync`, à l'ouverture du classement, 05/12/2026).
 - Plafond : 30 points par seconde tenue (le bot parfait, plus rapide qu'un humain, fait environ 23 par seconde : `python tools/balance-bot.py --rush`).
 
 ## Tricheurs

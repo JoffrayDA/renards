@@ -85,9 +85,15 @@ async function rushSubmit(w,score,sec){
   const T=await pushToken(),f={name:{stringValue:rushName()},score:{integerValue:String(score)},sec:{integerValue:String(sec)},t:{integerValue:String(Date.now())}};
   // le skin porté (js/skins.js) s'affiche à côté du nom ; si les règles en ligne ne connaissent pas encore « sk », on renvoie sans
   const send=g=>fetch(`${rushDocs()}/rush_${w}/${T.uid}?`+Object.keys(g).map(k=>"updateMask.fieldPaths="+k).join("&"),{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+T.it},body:JSON.stringify({fields:g})});
-  const sk=typeof skinSt==="function"?skinSt():null,on=sk&&sk.on&&sk.own[sk.on]?sk.on:"";
+  const on=rushSk();
   let r=await send({...f,sk:{stringValue:on}});if(!r.ok)r=await send(f);
   if(!r.ok)throw new Error("refusé");return true}
+// le skin porté en ce moment ("" sans skin)
+function rushSk(){const sk=typeof skinSt==="function"?skinSt():null;return sk&&sk.on&&sk.own[sk.on]?sk.on:""}
+// 05/12/2026 : le skin ne partait qu'avec un nouveau record ; un record d'avant les skins n'en montrait jamais.
+// On met à jour le seul champ « sk » quand le skin porté a changé (règle rushOk : score inchangé, seul « sk » bouge)
+async function rushSkSync(w){const T=await pushToken(),on=rushSk();
+  return fetch(`${rushDocs()}/rush_${w}/${T.uid}?updateMask.fieldPaths=sk&currentDocument.exists=true`,{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+T.it},body:JSON.stringify({fields:{sk:{stringValue:on}}})})}
 async function rushTop(w,n){
   const T=await pushToken();
   const r=await fetch(`${rushDocs()}:runQuery`,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+T.it},
@@ -105,7 +111,9 @@ async function rushBoard(box,best,n){
   try{
     if(!PUSH.key||navigator.onLine===false)throw new Error("hors ligne");
     const {uid,rows}=await rushTop(w,n),mine=rows.findIndex(r=>r.uid===uid);
-    let me="";if(best&&mine<0){const k=await rushRank(w,best);me=`<div class="rk me sep"><i>${k}</i><span>${rushEsc(rushName())}</span><b>${best}</b></div>`}
+    // ta ligne montre tout de suite le skin que tu portes, et la fiche en ligne suit
+    if(mine>=0&&rows[mine].sk!==rushSk()){rows[mine].sk=rushSk();rushSkSync(w).catch(()=>{})}
+    let me="";if(best&&mine<0){const k=await rushRank(w,best),ms=rushSk();if(ms)rushSkSync(w).catch(()=>{});me=`<div class="rk me sep"><i>${k}</i><span>${ms&&typeof skinOf==="function"&&skinOf(ms)?`<em class="rksk">${foxArt(skinOf(ms).f(),{portrait:1,expr:"joy"})}</em>`:""}${rushEsc(rushName())}</span><b>${best}</b></div>`}
     if(!box.isConnected)return;
     box.innerHTML=rows.length?rows.map((r,i)=>`<div class="rk${r.uid===uid?" me":""}${i<3?" p"+(i+1):""}"><i>${i+1}</i><span>${r.sk&&typeof skinOf==="function"&&skinOf(r.sk)?`<em class="rksk">${foxArt(skinOf(r.sk).f(),{portrait:1,expr:"joy"})}</em>`:""}${rushEsc(r.name)}</span><b>${r.score}</b><small>${rushTime(r.sec)}</small></div>`).join("")+me
       :`<p class="sub" style="text-align:center">Personne n'a encore de score ici. Sois le premier renard du classement !</p>`;
