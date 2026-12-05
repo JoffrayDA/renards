@@ -7,9 +7,11 @@
    - Les skins sont en vitrine de la semaine (1 légendaire, 2 rares, 3 communs, les mêmes pour tous, changent le lundi) ;
      ceux qu'on a achetés restent toujours dans « Mes skins ».
    Chaque jeu branche son porte-monnaie et son rafraîchissement par trSetup({...}). */
-// trTry : ce qu'on essaie ; t = "m" un élément du look (avec k), "p" une pièce, "s" un skin
-let trTab="corps",trTry=null;
-const TR_TABS=[["corps","Corps"],["visage","Visage"],["tenue","Tenue"],["objet","Objets"],["pieces","Pièces"],["skins","Skins"]];
+// trTry : ce qu'on essaie ; t = "m" un élément du look (avec k), "p" une pièce, "s" un skin, "b" une tenue du compagnon
+// (tout achat passe par l'aperçu : toucher la vignette, puis le prix ; 05/12/2026, Joffray avait perdu 150 clochettes sans le vouloir)
+let trTab="une",trTry=null;
+// « À la une » d'abord (skins et nouveautés de la semaine, Joffray : « mettre en avant ») ; « Compagnon » seulement au Café (TR.buddyFox)
+const trTabs=()=>[["une","À la une"],["skins","Skins"],["pieces","Pièces"],["corps","Corps"],["visage","Visage"],["tenue","Tenue"],["objet","Objets"],...(TR.buddyFox?[["compagnon","Compagnon"]]:[])];
 let TR={coins:()=>0,spend:()=>false,coin:()=>"",refresh:()=>{},hasAcc:()=>false,onAcc:()=>{},extra:()=>""};
 function trSetup(o){TR={...TR,...o}}
 const trHas=(k,id)=>meOwn(k,id)||(k==="a"&&!!TR.hasAcc(id));
@@ -23,6 +25,11 @@ function trWeekSkins(){
   let x=(trWeek()*2654435761)>>>0;const rnd=()=>(x=(Math.imul(x,1103515245)+12345)>>>0)/4294967296;
   const pick=(r,n)=>{const l=SKINS.filter(k=>k.rar===r&&skinSale(k));for(let i=l.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l.slice(0,n)};
   return [...pick("legend",1),...pick("rare",2),...pick("commun",3)]}
+// les nouveautés de la semaine : 6 éléments du look payants, pris dans des rubriques différentes, les mêmes pour tous
+function trWeekItems(){let x=(trWeek()*40503+17)>>>0;const rnd=()=>(x=(Math.imul(x,1103515245)+12345)>>>0)/4294967296,out=[];
+  const ks=["a","k","v","p","ys","m","q","n"];for(let i=ks.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}
+  for(const k of ks){const l=(ME_LIST[k]||[]).filter(it=>!it.cp&&(it.p||it.b));if(l.length)out.push([k,l[Math.floor(rnd()*l.length)]]);if(out.length>=6)break}
+  return out}
 function trWeekLeft(){const n=7-((new Date().getDay()+6)%7);return n<=1?"demain":`dans ${n} jours`}
 
 // l'aperçu : ce qu'on essaie, sinon ce qu'on porte
@@ -30,12 +37,15 @@ function trPreview(){const R0=FOX.roussette;
   if(trTry&&trTry.t==="s")return foxArt(skinOf(trTry.id).f(),{pose:"happy"});
   if(trTry&&trTry.t==="p"){const p=pieceOf(trTry.id);return foxArt({...R0,more:[p.acc,...(p.more||[])]},{pose:"happy",noskin:1})}
   if(trTry&&trTry.t==="m")return foxArt({...R0,...meLook(R0,{[trTry.k]:trTry.id})},{pose:"happy",plain:1});
+  if(trTry&&trTry.t==="b"){const t=BUDDY_TEN.find(x=>x.id===trTry.id);return foxArt({...TR.buddyFox(),acc:t.id},{pose:"happy"})}
   return foxArt(R0,{pose:"happy"})}
 function trInfo(){const st=skinSt(),bl=bellsN(),cancel=`<button class="btn ghost" data-trcancel type="button">Annuler</button>`;
   if(trTry&&trTry.t==="m"){const it=trItem(trTry.k,trTry.id);
     return {n:it.name,s:it.cp?`Se gagne en trouvant ${it.cp} coins préférés à la Clairière.`:"Essai",a:(it.cp?"":`<button class="btn gold" data-trbuy type="button" ${trCan(it)?"":"disabled"}>${trPrice(it)}</button>`)+cancel}}
   if(trTry&&trTry.t==="p"){const p=pieceOf(trTry.id);
     return {n:p.name,s:p.ev?"Se gagne pendant un événement.":"Pièce · par-dessus ton look",a:(p.ev?"":`<button class="btn gold" data-trpbuy type="button" ${bl>=p.p?"":"disabled"}>${bellSVG}${p.p}</button>`)+cancel}}
+  if(trTry&&trTry.t==="b"){const t=BUDDY_TEN.find(x=>x.id===trTry.id),bf=TR.buddyFox();
+    return {n:t.name,s:`Pour ${bf.name}, pendant le service`,a:`<button class="btn gold" data-trbdbuy type="button" ${bl>=t.p?"":"disabled"}>${bellSVG}${t.p}</button>`+cancel}}
   if(trTry&&trTry.t==="s"){const k=skinOf(trTry.id);
     return {n:skinName(k),s:!skinSale(k)?`En vente à partir du ${skinDate(k)}.`:`Skin ${SKIN_RN[k.rar].toLowerCase()} · tu deviens ce renard`,a:(skinSale(k)?`<button class="btn gold" data-trsbuy type="button" ${bl>=SKIN_PX[k.rar]?"":"disabled"}>${bellSVG}${SKIN_PX[k.rar]}</button>`:"")+cancel}}
   const k=st.on&&st.own[st.on]?skinOf(st.on):null;
@@ -64,14 +74,19 @@ function trBody(){const m=meB(),st=skinSt(),R0=FOX.roussette,look=over=>({...R0,
     objet:()=>sec("Dans la patte")+(m.p&&ACCOL[m.p]?pal("pc"):"")+grid("p",0," held"),
     pieces:()=>sec("Pièces","par-dessus ton look, en clochettes")+`<div class="trgrid">${PIECES.map(p=>{const own=st.pc[p.id],on=own&&st.pw[p.id];
       return trTile(foxArt({...R0,more:[p.acc,...(p.more||[])]},{pose:"sit",noskin:1}),p.name,on?"Portée":own?"À toi":p.ev?"Événement":bellSVG+p.p,`${on?" on":""}${own?" own":""}${sel("p",p.id)}`,`data-trpc="${p.id}"`)}).join("")}</div>`,
+    une:()=>sec("Skins de la semaine",`nouveaux ${trWeekLeft()}`)+`<div class="trgrid">${trWeekSkins().map(skinT).join("")}</div>`
+      +sec("Nouveautés de la semaine","pour ton look")+`<div class="trgrid">${trWeekItems().map(([k,it])=>{const own=trHas(k,it.id),on=(m[k]??"")===it.id,face=["a","v","ys","n"].includes(k);
+        return trTile(face?foxArt(look({[k]:it.id}),{expr:"open",portrait:1,plain:1}):foxArt(look({[k]:it.id}),{pose:"sit",plain:1}),it.name,on?"Porté":own?"À toi":trPrice(it),`${on?" on":""}${own?" own":""}${sel("m",it.id,k)}`,`data-trm="${k}|${it.id}"`)}).join("")}</div>`,
+    compagnon:()=>{const bf=TR.buddyFox();return sec("Ton compagnon",`${bf.name}, assis à côté de toi pendant le service`)+`<div class="trgrid">${BUDDY_TEN.map(t=>{const own=st.bo[t.id],on=own&&st.bw===t.id;
+      return trTile(foxArt({...bf,acc:t.id},{pose:"sit"}),t.name,on?"Portée":own?"À lui":bellSVG+t.p,`${on?" on":""}${own?" own":""}${sel("b",t.id)}`,`data-trbd="${t.id}"`)}).join("")}</div>`},
     skins:()=>{const mine=SKINS.filter(k=>st.own[k.id]),wk=trWeekSkins();
       return (mine.length?sec("Mes skins","touche pour le porter ou l'enlever")+`<div class="trgrid">${mine.map(skinT).join("")}</div>`:"")
-        +sec("Cette semaine",`nouveaux skins ${trWeekLeft()}`)+`<div class="trgrid">${wk.map(skinT).join("")}</div>`}};
+        +sec("En vente cette semaine",`nouveaux ${trWeekLeft()}`)+`<div class="trgrid">${wk.map(skinT).join("")}</div>`}};
   return B[trTab]()}
-function trHTML(){if(!TR_TABS.some(([k])=>k===trTab))trTab="corps";const I=trInfo();
+function trHTML(){const T=trTabs();if(!T.some(([k])=>k===trTab))trTab="une";const I=trInfo();
   return `<div class="trpv"><div class="trrow"><div class="trbig">${trPreview()}</div><div class="trinfo"><b>${I.n}</b><small>${I.s}</small><div class="tract">${I.a}</div></div></div>
     ${TR.wallet===false?"":`<div class="trwal"><span>${TR.coin()}${TR.coins()}</span><span>${bellSVG}${bellsN()}</span></div>`}
-    <div class="trtabs">${TR_TABS.map(([k,n])=>`<button class="trtab${trTab===k?" on":""}" data-trtab="${k}" type="button">${n}</button>`).join("")}</div></div>
+    <div class="trtabs">${T.map(([k,n])=>`<button class="trtab${trTab===k?" on":""}" data-trtab="${k}" type="button">${n}</button>`).join("")}</div></div>
   <div class="trbody">${trBody()}</div>`}
 
 // les touchers (un seul écouteur pour les deux jeux, sur des data-tr… que rien d'autre n'utilise)
@@ -94,6 +109,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   else if(d.trpbuy!==undefined){if(!trTry||trTry.t!=="p")return;const p=pieceOf(trTry.id);if(p.ev||bellsN()<p.p)return;addBells(-p.p);st.pc[p.id]=1;pcWear(st,p.id);st.on="";skinPut(st);trTry=null;trSnd("buy");toast(`${p.name} : à toi !`)}
   else if(d.trsk){const id=d.trsk;if(st.own[id]){st.on=st.on===id?"":id;skinPut(st);trTry=null;trSnd("pop")}else{trTry={t:"s",id};trSnd("tap")}}
   else if(d.trsbuy!==undefined){if(!trTry||trTry.t!=="s")return;const k=skinOf(trTry.id),px=SKIN_PX[k.rar];if(!skinSale(k)||bellsN()<px)return;addBells(-px);st.own[k.id]=1;st.on=k.id;skinPut(st);trTry=null;trSnd("buy");toast(`${skinName(k)} : à toi ! Tu le portes.`)}
+  else if(d.trbd){const id=d.trbd;if(st.bo[id]){st.bw=st.bw===id?"":id;skinPut(st);trTry=null;trSnd("pop")}else{trTry={t:"b",id};trSnd("tap")}}
+  else if(d.trbdbuy!==undefined){if(!trTry||trTry.t!=="b")return;const t=BUDDY_TEN.find(x=>x.id===trTry.id);if(bellsN()<t.p)return;addBells(-t.p);st.bo[t.id]=1;st.bw=t.id;skinPut(st);trTry=null;trSnd("buy");toast(`${t.name} : ${TR.buddyFox().name} la porte !`)}
   else if(d.trskoff!==undefined){st.on="";skinPut(st);trSnd("pop")}
   else return;
   TR.refresh()});

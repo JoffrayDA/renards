@@ -106,15 +106,10 @@ function styleHTML(){
 }
 // onglet « Ton renard » (05/12/2026, js/tonrenard.js) : look, pièces et skins, puis les tenues du compagnon
 trSetup({coins:()=>S.coins,spend:n=>{if(S.coins<n)return false;S.coins-=n;save();return true},coin:()=>coinSVG,wallet:false,
-  hasAcc:id=>!!S.own["st-acc-"+id],onAcc:id=>{S.style=S.style||{};S.style.acc=id;save()},
+  hasAcc:id=>!!S.own["st-acc-"+id],buddyFox:()=>FOX[buddy()],onAcc:id=>{S.style=S.style||{};S.style.acc=id;save()},
   refresh:()=>{shop.y=$("sheet-in").scrollTop;renderHud();renderDecor();if(MAPL&&!$("map").hidden)renderMap();shop()}});
-function skinsHTML(){
-  const st=skinSt(),bl=bellsN(),bf=FOX[buddy()];
-  // les tenues du compagnon : le bouton d'achat ou de port est sur la vignette (plus besoin de remonter)
-  const bd=BUDDY_TEN.map(t=>{const own=st.bo[t.id],on=own&&st.bw===t.id;
-    return `<div class="trt bdt${on?" on":""}${own?" own":""}"><span class="trpic">${foxArt({...bf,acc:t.id},{pose:"sit"})}</span><span class="trn">${t.name}</span>${own?`<button class="btn${on?" ghost":""} mini" data-bdwear="${t.id}" type="button">${on?"Enlever":"Mettre"}</button>`:`<button class="btn gold mini" data-bdbuy="${t.id}" type="button" ${bl>=t.p?"":"disabled"}>${bellSVG}${t.p}</button>`}</div>`}).join("");
-  return trHTML()+`<h3 class="trsec" style="margin-top:22px">Ton compagnon<small>${bf.name}, assis à côté pendant le service</small></h3><div class="trgrid">${bd}</div>`;
-}
+// le compagnon a son onglet dans « Ton renard » (05/12/2026, Joffray : il revenait en bas de chaque onglet)
+function skinsHTML(){return trHTML()}
 function shop(){
   let list;
   if(shopTab==="boost"||shopTab==="hw"&&!HW)shopTab="style";
