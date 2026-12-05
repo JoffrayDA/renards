@@ -1,0 +1,39 @@
+/* « Ton renard » (js/tonrenard.js) : partagé par le Café et la Clairière. Aperçu collé en haut avec le bouton d'achat. */
+.trpv{position:sticky;top:var(--trtop,-18px);z-index:4;background:var(--card);margin:0 -6px 6px;padding:8px 6px 8px;border-bottom:2.5px solid var(--line);box-shadow:0 8px 12px -10px #5b425055}
+.trrow{display:flex;align-items:center;gap:10px;min-height:104px}
+.trbig{width:104px;flex:none}.trbig svg{display:block;width:100%;overflow:visible}
+.trinfo{flex:1;min-width:0}.trinfo b{display:block;font-family:var(--display);font-weight:400;font-size:17px;line-height:1.2}
+.trinfo small{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px}
+.tract{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.tract:empty{display:none}
+.tract .btn{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;font-size:14px;margin:0}.tract .btn svg{width:18px;height:18px}
+.trwal{display:flex;gap:8px;justify-content:flex-end;margin:4px 0 6px}
+.trwal span{display:flex;align-items:center;gap:4px;background:var(--card-2);border-radius:999px;padding:2px 10px 2px 4px;font-weight:900;font-size:14px}.trwal svg{width:20px;height:20px}
+.trtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:4px}.trtabs::-webkit-scrollbar{display:none}
+.trtab{flex:1 0 auto;font:inherit;font-weight:800;font-size:12.5px;padding:6px 7px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.trtab.on{background:var(--coral);border-color:var(--ink);color:#fff}
+.trsec{margin:14px 0 6px;font-size:15px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.trsec small{font-size:12px;font-weight:700;color:var(--ink-soft)}
+.trgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.trt{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:6px 4px 7px;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+.trt .trpic{display:block;width:100%;aspect-ratio:1}.trt .trpic svg{display:block;width:100%;height:100%;overflow:visible}
+.trgrid.held .trpic svg{transform:translateX(-9%) scale(.9)}
+.trt .trn{font-size:12px;font-weight:800;line-height:1.15;text-align:center}
+.trt .trl{font-size:11.5px;font-weight:800;display:flex;align-items:center;gap:2px;color:var(--ink-soft)}.trt .trl svg{width:14px;height:14px}
+.trt.own .trl{color:#5a9a4a}.trt.on{border-color:var(--ink);background:#eef7e8}.trt.on .trl{color:#3d7f33}
+.trt.sel{border-color:var(--coral);box-shadow:0 0 0 3px #f59a8b66;background:#fff4ef}
+.trt .btn.mini{margin-top:4px;padding:4px 10px;font-size:12px;display:inline-flex;align-items:center;gap:3px}.trt .btn.mini svg{width:14px;height:14px}
+.bdt{cursor:default}
+.trrar{position:absolute;top:4px;left:4px;z-index:1;font-size:9px;font-weight:900;padding:1px 6px;border-radius:8px;color:#fff;text-transform:uppercase;letter-spacing:.03em}
+.trrar.r-commun{background:#9bbf8a}.trrar.r-rare{background:#6ea8d8}.trrar.r-legend{background:linear-gradient(90deg,#f2a541,#e86a8a)}
+.trt.r-legend{background:linear-gradient(#fff6e2,#fff)}
+.trdots{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.trdot{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.trdot i{display:block;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.trdots.pal .trdot i{width:30px;height:30px}
+.trdot.on i{outline:3px solid var(--coral);outline-offset:2px}.trdot.sel i{outline:3px dashed var(--coral);outline-offset:2px}
+.trdot.orig i{background:repeating-linear-gradient(45deg,#fff 0 4px,#eadfd6 4px 8px)}
+.trdot small{font-size:10.5px;font-weight:800;display:flex;align-items:center;gap:2px;color:var(--ink-soft)}.trdot small svg{width:12px;height:12px}
+.trslide{display:flex;align-items:center;gap:10px;margin:6px 0;background:var(--card-2);border-radius:14px;padding:8px 12px}
+.trslide span{width:72px;font-weight:800;font-size:13.5px}
+.trslide input{flex:1;accent-color:var(--coral);height:28px}
+.trslide .btn{flex:1;font-size:12.5px;padding:6px 10px;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:4px}.trslide .btn svg{width:14px;height:14px}
+.trreset{background:none;border:2px solid var(--ink);border-radius:50%;width:28px;height:28px;font:inherit;font-weight:900;cursor:pointer;color:var(--ink);padding:0}

@@ -70,7 +70,7 @@ $("sheet").addEventListener("click",e=>{
   if(e.target.id==="sheet"&&!$("sheet").dataset.lock){closeUser();return}
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.close!==undefined){closeUser();return}
-  if(b.dataset.tab){shopTab=b.dataset.tab;styleTry={};skinTry=null;shop();return}
+  if(b.dataset.tab){shopTab=b.dataset.tab;styleTry={};trTry=null;shop();return}
   if(b.dataset.uside){upSide=b.dataset.uside;shop();return}
   if(b.dataset.nside){nupSide=b.dataset.nside;noelShop();return}
   if(b.dataset.push){S.pushAsk=1;save();const box=b.closest(".pask");
@@ -85,15 +85,10 @@ $("sheet").addEventListener("click",e=>{
   if(b.dataset.nbuy){noelBuy(b.dataset.nbuy);return}
   if(b.dataset.buy){const id=b.dataset.buy,u=ALLUP.find(x=>x.id===id),n=lv(id),nx=u.lv[n];if(!nx||S.coins<upPrice(nx)||upLocked(nx))return;S.coins-=upPrice(nx);OWN()[id]=n+1;fillQuests();save();renderDecor();renderHud();renderKitchen();bip("buy");toast(n?`${u.name} : niveau ${n+1} !`:`${u.name} : acheté !`);shop.y=$("sheet-in").scrollTop;if(id==="serveur"){serveurTalk();return}shop();return} // le compagnon explique ce qu'il fait (tuto.js)
   // onglet Skins (menus.js, js/skins.js)
-  if(b.dataset.sktry||b.dataset.pctry||b.dataset.bdtry){skinTry=b.dataset.sktry?{t:"s",id:b.dataset.sktry}:b.dataset.pctry?{t:"p",id:b.dataset.pctry}:{t:"b",id:b.dataset.bdtry};bip("tap");shop.y=$("sheet-in").scrollTop;shop();return}
-  if(b.dataset.bdbuy||b.dataset.bdwear||b.dataset.skbuy||b.dataset.pcbuy||b.dataset.skon||b.dataset.skoff!==undefined||b.dataset.pcwear||b.dataset.skme!==undefined){const st=skinSt();
+  // (le look, les pièces et les skins passent par js/tonrenard.js)
+  if(b.dataset.bdbuy||b.dataset.bdwear){const st=skinSt();
     if(b.dataset.bdbuy){const t=BUDDY_TEN.find(x=>x.id===b.dataset.bdbuy);if(bellsN()<t.p)return;addBells(-t.p);st.bo[t.id]=1;st.bw=t.id;bip("buy");toast(`${t.name} : ${FOX[buddy()].name} la porte !`)}
     else if(b.dataset.bdwear){const id=b.dataset.bdwear;st.bw=st.bw===id?"":id;bip("pop")}
-    else if(b.dataset.skbuy){const k=skinOf(b.dataset.skbuy),px=SKIN_PX[k.rar];if(!skinSale(k)||bellsN()<px)return;addBells(-px);st.own[k.id]=1;st.on=k.id;bip("buy");toast(`${skinName(k)} : à toi ! Tu le portes.`)}
-    else if(b.dataset.pcbuy){const p=pieceOf(b.dataset.pcbuy);if(p.ev||bellsN()<p.p)return;addBells(-p.p);st.pc[p.id]=1;pcWear(st,p.id);st.on="";bip("buy");toast(`${p.name} : à toi !`)}
-    else if(b.dataset.skon){st.on=b.dataset.skon;bip("pop")}
-    else if(b.dataset.pcwear){const id=b.dataset.pcwear;if(st.pw[id])delete st.pw[id];else{pcWear(st,id);st.on=""}bip("pop")}
-    else{st.on="";if(b.dataset.skme!==undefined)skinTry=null;bip("pop")}
     skinPut(st);renderHud();renderDecor();if(MAPL&&!$("map").hidden)renderMap();shop.y=$("sheet-in").scrollTop;shop();return}
   // thèmes de café (data.js) : essayer, acheter en clochettes, choisir
   if(b.dataset.thtry){const id=b.dataset.thtry;bip("tap");S.style=S.style||{};

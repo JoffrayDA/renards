@@ -104,38 +104,16 @@ function styleHTML(){
     return `<div class="stl"><div class="stlh"><b>${STYLE[k].name}</b><span>${tr.name}</span></div><div class="sws">${items.map(it=>`<button class="sw${it.id===cur.id?" on":""}${it.id===tr.id&&it.id!==cur.id?" try":""}${own(it)?"":" lock"}" data-stry="${k}:${it.id}" type="button" aria-label="${it.name}">${styleSw(k,it)}${it.id===cur.id?`<i class="ok"></i>`:own(it)?"":`<i class="lk"></i>`}</button>`).join("")}</div>
       ${tr.id!==cur.id&&!trOwn?`<div class="stbuy"><span>Essai : <b>${tr.name}</b></span><button class="btn" data-sbuy="${k}:${tr.id}" type="button" ${S.coins>=tr.c?"":"disabled"}>${coinSVG}${tr.c}</button></div>`:""}</div>`}).join("");
 }
-// onglet Skins (04/12/2026, maquette tools/skins.html) : un aperçu de toi en haut (toucher essaie), skins complets, puis pièces
-// skinTry : ce qu on essaie (t = "s" pour un skin, "p" pour une pièce, et son id)
-let skinTry=null;
+// onglet « Ton renard » (05/12/2026, js/tonrenard.js) : look, pièces et skins, puis les tenues du compagnon
+trSetup({coins:()=>S.coins,spend:n=>{if(S.coins<n)return false;S.coins-=n;save();return true},coin:()=>coinSVG,wallet:false,
+  hasAcc:id=>!!S.own["st-acc-"+id],onAcc:id=>{S.style=S.style||{};S.style.acc=id;save()},
+  refresh:()=>{shop.y=$("sheet-in").scrollTop;renderHud();renderDecor();if(MAPL&&!$("map").hidden)renderMap();shop()}});
 function skinsHTML(){
-  const st=skinSt(),bl=bellsN(),me=FOX.roussette;
-  const tile=(inner,cls,attr)=>`<button class="skt${cls}" ${attr} type="button">${inner}</button>`;
-  // l'aperçu : ce qu'on essaie, sinon ce qu'on porte
-  let pf,nm,sub,act="";
-  if(skinTry&&skinTry.t==="s"){const k=skinOf(skinTry.id);pf=k.f();nm=skinName(k);const own=st.own[k.id];
-    if(own){sub=st.on===k.id?"Tu le portes.":"Il est à toi.";act=st.on===k.id?`<button class="btn ghost" data-skoff type="button">Retirer</button>`:`<button class="btn" data-skon="${k.id}" type="button">Porter</button>`}
-    else if(!skinSale(k)){sub=`En vente à partir du ${skinDate(k)}.`}
-    else{sub=`Skin ${SKIN_RN[k.rar].toLowerCase()} : tu deviens ce renard, partout.`;act=`<button class="btn gold" data-skbuy="${k.id}" type="button" ${bl>=SKIN_PX[k.rar]?"":"disabled"}>${bellSVG}${SKIN_PX[k.rar]}</button>`}}
-  else if(skinTry&&skinTry.t==="p"){const p=pieceOf(skinTry.id);pf={...me,more:[...(me.more||[]),p.acc,...(p.more||[])]};nm=p.name;const own=st.pc[p.id];
-    if(own){const on=st.pw[p.id];sub=on?"Tu la portes.":"Elle est à toi.";act=`<button class="btn${on?" ghost":""}" data-pcwear="${p.id}" type="button">${on?"Enlever":"Mettre"}</button>`}
-    else if(p.ev){sub="Se gagne pendant l'événement de Ragnar (24 janvier)."}
-    else{sub="Se pose sur ton propre renard.";act=`<button class="btn gold" data-pcbuy="${p.id}" type="button" ${bl>=p.p?"":"disabled"}>${bellSVG}${p.p}</button>`}}
-  else if(skinTry&&skinTry.t==="b"){const t=BUDDY_TEN.find(x=>x.id===skinTry.id),bf=FOX[buddy()];pf={...bf,acc:t.id};nm=`${bf.name} : ${t.name}`;const own=st.bo[t.id];
-    if(own){const on=st.bw===t.id;sub=on?"Il la porte pendant le service.":"Elle est à lui.";act=`<button class="btn${on?" ghost":""}" data-bdwear="${t.id}" type="button">${on?"Enlever":"Mettre"}</button>`}
-    else{sub="Pour ton compagnon, pendant le service.";act=`<button class="btn gold" data-bdbuy="${t.id}" type="button" ${bl>=t.p?"":"disabled"}>${bellSVG}${t.p}</button>`}}
-  else{const k=st.on&&st.own[st.on]?skinOf(st.on):null;pf=me;nm=k?skinName(k):ME();sub=k?"Ton skin du moment.":"Ton look de « C'est toi »."}
-  if(skinTry&&skinTry.t!=="b"||!skinTry&&st.on)act+=`<button class="btn ghost" data-skme type="button">Mon renard</button>`;
-  const pvSvg=skinTry&&skinTry.t==="b"?foxArt(pf,{pose:"happy"}):skinTry&&skinTry.t==="p"?foxArt({...pf,id:"roussette"},{pose:"happy",noskin:1}):skinTry&&skinTry.t==="s"?foxArt(pf,{pose:"happy"}):foxArt(me,{pose:"happy"});
-  const pv=`<div class="skpv"><div class="skbig">${pvSvg}</div><div><b>${nm}</b><small>${sub}</small><div class="skact">${act}</div></div></div>`;
-  // rangés par rareté, une ligne de titre par rareté (05/12/2026, Joffray : « tous mélangés »)
-  const skin1=k=>{const own=st.own[k.id],on=st.on===k.id&&own,sel=skinTry&&skinTry.t==="s"&&skinTry.id===k.id;
-    return tile(`<span class="rar r-${k.rar}">${SKIN_RN[k.rar]}</span>${foxArt(k.f(),{pose:"sit"})}<span class="n">${skinName(k)}</span><span class="p">${on?"Porté":own?"À toi":!skinSale(k)?skinDate(k):bellSVG+SKIN_PX[k.rar]}</span>`,` ${k.rar}${sel?" sel":""}${own?" owned":""}`,`data-sktry="${k.id}"`)};
-  const skins=["legend","rare","commun"].map(r=>{const l=SKINS.filter(k=>k.rar===r);return l.length?`<p class="skrar r-${r}">${SKIN_RN[r]}s · ${bellSVG}${SKIN_PX[r]}</p><div class="skgrid">${l.map(skin1).join("")}</div>`:""}).join("");
-  const pieces=PIECES.map(p=>{const own=st.pc[p.id],on=own&&st.pw[p.id],sel=skinTry&&skinTry.t==="p"&&skinTry.id===p.id;
-    return tile(`${foxArt({...me,more:[p.acc,...(p.more||[])]},{pose:"sit",noskin:1})}<span class="n">${p.name}</span><span class="p">${on?"Portée":own?"À toi":p.ev?"24 janv.":bellSVG+p.p}</span>`,`${sel?" sel":""}${own?" owned":""}`,`data-pctry="${p.id}"`)}).join("");
-  const bf=FOX[buddy()],bd=BUDDY_TEN.map(t=>{const own=st.bo[t.id],on=own&&st.bw===t.id,sel=skinTry&&skinTry.t==="b"&&skinTry.id===t.id;
-    return tile(`${foxArt({...bf,acc:t.id},{pose:"sit"})}<span class="n">${t.name}</span><span class="p">${on?"Portée":own?"À lui":bellSVG+t.p}</span>`,`${sel?" sel":""}${own?" owned":""}`,`data-bdtry="${t.id}"`)}).join("");
-  return pv+`<p class="sub" style="margin:12px 0 6px"><b>Skins complets</b> · tu deviens ce renard</p>${skins}<p class="sub" style="margin:12px 0 6px"><b>Pièces</b> · sur ton propre renard</p><div class="skgrid">${pieces}</div><p class="sub" style="margin:12px 0 6px"><b>Ton compagnon</b> · ${bf.name}, assis à côté pendant le service</p><div class="skgrid">${bd}</div>`;
+  const st=skinSt(),bl=bellsN(),bf=FOX[buddy()];
+  // les tenues du compagnon : le bouton d'achat ou de port est sur la vignette (plus besoin de remonter)
+  const bd=BUDDY_TEN.map(t=>{const own=st.bo[t.id],on=own&&st.bw===t.id;
+    return `<div class="trt bdt${on?" on":""}${own?" own":""}"><span class="trpic">${foxArt({...bf,acc:t.id},{pose:"sit"})}</span><span class="trn">${t.name}</span>${own?`<button class="btn${on?" ghost":""} mini" data-bdwear="${t.id}" type="button">${on?"Enlever":"Mettre"}</button>`:`<button class="btn gold mini" data-bdbuy="${t.id}" type="button" ${bl>=t.p?"":"disabled"}>${bellSVG}${t.p}</button>`}</div>`}).join("");
+  return trHTML()+`<h3 class="trsec" style="margin-top:22px">Ton compagnon<small>${bf.name}, assis à côté pendant le service</small></h3><div class="trgrid">${bd}</div>`;
 }
 function shop(){
   let list;
@@ -158,10 +136,10 @@ function shop(){
     return `<div class="it${upFocus===u.id?" ufocus":""}" data-uid="${u.id}"><span class="ic">${icon((nx||u.lv[n-1]).ic||u.id)}</span><span class="tx"><strong>${u.name}${dots}</strong><span>${desc}</span></span><span class="side">${nx?`<span class="price">${coinSVG}${upPrice(nx)}</span>${early?`<span class="ulock" aria-label="Se débloque : ${upWhen(nx)}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2.5" fill="#f2c75c" ${K}/><path d="M7 9 V6.5 a3 3 0 0 1 6 0 V9" fill="none" ${K}/></svg>${upWhen(nx)}</span>`:`<button class="btn" data-buy="${u.id}" type="button" ${S.coins>=upPrice(nx)?"":"disabled"}>${n?"Améliorer":"Acheter"}</button>`}`:`<span class="owned">${max>1?"Niveau max":"Acheté"}</span>`}</span></div>`}).join("")).join("")}
   // la cagnotte bien visible, collée en haut pendant qu'on fait défiler (18/11/2026, Joffray : « je vois pas combien d'argent j'ai »)
   const wal=`<div class="wallet"><span>${coinSVG}<b>${S.coins}</b></span>${shopTab==="hw"?`<span>${candySVG}<b>${S.candy}</b></span>`:""}${shopTab==="skins"||shopTab==="style"?`<span>${bellSVG}<b>${bellsN()}</b></span>`:""}</div>`;
-  openSheet(`<div class="shophd"><h2>${WORLD?`Boutique du ${WD().short}`:"Boutique"}</h2>${wal}</div>${WORLD?`<p class="sub" style="background:#fff3d6;border-radius:12px;padding:8px 10px">L'équipement d'ici ne sert qu'au ${WD().cafe}. Le style est commun.</p>`:""}<div class="tabs">${[["equip","Améliorations"],["skins","Skins"],["style","Style"],...(HW?[["hw","Halloween"]]:[])].map(([k,n])=>`<button class="tab${shopTab===k?" on":""}" data-tab="${k}" type="button">${n}</button>`).join("")}</div><div class="shop">${list}</div>`);
+  openSheet(`<div class="shophd"><h2>${WORLD?`Boutique du ${WD().short}`:"Boutique"}</h2>${wal}</div>${WORLD?`<p class="sub" style="background:#fff3d6;border-radius:12px;padding:8px 10px">L'équipement d'ici ne sert qu'au ${WD().cafe}. Le style est commun.</p>`:""}<div class="tabs">${[["equip","Améliorations"],["skins","Ton renard"],["style","Style"],...(HW?[["hw","Halloween"]]:[])].map(([k,n])=>`<button class="tab${shopTab===k?" on":""}" data-tab="${k}" type="button">${n}</button>`).join("")}</div><div class="shop">${list}</div>`);
   const sc=$("sheet-in");if(shop.y!=null){sc.scrollTop=shop.y;shop.y=null}
   // l'aperçu des skins se colle juste sous la cagnotte (.shophd, collée à -18 px)
-  {const hd=sc.querySelector(".shophd");if(hd)sc.style.setProperty("--skpvtop",Math.max(0,hd.offsetHeight-18)+"px")}
+  {const hd=sc.querySelector(".shophd");if(hd)sc.style.setProperty("--trtop",Math.max(0,hd.offsetHeight-18)+"px")}
   if(upFocus){const e=sc.querySelector(".ufocus");if(e)e.scrollIntoView({block:"center"});upFocus=""}
 }
 // changer de nom (testeurs, 23/11/2026 : « une fois choisi, on ne peut pas le changer ») : la première fois gratuit, ensuite en clochettes
