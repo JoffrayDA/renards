@@ -25,7 +25,13 @@ function retroBells(b){if(b.retro)return;b.retro=1;let n=0;
   b.bells=Math.max(b.bells||0,n);putBourse(b)}
 // prix des anciens bonus du Café (retirés le 04/12/2026) : un cadeau en bonus arrive en pièces
 const BOOST_PX={patience:270,tips:360,four:240,vip:420};
-function deliverGifts(){const b=bourse(),g=b.gift;retroBells(b);if(!g)return;
+// un cadeau pour un seul téléphone, reconnu par sa connexion anonyme (js/push.js), versé une fois (b.got)
+// 05/12/2026 : 3 000 clochettes pour Joffray (fiche Le_Jox), qui avait perdu des clochettes sur des achats sans confirmation
+const GIFT_UID={ukVqv25LFBMLmLoFx2ANFkFnCEj1:{id:"jox-1205",bells:3000}};
+function uidGift(){try{const u=(JSON.parse(localStorage.getItem("renards-push"))||{}).uid,g=GIFT_UID[u];if(!g)return;
+  const b=bourse();b.got=b.got||{};if(b.got[g.id])return;b.got[g.id]=1;b.bells=(b.bells||0)+g.bells;localStorage.setItem(BOURSE_KEY,JSON.stringify(b));
+  setTimeout(()=>{try{toast(`Cadeau : ${g.bells} clochettes !`)}catch(e){}},1500)}catch(e){}}
+function deliverGifts(){uidGift();const b=bourse(),g=b.gift;retroBells(b);if(!g)return;
   const rw=(k,ok,f)=>{let s=null;try{s=JSON.parse(localStorage.getItem(k))}catch(e){}if(!s||!ok(s))return false;f(s);try{localStorage.setItem(k,JSON.stringify(s));return true}catch(e){return false}};
   if((g.coins||g.boost)&&rw("cafe-renards-v1",C=>C.own,C=>{C.coins=(C.coins||0)+(g.coins||0);for(const k in g.boost||{})C.coins+=g.boost[k]*(BOOST_PX[k]||0)})){delete g.coins;delete g.boost}
   if(g.deco&&rw("clairiere-renards-v2",R=>R.ver===2,R=>{R.deco=R.deco||{inv:{},out:[],home:[],n:0,sold:{}};for(const k in g.deco)R.deco.inv[k]=(R.deco.inv[k]||0)+g.deco[k]}))delete g.deco;
