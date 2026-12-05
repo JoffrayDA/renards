@@ -20,6 +20,8 @@ const LOOK={
 const NEW_FOXES=[];
 let GVN=0; // identifiants uniques des découpes (gilet de Lorenzo)
 // ce qui se porte sur la tête ou au cou : la tenue d'hiver (js/tenues.js) le remplace
+// accessoires de tête des pièces (js/skins.js) qui ne sont pas dans HEADACC
+const PIECE_HEAD=["magicienne","renne","barbe"];
 const HEADACC=["feuille","gland","bob","bonnet","bonnetnuit","beret","etoile","coppola","casque","paille","citrons","casquette","fleurs","paquerettes","ruban","hautforme","couronneor","sorciere","lutin","fleur","flocon"],NECKACC=["echarpe","noeud","collier","noeudpap","clochette"];
 // couleurs au choix (Roussette, js/moi.js, 16/11/2026) : un accessoire garde ses nuances, on change sa teinte
 function fxHsl(h){h=h.replace("#","");if(h.length===3)h=h.split("").map(x=>x+x).join("");const r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b=parseInt(h.slice(4,6),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;
@@ -38,7 +40,17 @@ function foxArt(f,o={}){
   // Roussette, c'est le joueur : son skin s'il en porte un (js/skins.js), sinon le look choisi (js/moi.js) et ses pièces
   if(f.id==="roussette"&&!o.plain){const sk=!o.noskin&&typeof skinLook==="function"?skinLook():null;
     if(sk)f={...sk,scale:f.scale||sk.scale};
-    else{if(typeof meLook==="function")f={...f,...meLook(f)};const pc=typeof skinPieces==="function"?skinPieces():[];if(pc.length)f={...f,more:[...(f.more||[]),...pc]}}}
+    else{
+      // le look de « C'est toi » garde les accessoires déjà demandés (aperçu d'une pièce dans la boutique) : avant le 05/12/2026,
+      // son « more » les écrasait et les pièces ne se voyaient pas (Joffray)
+      const asked=f.more||[];if(typeof meLook==="function"){const ml=meLook(f);f={...f,...ml,more:[...(ml.more||[]),...asked]}}
+      // une pièce de tête remplace le chapeau du look, et une pièce essayée celle de tête déjà portée (sinon deux chapeaux l'un sur l'autre)
+      const head=a=>HEADACC.includes(a)||PIECE_HEAD.includes(a);
+      let worn=typeof skinPieces==="function"?skinPieces():[];if(asked.some(head))worn=worn.filter(a=>!head(a));
+      const pc=[...asked,...worn];
+      if(pc.length){
+        if(pc.some(head)){if(head(f.acc))f={...f,acc:undefined};f={...f,more:(f.more||[]).filter(a=>!head(a)||pc.includes(a))}}
+        f={...f,more:[...new Set([...(f.more||[]),...pc])]}}}}
   const sil=o.sil,pose=sil?"sit":(o.pose||"sit");
   const c=sil?{b:"#3a2c34",ch:"#3a2c34",e:"#3a2c34",s:"#3a2c34",t:"#3a2c34"}:f.c;
   const st=sil?"#2a1f26":f.line||INK, // line : couleur du contour (Balafre, tout noir, a un contour clair)

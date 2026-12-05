@@ -57,5 +57,8 @@ function skinSt(){const b=bourse();return Object.assign({own:{},on:"",pc:{},pw:{
 function skinPut(s){const b=bourse();b.skin=s;putBourse(b)}
 // ce que foxArt dessine à la place de Roussette (null : son propre look)
 function skinLook(){const s=skinSt();if(!s.on||!s.own[s.on])return null;const k=skinOf(s.on);return k?k.f():null}
+// mettre une pièce : une seule pièce de tête à la fois (05/12/2026 : bonnet de lutin et bonnet de Barbe-Neige l'un sur l'autre)
+function pcWear(st,id){const hd=x=>{const p=pieceOf(x);return p&&[p.acc,...(p.more||[])].some(a=>HEADACC.includes(a)||PIECE_HEAD.includes(a))};
+  if(hd(id))for(const o in st.pw)if(o!==id&&hd(o))delete st.pw[o];st.pw[id]=1}
 // les accessoires des pièces portées, ajoutés à son look
 function skinPieces(){const s=skinSt(),r=[];for(const id in s.pw){const p=pieceOf(id);if(p&&s.pc[id])r.push(p.acc,...(p.more||[]))}return r}

@@ -90,9 +90,9 @@ $("sheet").addEventListener("click",e=>{
     if(b.dataset.bdbuy){const t=BUDDY_TEN.find(x=>x.id===b.dataset.bdbuy);if(bellsN()<t.p)return;addBells(-t.p);st.bo[t.id]=1;st.bw=t.id;bip("buy");toast(`${t.name} : ${FOX[buddy()].name} la porte !`)}
     else if(b.dataset.bdwear){const id=b.dataset.bdwear;st.bw=st.bw===id?"":id;bip("pop")}
     else if(b.dataset.skbuy){const k=skinOf(b.dataset.skbuy),px=SKIN_PX[k.rar];if(!skinSale(k)||bellsN()<px)return;addBells(-px);st.own[k.id]=1;st.on=k.id;bip("buy");toast(`${skinName(k)} : à toi ! Tu le portes.`)}
-    else if(b.dataset.pcbuy){const p=pieceOf(b.dataset.pcbuy);if(p.ev||bellsN()<p.p)return;addBells(-p.p);st.pc[p.id]=1;st.pw[p.id]=1;st.on="";bip("buy");toast(`${p.name} : à toi !`)}
+    else if(b.dataset.pcbuy){const p=pieceOf(b.dataset.pcbuy);if(p.ev||bellsN()<p.p)return;addBells(-p.p);st.pc[p.id]=1;pcWear(st,p.id);st.on="";bip("buy");toast(`${p.name} : à toi !`)}
     else if(b.dataset.skon){st.on=b.dataset.skon;bip("pop")}
-    else if(b.dataset.pcwear){const id=b.dataset.pcwear;if(st.pw[id])delete st.pw[id];else{st.pw[id]=1;st.on=""}bip("pop")}
+    else if(b.dataset.pcwear){const id=b.dataset.pcwear;if(st.pw[id])delete st.pw[id];else{pcWear(st,id);st.on=""}bip("pop")}
     else{st.on="";if(b.dataset.skme!==undefined)skinTry=null;bip("pop")}
     skinPut(st);renderHud();renderDecor();if(MAPL&&!$("map").hidden)renderMap();shop.y=$("sheet-in").scrollTop;shop();return}
   // thèmes de café (data.js) : essayer, acheter en clochettes, choisir

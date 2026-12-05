@@ -893,3 +893,25 @@ button.home{padding:0;cursor:pointer}
 /* classement : le skin à côté du nom */
 .rk .rksk{display:inline-block;width:24px;height:24px;vertical-align:-6px;margin-right:4px;font-style:normal}
 .rk .rksk svg{width:100%;height:100%}
+
+/* classement du Grand rush : toucher une ligne ouvre la fiche du joueur (infini.js, rushCard) */
+.rk[data-rkfox]{cursor:pointer}.rk[data-rkfox]:active{transform:scale(.98)}
+.rkpop{position:fixed;inset:0;z-index:3000;background:#3a2c3499;display:grid;place-items:center;padding:16px;animation:rkin .18s ease-out}
+.rkcard{position:relative;background:#fffaf2;border:3px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink);padding:18px 16px 14px;width:min(340px,100%);text-align:center;box-sizing:border-box}
+.rkcard h3{margin:2px 0 0;font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:22px;overflow-wrap:anywhere}
+.rkcard.m-or{background:#fff3c4}.rkcard.m-argent{background:#eef1f6}.rkcard.m-bronze{background:#f8e4d4}
+.rkrank{position:absolute;top:10px;left:12px;font-family:"Mochiy Pop One",sans-serif;font-size:22px}.rkrank sup{font-size:12px}
+.rkbig{width:170px;height:170px;margin:0 auto}.rkbig svg{width:100%;height:100%;display:block}
+.rkst{display:flex;gap:8px;justify-content:center}.rkst>div{flex:1;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:4px 6px}
+.rkst small{display:block;font-size:12px;opacity:.75}.rkst b{font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:17px}
+@keyframes rkin{from{opacity:0}}
+/* onglet Skins : l'aperçu reste collé en haut, sous la cagnotte, pendant qu'on fait défiler (05/12/2026, Joffray :
+   « tu dois cliquer sur l'élément et après remonter tout en haut pour l'acheter ») */
+.skpv{position:sticky;top:var(--skpvtop,40px);z-index:4;box-shadow:0 4px 0 #5b425022,0 8px 14px -6px #5b425044;border:2.5px solid var(--ink)}
+.skpv .skbig{width:96px}
+.skrar{margin:12px 0 6px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:var(--ink)}
+.skrar.r-legend,.skrar.r-rare,.skrar.r-commun{background:none}
+.skrar::before{content:"";width:12px;height:12px;border-radius:50%;flex:none}
+.skrar.r-commun::before{background:#9bbf8a}.skrar.r-rare::before{background:#6ea8d8}.skrar.r-legend::before{background:linear-gradient(90deg,#f2a541,#e86a8a)}
+.skrar svg{width:15px;height:15px;vertical-align:-3px}
+.skt.flashsel{animation:skpick .35s ease-out}@keyframes skpick{50%{transform:scale(1.06)}}

@@ -127,13 +127,15 @@ function skinsHTML(){
   if(skinTry&&skinTry.t!=="b"||!skinTry&&st.on)act+=`<button class="btn ghost" data-skme type="button">Mon renard</button>`;
   const pvSvg=skinTry&&skinTry.t==="b"?foxArt(pf,{pose:"happy"}):skinTry&&skinTry.t==="p"?foxArt({...pf,id:"roussette"},{pose:"happy",noskin:1}):skinTry&&skinTry.t==="s"?foxArt(pf,{pose:"happy"}):foxArt(me,{pose:"happy"});
   const pv=`<div class="skpv"><div class="skbig">${pvSvg}</div><div><b>${nm}</b><small>${sub}</small><div class="skact">${act}</div></div></div>`;
-  const skins=SKINS.map(k=>{const own=st.own[k.id],on=st.on===k.id&&own,sel=skinTry&&skinTry.t==="s"&&skinTry.id===k.id;
-    return tile(`<span class="rar r-${k.rar}">${SKIN_RN[k.rar]}</span>${foxArt(k.f(),{pose:"sit"})}<span class="n">${skinName(k)}</span><span class="p">${on?"Porté":own?"À toi":!skinSale(k)?skinDate(k):bellSVG+SKIN_PX[k.rar]}</span>`,` ${k.rar}${sel?" sel":""}${own?" owned":""}`,`data-sktry="${k.id}"`)}).join("");
+  // rangés par rareté, une ligne de titre par rareté (05/12/2026, Joffray : « tous mélangés »)
+  const skin1=k=>{const own=st.own[k.id],on=st.on===k.id&&own,sel=skinTry&&skinTry.t==="s"&&skinTry.id===k.id;
+    return tile(`<span class="rar r-${k.rar}">${SKIN_RN[k.rar]}</span>${foxArt(k.f(),{pose:"sit"})}<span class="n">${skinName(k)}</span><span class="p">${on?"Porté":own?"À toi":!skinSale(k)?skinDate(k):bellSVG+SKIN_PX[k.rar]}</span>`,` ${k.rar}${sel?" sel":""}${own?" owned":""}`,`data-sktry="${k.id}"`)};
+  const skins=["legend","rare","commun"].map(r=>{const l=SKINS.filter(k=>k.rar===r);return l.length?`<p class="skrar r-${r}">${SKIN_RN[r]}s · ${bellSVG}${SKIN_PX[r]}</p><div class="skgrid">${l.map(skin1).join("")}</div>`:""}).join("");
   const pieces=PIECES.map(p=>{const own=st.pc[p.id],on=own&&st.pw[p.id],sel=skinTry&&skinTry.t==="p"&&skinTry.id===p.id;
     return tile(`${foxArt({...me,more:[p.acc,...(p.more||[])]},{pose:"sit",noskin:1})}<span class="n">${p.name}</span><span class="p">${on?"Portée":own?"À toi":p.ev?"24 janv.":bellSVG+p.p}</span>`,`${sel?" sel":""}${own?" owned":""}`,`data-pctry="${p.id}"`)}).join("");
   const bf=FOX[buddy()],bd=BUDDY_TEN.map(t=>{const own=st.bo[t.id],on=own&&st.bw===t.id,sel=skinTry&&skinTry.t==="b"&&skinTry.id===t.id;
     return tile(`${foxArt({...bf,acc:t.id},{pose:"sit"})}<span class="n">${t.name}</span><span class="p">${on?"Portée":own?"À lui":bellSVG+t.p}</span>`,`${sel?" sel":""}${own?" owned":""}`,`data-bdtry="${t.id}"`)}).join("");
-  return pv+`<p class="sub" style="margin:12px 0 6px"><b>Skins complets</b> · tu deviens ce renard</p><div class="skgrid">${skins}</div><p class="sub" style="margin:12px 0 6px"><b>Pièces</b> · sur ton propre renard</p><div class="skgrid">${pieces}</div><p class="sub" style="margin:12px 0 6px"><b>Ton compagnon</b> · ${bf.name}, assis à côté pendant le service</p><div class="skgrid">${bd}</div>`;
+  return pv+`<p class="sub" style="margin:12px 0 6px"><b>Skins complets</b> · tu deviens ce renard</p>${skins}<p class="sub" style="margin:12px 0 6px"><b>Pièces</b> · sur ton propre renard</p><div class="skgrid">${pieces}</div><p class="sub" style="margin:12px 0 6px"><b>Ton compagnon</b> · ${bf.name}, assis à côté pendant le service</p><div class="skgrid">${bd}</div>`;
 }
 function shop(){
   let list;
@@ -158,6 +160,8 @@ function shop(){
   const wal=`<div class="wallet"><span>${coinSVG}<b>${S.coins}</b></span>${shopTab==="hw"?`<span>${candySVG}<b>${S.candy}</b></span>`:""}${shopTab==="skins"||shopTab==="style"?`<span>${bellSVG}<b>${bellsN()}</b></span>`:""}</div>`;
   openSheet(`<div class="shophd"><h2>${WORLD?`Boutique du ${WD().short}`:"Boutique"}</h2>${wal}</div>${WORLD?`<p class="sub" style="background:#fff3d6;border-radius:12px;padding:8px 10px">L'équipement d'ici ne sert qu'au ${WD().cafe}. Le style est commun.</p>`:""}<div class="tabs">${[["equip","Améliorations"],["skins","Skins"],["style","Style"],...(HW?[["hw","Halloween"]]:[])].map(([k,n])=>`<button class="tab${shopTab===k?" on":""}" data-tab="${k}" type="button">${n}</button>`).join("")}</div><div class="shop">${list}</div>`);
   const sc=$("sheet-in");if(shop.y!=null){sc.scrollTop=shop.y;shop.y=null}
+  // l'aperçu des skins se colle juste sous la cagnotte (.shophd, collée à -18 px)
+  {const hd=sc.querySelector(".shophd");if(hd)sc.style.setProperty("--skpvtop",Math.max(0,hd.offsetHeight-18)+"px")}
   if(upFocus){const e=sc.querySelector(".ufocus");if(e)e.scrollIntoView({block:"center"});upFocus=""}
 }
 // changer de nom (testeurs, 23/11/2026 : « une fois choisi, on ne peut pas le changer ») : la première fois gratuit, ensuite en clochettes

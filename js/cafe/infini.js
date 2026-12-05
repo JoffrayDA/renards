@@ -95,7 +95,10 @@ function rushSk(){const sk=typeof skinSt==="function"?skinSt():null;return sk&&s
 const RUSH_LK=["c","m","a","y","ys","n","q","k","v","p","ac","kc","pc","mc","sz","wd","er","tl"];
 function rushLk(){try{const m=meB(),L={};for(const k of RUSH_LK)if(m[k]!=null&&m[k]!=="")L[k]=m[k];
   const s=skinSt(),pw=Object.keys(s.pw||{}).filter(id=>s.pw[id]&&s.pc[id]);if(pw.length)L.pw=pw;
+  // quelques chiffres pour sa fiche au classement (toucher une ligne) : étoiles de tous les mondes, records des trois quartiers
+  L.e=rushStars();const r={};for(const w of ["italie","paris","kyoto"])if(S.rush&&S.rush[w]&&S.rush[w].best)r[w]=S.rush[w].best;if(Object.keys(r).length)L.r=r;
   const j=JSON.stringify(L);return j.length<=400?j:"{}"}catch(e){return ""}}
+function rushStars(){let n=0;try{n=starSum();for(const k of ["it","pa","ky"])if(S[k]&&S[k].stars)n+=Object.values(S[k].stars).reduce((a,b)=>a+(+b||0),0)}catch(e){}return n}
 // le renard d'une ligne du classement, redessiné ici ; tout ce qui vient d'ailleurs est vérifié avant d'aller dans le SVG
 function rushFox(r){const base=FOX.roussette||FOXES.find(x=>x.id==="roussette");
   if(r.sk&&typeof skinOf==="function"&&skinOf(r.sk))return skinOf(r.sk).f();
@@ -131,9 +134,32 @@ async function rushBoard(box,best,n){
     const {uid,rows}=await rushTop(w,n),mine=rows.findIndex(r=>r.uid===uid);
     // ta ligne montre tout de suite le skin que tu portes, et la fiche en ligne suit
     if(mine>=0&&(rows[mine].sk!==rushSk()||rows[mine].lk!==rushLk()))rushSkSync(w).catch(()=>{});
-    let me="";if(best&&mine<0){const k=await rushRank(w,best);rushSkSync(w).catch(()=>{});me=`<div class="rk me sep"><i>${k}</i><span>${rushFoxSvg(null,1)}${rushEsc(rushName())}</span><b>${best}</b></div>`}
+    let me="";if(best&&mine<0){const k=await rushRank(w,best);rushMeK=k;rushSkSync(w).catch(()=>{});me=`<div class="rk me sep" data-rkfox="${rows.length}"><i>${k}</i><span>${rushFoxSvg(null,1)}${rushEsc(rushName())}</span><b>${best}</b></div>`}
     if(!box.isConnected)return;
-    box.innerHTML=rows.length?rows.map((r,i)=>`<div class="rk${r.uid===uid?" me":""}${i<3?" p"+(i+1):""}"><i>${i+1}</i><span>${rushFoxSvg(r,r.uid===uid)}${rushEsc(r.name)}</span><b>${r.score}</b><small>${rushTime(r.sec)}</small></div>`).join("")+me
+    rushRows=rows.map((r,i)=>({...r,k:i+1,mine:r.uid===uid}));if(me)rushRows.push({mine:1,k:rushMeK,name:rushName(),score:best,sec:rushRec(w).sec,lk:rushLk(),sk:rushSk()});
+    box.innerHTML=rows.length?rows.map((r,i)=>`<div class="rk${r.uid===uid?" me":""}${i<3?" p"+(i+1):""}" data-rkfox="${i}"><i>${i+1}</i><span>${rushFoxSvg(r,r.uid===uid)}${rushEsc(r.name)}</span><b>${r.score}</b><small>${rushTime(r.sec)}</small></div>`).join("")+me
       :`<p class="sub" style="text-align:center">Personne n'a encore de score ici. Sois le premier renard du classement !</p>`;
   }catch(e){if(box.isConnected)box.innerHTML=`<p class="sub" style="text-align:center">Classement indisponible pour l'instant (connexion ?). Ton record reste gardé sur ce téléphone.</p>`}
 }
+
+/* ---------- la fiche d'un joueur : toucher une ligne du classement (05/12/2026, Joffray : « voir son renard en gros avec quelques-unes de ses stats ») ---------- */
+let rushRows=[],rushMeK=0;
+function rushCard(r){
+  let L={};try{L=JSON.parse(r.lk||"{}")||{}}catch(e){}
+  const f=r.mine?(FOX.roussette||FOXES.find(x=>x.id==="roussette")):rushFox(r),
+    art=r.mine?foxArt(f,{pose:"happy"}):foxArt(f,{pose:"happy",plain:1}),
+    sk=r.sk&&typeof skinOf==="function"&&skinOf(r.sk),
+    stars=r.mine?rushStars():(+L.e||0),recs=r.mine?Object.fromEntries(["italie","paris","kyoto"].map(w=>[w,S.rush&&S.rush[w]&&S.rush[w].best||0])):(L.r||{}),
+    WN={italie:"Petite Italie",paris:"Paris",kyoto:"Kyoto"},
+    medal=r.k<=3?["","or","argent","bronze"][r.k]:"",
+    recRows=Object.keys(WN).filter(w=>+recs[w]>0).map(w=>`<div><small>${WN[w]}</small><b>${+recs[w]}</b></div>`).join("");
+  const d=document.createElement("div");d.className="rkpop";
+  d.innerHTML=`<div class="rkcard${medal?" m-"+medal:""}"><div class="rkrank">${r.k}<sup>${r.k===1?"er":"e"}</sup></div>
+    <div class="rkbig">${art}</div><h3>${rushEsc(r.name||"")}</h3>${sk?`<p class="sub">Skin : ${rushEsc(skinName(sk))}</p>`:""}
+    <div class="rkst"><div><small>Score</small><b>${+r.score||0}</b></div><div><small>Tenu</small><b>${rushTime(+r.sec||0)}</b></div>${stars?`<div><small>Étoiles</small><b>${stars}</b></div>`:""}</div>
+    ${recRows?`<p class="sub" style="margin:10px 0 4px">Records du Grand rush</p><div class="rkst">${recRows}</div>`:""}
+    <button class="btn wide" type="button" style="margin-top:12px">Fermer</button></div>`;
+  d.addEventListener("click",e=>{if(e.target===d||e.target.closest("button")){d.remove();bip("tap")}});
+  document.body.appendChild(d);bip("pop");
+}
+document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("[data-rkfox]");if(!el)return;const r=rushRows[+el.dataset.rkfox];if(r)rushCard(r)});
