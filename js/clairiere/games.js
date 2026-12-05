@@ -109,7 +109,13 @@ const GAMES={
     const SKY=wet?(night?["#1f2540","#3a4062"]:["#a3b1bf","#d2dae0"]):ph.sky,r7=rng(7);
     const CLOUDS=`${[[20,38,42],[96,26,50],[176,40,44],[256,24,52],[336,38,48],[410,26,42]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${night?"#2b3152":"#bcc6cf"}"/>`).join("")}${[[60,70,30],[150,76,34],[240,68,30],[330,74,34]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${night?"#343b60":"#c9d2da"}"/>`).join("")}`;
     const RAINFX=`<g pointer-events="none">${Array.from({length:12},()=>`<ellipse class="rrip" style="animation-delay:${(-r7()*1.4).toFixed(2)}s" cx="${(20+r7()*360).toFixed(0)}" cy="${(175+r7()*290).toFixed(0)}" rx="11" ry="3.6" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>`).join("")}<g stroke="${night?"rgba(200,215,255,.55)":"rgba(255,255,255,.75)"}" stroke-width="1.7" stroke-linecap="round">${Array.from({length:48},()=>`<path class="rd" style="animation-duration:${(.55+r7()*.3).toFixed(2)}s;animation-delay:${(-r7()).toFixed(2)}s" d="M${(r7()*440).toFixed(0)} -20 l-2 14"/>`).join("")}</g></g>`;
-    const W0=night?"#4a5f96":wet?"#aac6d2":"#c4e6f2",W1=night?"#26355f":wet?"#6f9cb2":"#7fbad6",TR=night?["#4f6f78","#3e5d66"]:["#9cc796","#7fb27f"],R0=new Array(14).fill(0).map((_,i)=>[i*34-10+(i%2)*12,104+(i%3)*8,22+(i*7)%12]);
+    // Noël (05/12/2026, Joffray) : la mare est gelée, sapins enneigés derrière, on pêche dans un trou de la glace ; la pluie devient de la neige
+    const ice=noelOn();
+    const W0=ice?(night?"#7f90b8":"#eef6fa"):night?"#4a5f96":wet?"#aac6d2":"#c4e6f2",W1=ice?(night?"#4b5b88":"#b9d3e2"):night?"#26355f":wet?"#6f9cb2":"#7fbad6",TR=night?["#4f6f78","#3e5d66"]:["#9cc796","#7fb27f"],R0=new Array(14).fill(0).map((_,i)=>[i*34-10+(i%2)*12,104+(i%3)*8,22+(i*7)%12]);
+    const FIR=(x,y,h,k)=>`<g transform="translate(${x} ${y})"><rect x="-3" y="-6" width="6" height="10" fill="#6b4a3a" ${O}/>
+      <path d="M0 ${-h} L${h*.42} ${-h*.12} H${-h*.42}Z" fill="${night?"#2f5a55":"#4f8f72"}" ${O}/>
+      <path d="M0 ${-h} L${h*.16} ${-h*.66} q${-h*.08} ${h*.06} ${-h*.16} 0 q${-h*.08} ${h*.06} ${-h*.16} 0Z M${-h*.3} ${-h*.38} q${h*.3} ${-h*.1} ${h*.6} 0 q-${h*.1} ${h*.08} ${-h*.3} ${h*.03} q-${h*.2} ${h*.05} ${-h*.3} -${h*.03}Z M${-h*.42} ${-h*.12} q${h*.42} ${-h*.12} ${h*.84} 0 q-${h*.2} ${h*.07} ${-h*.42} ${h*.03} q-${h*.22} ${h*.04} ${-h*.42} -${h*.03}Z" fill="#fff" opacity="${k}"/></g>`;
+    const SNOWFX=`<g pointer-events="none" fill="#fff">${Array.from({length:wet?70:26},(_,i)=>`<circle class="rd" style="animation-duration:${(wet?3+r7()*2:5+r7()*4).toFixed(2)}s;animation-delay:${(-r7()*8).toFixed(2)}s" cx="${(r7()*460).toFixed(0)}" cy="${(-40-r7()*30).toFixed(0)}" r="${(i%6?1.2+r7()*1.2:2.6+r7()).toFixed(1)}" opacity=".9"/>`).join("")}</g>`;
     sv.innerHTML=`<defs>
         <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY[0]}"/><stop offset="1" stop-color="${SKY[1]}"/></linearGradient>
         <linearGradient id="fwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${W0}"/><stop offset="1" stop-color="${W1}"/></linearGradient>
@@ -119,34 +125,43 @@ const GAMES={
       ${wet?CLOUDS:night?`<circle cx="320" cy="52" r="20" fill="#fff4cf"/><circle cx="312" cy="46" r="5" fill="#f1e2b0"/>${[[40,30],[120,58],[200,24],[260,70],[370,22],[90,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff8d0"/>`).join("")}`
         :`<circle cx="320" cy="52" r="22" fill="#fff3b8" opacity=".9"/>${[[70,46],[200,30]].map(([x,y])=>`<path d="M${x} ${y} q14 -14 30 0 q14 -8 24 4 q-28 8 -54 -4Z" fill="#fff" opacity=".85"/>`).join("")}`}
       <rect y="150" width="400" height="330" fill="url(#fwat)"/>
-      <g opacity="${night?.25:.22}">${R0.map(([x,y,r])=>`<ellipse cx="${x}" cy="${300-y+20}" rx="${r}" ry="${r*.55}" fill="${TR[1]}"/>`).join("")}</g>
+      ${ice?`<g>${[[-20,128,80],[40,138,64],[96,124,92],[170,134,70],[226,122,96],[300,136,66],[352,126,88],[410,138,70]].map(([x,y,h])=>FIR(x,y,h,.95)).join("")}</g>
+        <g filter="url(#wobble)"><path d="M-10 128 Q100 116 200 126 Q300 114 410 128 L410 160 Q300 152 200 160 Q100 152 -10 160Z" fill="${night?"#c9d3ea":"#fbfdff"}" ${O}/></g>
+        <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8">${[[60,206,"l24 6 l18 -4 l14 8"],[150,250,"l-20 10 l-8 16"],[300,214,"l20 -4 l22 10"],[90,330,"l30 -8 l16 6 l26 -2"],[318,320,"l-22 12 l6 18"],[220,206,"l14 10 l-6 12"]].map(([x,y,d])=>`<path d="M${x} ${y} ${d}"/>`).join("")}</g>
+        <g fill="${night?"#a7b5d8":"#d4e5ee"}" opacity=".7">${[[70,190,70,8],[300,200,60,7],[200,290,90,9],[40,360,60,8],[340,300,50,6]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`).join("")}</g>`
+      :`<g opacity="${night?.25:.22}">${R0.map(([x,y,r])=>`<ellipse cx="${x}" cy="${300-y+20}" rx="${r}" ry="${r*.55}" fill="${TR[1]}"/>`).join("")}</g>
       <g filter="url(#wobble)">${R0.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${TR[i%2]}" ${O}/>`).join("")}
         <path d="M-10 132 Q100 118 200 128 Q300 116 410 130 L410 158 Q300 150 200 158 Q100 150 -10 158Z" fill="${night?"#5d7d64":"#a9cf8a"}" ${O}/>
         ${[[36,150],[150,154],[300,150]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="5" fill="#d9d2c6" ${O}/>`).join("")}</g>
       ${night&&!wet?`<ellipse cx="320" cy="228" rx="14" ry="4" fill="#fff4cf" opacity=".5" class="shim"/><ellipse cx="320" cy="246" rx="9" ry="3" fill="#fff4cf" opacity=".35" class="shim" style="animation-delay:.7s"/>`:""}
-      ${[[80,196,40],[180,230,56],[320,206,36],[120,286,48],[340,280,40],[60,360,30]].map(([x,y,w],i)=>`<path class="shim" style="animation-delay:${(i*.45).toFixed(2)}s" d="M${x-w/2} ${y} q${w/4} -5 ${w/2} 0 t${w/2} 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`).join("")}
+      ${[[80,196,40],[180,230,56],[320,206,36],[120,286,48],[340,280,40],[60,360,30]].map(([x,y,w],i)=>`<path class="shim" style="animation-delay:${(i*.45).toFixed(2)}s" d="M${x-w/2} ${y} q${w/4} -5 ${w/2} 0 t${w/2} 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`).join("")}`}
       ${[[150,208],[300,250],[210,380],[360,340]].map(([x,y],i)=>`<path class="twk" style="animation-delay:${i*.6}s" d="M${x} ${y-6} q1 5 6 6 q-5 1 -6 6 q-1 -5 -6 -6 q5 -1 6 -6Z" fill="#fff"/>`).join("")}
-      <g filter="url(#wobble)">
+      ${ice?`<g filter="url(#wobble)">${[[60,240,30],[350,236,26],[330,392,40]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.34}" fill="#fff" ${O}/>`).join("")}</g>
+        <ellipse cx="${BX}" cy="${BY+14}" rx="48" ry="18" fill="#fff" stroke="${INK}" stroke-width="3"/>
+        <ellipse cx="${BX}" cy="${BY+12}" rx="40" ry="14" fill="${night?"#1d2a52":"#3f7f9e"}"/>
+        <ellipse cx="${BX}" cy="${BY+8}" rx="34" ry="8" fill="${night?"#26355f":"#5f9ab6"}"/>
+        ${[[BX-46,BY+10,8],[BX+44,BY+16,7],[BX-20,BY+30,6],[BX+26,BY+29,5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".9"/>`).join("")}`
+      :`<g filter="url(#wobble)">
         ${[[70,214,22,.5],[350,232,26,.5],[44,300,34,.55],[352,388,38,.55],[150,262,16,.45]].map(([x,y,r,k])=>`<path d="M${x} ${y} m-${r} 0 a${r} ${r*k} 0 1 0 ${2*r} 0 a${r} ${r*k} 0 1 0 -${2*r} 0 M${x} ${y} l${r*.92} -${r*k*.5}" fill="${night?"#5f8f6a":"#8fca7a"}" ${O}/>`).join("")}
-        <g transform="translate(350 380)"><path d="M0 -4 q-10 -16 0 -24 q10 8 0 24Z M0 -4 q-18 -6 -16 -18 q12 0 16 18Z M0 -4 q18 -6 16 -18 q-12 0 -16 18Z" fill="#f6b3c4" ${O}/><circle cy="-8" r="3.4" fill="#f2c45a" stroke="${INK}" stroke-width="2"/></g></g>
-      <g id="shadow" style="transition:transform 1.8s ease-in-out,opacity .4s"><g class="swim" opacity="${night?.5:.38}"><ellipse cx="${BX}" cy="${BY+28}" rx="22" ry="8" fill="${night?"#14203f":"#3f6f86"}"/><path d="M${BX+18} ${BY+28} l14 -8 v16Z" fill="${night?"#14203f":"#3f6f86"}" class="tail"/></g></g>
+        <g transform="translate(350 380)"><path d="M0 -4 q-10 -16 0 -24 q10 8 0 24Z M0 -4 q-18 -6 -16 -18 q12 0 16 18Z M0 -4 q18 -6 16 -18 q-12 0 -16 18Z" fill="#f6b3c4" ${O}/><circle cy="-8" r="3.4" fill="#f2c45a" stroke="${INK}" stroke-width="2"/></g></g>`}
+      <g id="shadow" style="transition:transform 1.8s ease-in-out,opacity .4s"><g class="swim" opacity="${ice?.16:night?.5:.38}"><ellipse cx="${BX}" cy="${BY+28}" rx="22" ry="8" fill="${night?"#14203f":"#3f6f86"}"/><path d="M${BX+18} ${BY+28} l14 -8 v16Z" fill="${night?"#14203f":"#3f6f86"}" class="tail"/></g></g>
       <g id="rips"></g>
       <g id="bob" style="transition:transform .14s ease-out,opacity .2s"><g class="bobidle"><ellipse cx="${BX}" cy="${BY+12}" rx="18" ry="4" fill="#fff" opacity=".35"/>
         <g filter="url(#wobble)"><path d="M${BX-9} ${BY} Q${BX} ${BY+10} ${BX+9} ${BY}Z" fill="#fff" ${O}/><path d="M${BX-9} ${BY} Q${BX-9} ${BY-12} ${BX} ${BY-24} Q${BX+9} ${BY-12} ${BX+9} ${BY}Z" fill="#e0564f" ${O}/>
           <path d="M${BX} ${BY-24} v-9" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/><circle cx="${BX}" cy="${BY-35}" r="3.4" fill="#ffd36a" stroke="${INK}" stroke-width="2"/>
           <path d="M${BX-4.5} ${BY-5} q0 -6 3 -11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g></g></g>
-      <g class="sway" style="transform-origin:372px 480px">${[[362,300],[378,280],[392,310]].map(([x,y])=>`<path d="M${x} 480 Q${x-4} ${(y+480)/2} ${x} ${y}" fill="none" stroke="#6f9a60" stroke-width="4" stroke-linecap="round"/><rect x="${x-4.5}" y="${y-4}" width="9" height="26" rx="4.5" fill="#a9785a" stroke="${INK}" stroke-width="2.4"/>`).join("")}</g>
-      <g class="dfly"${wet?' display="none"':""}><g transform="translate(0 0)"><path d="M0 0 h18" stroke="#6aa6c9" stroke-width="3.4" stroke-linecap="round"/><ellipse class="wing" cx="7" cy="-5" rx="7" ry="3" fill="#e4f3f9" stroke="${INK}" stroke-width="1.4"/><ellipse class="wing" cx="11" cy="-5" rx="7" ry="3" fill="#e4f3f9" stroke="${INK}" stroke-width="1.4"/><circle cx="19" cy="0" r="3" fill="#6aa6c9" stroke="${INK}" stroke-width="1.4"/></g></g>
-      ${night&&!wet?[[60,240],[180,190],[300,300],[120,340]].map(([x,y],i)=>`<circle class="ff" style="animation-delay:${-i*1.3}s" cx="${x}" cy="${y}" r="9" fill="url(#fglow)"/>`).join(""):""}
+      <g class="sway" style="transform-origin:372px 480px">${[[362,300],[378,280],[392,310]].map(([x,y])=>`<path d="M${x} 480 Q${x-4} ${(y+480)/2} ${x} ${y}" fill="none" stroke="#6f9a60" stroke-width="4" stroke-linecap="round"/><rect x="${x-4.5}" y="${y-4}" width="9" height="26" rx="4.5" fill="#a9785a" stroke="${INK}" stroke-width="2.4"/>${ice?`<ellipse cx="${x}" cy="${y-3}" rx="6" ry="3.5" fill="#fff"/>`:""}`).join("")}</g>
+      <g class="dfly"${wet||ice?' display="none"':""}><g transform="translate(0 0)"><path d="M0 0 h18" stroke="#6aa6c9" stroke-width="3.4" stroke-linecap="round"/><ellipse class="wing" cx="7" cy="-5" rx="7" ry="3" fill="#e4f3f9" stroke="${INK}" stroke-width="1.4"/><ellipse class="wing" cx="11" cy="-5" rx="7" ry="3" fill="#e4f3f9" stroke="${INK}" stroke-width="1.4"/><circle cx="19" cy="0" r="3" fill="#6aa6c9" stroke="${INK}" stroke-width="1.4"/></g></g>
+      ${night&&!wet&&!ice?[[60,240],[180,190],[300,300],[120,340]].map(([x,y],i)=>`<circle class="ff" style="animation-delay:${-i*1.3}s" cx="${x}" cy="${y}" r="9" fill="url(#fglow)"/>`).join(""):""}
       <g filter="url(#wobble)"><path d="M-10 404 L196 392 L222 480 L-10 480Z" fill="#d9a777" ${O}/>
         ${[418,438,458].map((y,i)=>`<path d="M-10 ${y} L${200+i*7} ${y-4+i}" stroke="#c08a5c" stroke-width="2.2"/>`).join("")}
-        <rect x="184" y="388" width="14" height="92" rx="4" fill="#b58460" ${O}/><path d="M8 410 l8 6 M120 400 l6 6" stroke="#a9704e" stroke-width="2.4" stroke-linecap="round"/></g>
+        <rect x="184" y="388" width="14" height="92" rx="4" fill="#b58460" ${O}/><path d="M8 410 l8 6 M120 400 l6 6" stroke="#a9704e" stroke-width="2.4" stroke-linecap="round"/>${ice?`<path d="M-10 404 L196 392 L200 400 Q150 402 120 408 Q70 404 40 412 Q14 408 -10 414Z" fill="#fff" ${O}/><ellipse cx="191" cy="388" rx="10" ry="4" fill="#fff" ${O}/>`:""}</g>
       <g id="angler" style="transform-origin:98px 470px">${foxAt("roussette",98,462,138,{pose:"sit"})}
       <g id="rod" style="transform-origin:118px 444px"><path id="line" d="M238 196 Q${BX+6} 250 ${BX} ${BY-37}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/>
         <g filter="url(#wobble)"><path d="M118 444 L238 196" stroke="#a9785a" stroke-width="5.5" stroke-linecap="round"/><path d="M118 444 L134 411" stroke="#d9a06a" stroke-width="9" stroke-linecap="round"/>
         <circle cx="140" cy="402" r="8" fill="#e3dccf" ${O}/><circle cx="140" cy="402" r="2.4" fill="${INK}"/></g></g></g>
       <g id="excl" opacity="0"><circle cx="${BX+42}" cy="${BY-48}" r="18" fill="#ffd36a" stroke="${INK}" stroke-width="3"/><text x="${BX+42}" y="${BY-39}" text-anchor="middle" font-size="23" font-weight="900" fill="${INK}">!</text></g>
-      ${wet?RAINFX:""}<g id="hud"></g><g id="leap"></g><g id="card"></g>`;
+      ${ice?SNOWFX:wet?RAINFX:""}<g id="hud"></g><g id="leap"></g><g id="card"></g>`;
     const angler=sv.querySelector("#angler"),rod=sv.querySelector("#rod");
     // la canne plie quand ça mord ; on ferre : Roussette se penche en arrière et tire (fort si ça mord, un petit coup sinon)
     const pull=hard=>{rod.classList.remove("tug");replay(rod,hard?"pull":"nudge");replay(angler,hard?"lean":"flinch")};
@@ -156,7 +171,7 @@ const GAMES={
       hud.innerHTML=`<g transform="translate(200 82)"><rect x="-96" y="-17" width="192" height="34" rx="17" fill="#fffaf2" opacity=".92" stroke="${INK}" stroke-width="2.4"/>
         ${Array.from({length:g.need},(_,i)=>`<g transform="translate(${(i-(g.need-1)/2)*34} 0) scale(.62)" opacity="${i<n?1:.28}">${ITEM.fish}</g>`).join("")}</g>`};
     let st="wait";
-    const ring=(r,w,d=0)=>A.later(()=>{const e=grp(rips,`<ellipse cx="${BX}" cy="${BY+6}" rx="${r}" ry="${r*.34}" fill="none" stroke="#fff" stroke-width="${w}" class="ring"/>`);setTimeout(()=>e.remove(),800)},d);
+    const ring=(r,w,d=0)=>A.later(()=>{if(ice)r=Math.min(r,36);const e=grp(rips,`<ellipse cx="${BX}" cy="${BY+6}" rx="${r}" ry="${r*.34}" fill="none" stroke="#fff" stroke-width="${w}" class="ring"/>`);setTimeout(()=>e.remove(),800)},d);
     const drops=(n,sp)=>{const e=grp(rips,Array.from({length:n},(_,i)=>{const a=-Math.PI*(.15+.7*i/(n-1));return `<circle class="drop" style="--dx:${(Math.cos(a)*sp).toFixed(0)}px;--dy:${(Math.sin(a)*sp).toFixed(0)}px" cx="${BX}" cy="${BY}" r="${3+(i%2)*1.5}" fill="#fff"/>`}).join(""));setTimeout(()=>e.remove(),700)};
     const start=()=>{A.clear();st="wait";card.innerHTML="";leap.innerHTML="";bob.style.opacity=1;bob.style.transform="";ex.setAttribute("opacity",0);sh.style.opacity="";drawHud();
       A.say(g.say||"Attends que le bouchon coule, puis touche vite !");

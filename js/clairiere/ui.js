@@ -108,7 +108,10 @@ const woodFrame=(()=>{const W={b:"#e9b46c",g:"#c98a45",d:"#a86a32",l:"#f8d9a2",k
     ${[[o,o,i,i],[O,o,I,i],[o,O,i,I],[O,O,I,I]].map(([a,b,c,d])=>`<path d="M${a} ${b} L${c} ${d}" stroke="${W.k}" stroke-width="1.6"/>`).join("")}
     ${[[o+h,o+h],[O-h,o+h],[o+h,O-h],[O-h,O-h]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#d8d2cc" stroke="${INK}" stroke-width="1.2"/><circle cx="${x-.8}" cy="${y-.8}" r=".8" fill="#fff"/>`).join("")}
     <rect x="${o}" y="${o}" width="${O-o}" height="${O-o}" rx="9" fill="none" stroke="${INK}" stroke-width="3.2"/><rect x="${i}" y="${i}" width="${I-i}" height="${I-i}" rx="4" fill="none" stroke="${INK}" stroke-width="2.6"/></svg>`})();
-function talk(lines,done,peek){talkQ=lines.slice();talkDone=done||null;talkFirst=talkQ.length?talkQ[0][0]:null;talkLast=null;
+// le toucher qui ouvre la bulle (sur le signe « … » ou « ! », à l'appui du doigt) ne doit pas passer la première réplique en se relâchant dessus
+// (05/12/2026, Joffray : l'envie sautait directement à « D'accord ! »)
+let talkAt=0;
+function talk(lines,done,peek){if($("talk").hidden)talkAt=Date.now();talkQ=lines.slice();talkDone=done||null;talkFirst=talkQ.length?talkQ[0][0]:null;talkLast=null;
   if(peek===undefined)peek=Date.now()-tapAt>900;
   if(peek&&talkQ.length){const el=$("talk"),[id,expr]=talkQ[0];el.className="talk peek";
     el.innerHTML=`${woodFrame}<div class="pic">${foxArt(talkWho(id),{expr:expr==="open"?"surprise":expr,portrait:1})}</div><i class="tcall">!</i>`;el.hidden=false;bip("pop");return}
@@ -121,7 +124,7 @@ function nextLine(){const el=$("talk");el.className="talk";
   try{meLine(id,expr)}catch(e){} // Roussette se tourne vers celui qui parle (roussette.js)
   if(typeof act==="function")try{act()}catch(e){} // les renards jouent la scène pendant la réplique (scenes.js)
 }
-$("talk").onclick=()=>{if(typeof talkHeld!=="undefined"&&talkHeld)return;nextLine()};
+$("talk").onclick=()=>{if(typeof talkHeld!=="undefined"&&talkHeld)return;if(Date.now()-talkAt<400)return;nextLine()};
 /* ---------- Petit Pois explique (05/11/2026, Joffray : « comme pour l'Italie et Paris ») ----------
    La première fois qu'on ouvre quelque chose, Petit Pois vient voir Roussette et explique en deux ou trois répliques (R.tips). */
 const PP_TIPS={
@@ -138,6 +141,14 @@ const PP_TIPS={
 };
 R.tips=R.tips||{};
 // la première fois : Petit Pois vient et explique, puis then() ; sinon then() tout de suite
+// Noël (05/12/2026, Joffray : « je savais même pas qu'il était là », « un petit dialogue rapide avec Mamie Brindille ») :
+// la première fois qu'on ouvre l'onglet Noël de la boutique, Mamie explique en quatre répliques
+function noelHello(){talk([
+  ["brindille","joy",`Te voilà, ${ME()} ! C'est Noël : j'ai sorti mes aiguilles.`],
+  ["brindille","open",`Chaque renard peut avoir son bonnet et son écharpe. Je les tricote contre ${PEL_COST} pelotes la pièce.`],
+  ["me","surprise","Et les pelotes, je les trouve où ?"],
+  ["brindille","open","La quête de Noël du jour en donne. Sinon, elles s'achètent ici, en sucres d'orge."],
+  ["brindille","joy","Les sucres d'orge, c'est au Café : le calendrier de l'Avent et les Nuits de Noël."]],()=>shopSheet("noel"),false)}
 function ppTip(k,then,peek){const L=PP_TIPS[k];
   if(!L||R.tips[k]||!R.intro||(typeof gameOn!=="undefined"&&gameOn)||!$("talk").hidden){if(then)then();return}
   R.tips[k]=1;save();
@@ -167,6 +178,7 @@ $("sheet").onclick=e=>{if(e.target.id==="sheet"||e.target.closest("[data-close]"
   else if(b.dataset.crop){const [i,k]=b.dataset.crop.split("|");plantCrop(+i,k)}
   else if(b.dataset.buyp)buyBowlPot(b.dataset.buyp);
   else if(b.dataset.dbuy)buyDeco(b.dataset.dbuy);
+  else if(b.dataset.dtab==="noel"&&!R.tips.noel){R.tips.noel=1;save();closeSheet();noelHello()}
   else if(b.dataset.dtab)shopSheet(b.dataset.dtab);
   else if(b.dataset.dput)decoStart(b.dataset.dput);
   else if(b.dataset.deco)decoStart(null,b.dataset.deco);

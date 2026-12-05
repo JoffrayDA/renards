@@ -254,7 +254,7 @@ function shopSheet(tab){if(tab)shopTab=tab;
     :shopTab==="mes"?(own.length?sec(false,"Clairière")+sec(true,"Maison"):`<p class="sub">Aucun objet pour l'instant. Va voir la boutique du jour !</p>`)+cpHTML()
     :shopTab==="noel"?noelTab():objList();
   openSheet(`<h2>Boutique</h2><div class="wallet"><span>${coinIcon()} ${cafeCoins()}</span><span>${bellSVG} ${bellsN()}</span><span>${acornSVG()} ${R.glands}</span>${atelierOn()?`<span>${sucreSVG} ${sucresN()}</span><span>${pelSVG} ${pelN()}</span>`:""}</div>
-    <div class="tabs">${[["jour","Du jour"],["mes","Mes objets"],["refuge","Refuge"],...(atelierOn()?[["noel","Noël"]]:[])].map(([k,n])=>`<button class="tab${shopTab===k?" on":""}" data-dtab="${k}" type="button">${n}</button>`).join("")}</div>${body}
+    <div class="tabs">${[["jour","Du jour"],["mes","Mes objets"],["refuge","Refuge"],...(atelierOn()?[["noel","Noël"]]:[])].map(([k,n])=>`<button class="tab${shopTab===k?" on":""}" data-dtab="${k}" type="button">${n}${k==="noel"&&!R.tips.noel?`<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#e0564f;margin-left:5px;vertical-align:middle"></i>`:""}</button>`).join("")}</div>${body}
 `)}
 const dTile=(cls,pic,name,desc,small,btn)=>`<div class="dtile${cls}"><button class="dpic" data-dinfo type="button">${pic}</button><b>${name}</b>${small?`<small>${small}</small>`:""}<p class="ddesc">${desc}</p>${btn}</div>`;
 
