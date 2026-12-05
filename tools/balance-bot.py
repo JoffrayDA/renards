@@ -35,7 +35,7 @@ BOT = """(args) => {
   const [day, own, react, seed, world] = args;
   WORLD = world || ""; if (WORLD) { WORLDS[WORLD].sv().own = own; WORLDS[WORLD].sv().stars = {}; } else S.own = own;
   S.coins = 0; S.guest = {}; S.stars = {}; window.toast = () => {};
-  closeSheet(); newDay(day); if (seed != null) G.rng = rng((WORLD ? WORLDS[WORLD].days[day - 1].base : day) * 7919 + seed + 1);
+  closeSheet(); newDay(day); if (seed != null) G.rng = WORLD ? dayRng(day, {...WORLDS[WORLD].days[day - 1], seed}) : rng(day * 7919 + seed + 1);
   G.sumoWait = 0;  // jour de sumos : pas de petite scène pour le bot
   const cfg = G.cfg; let t = 0, next = 0, res = null;
   const origEnd = endDay;
@@ -134,7 +134,7 @@ with sync_playwright() as p:
     IT_RECIPES = page.evaluate(f"() => WORLDS.{WN}.recDays || IT_DAY")
     if "--rush" in sys.argv:
         # Grand rush (infini.js) : tout équipé, menu complet ; on joue jusqu'au 3e client fâché (20 min au plus)
-        rb = BOT.replace("closeSheet(); newDay(day); if (seed != null) G.rng = rng((WORLD ? WORLDS[WORLD].days[day - 1].base : day) * 7919 + seed + 1);",
+        rb = BOT.replace("closeSheet(); newDay(day); if (seed != null) G.rng = WORLD ? dayRng(day, {...WORLDS[WORLD].days[day - 1], seed}) : rng(day * 7919 + seed + 1);",
                          "WORLDS[WORLD].sv().stars[WORLDS[WORLD].days.length] = 1; closeSheet(); newRush();")
         rb = rb.replace("while (G && G.run && t < 600)", "while (G && G.run && !G.rushEnd && t < 1200)")
         rb = rb.replace("endDay = origEnd; G = null;", "const out = [Math.round(t), G ? G.earned : 0]; endDay = origEnd; G = null;").replace("return res;", "return out;")
@@ -191,6 +191,7 @@ with sync_playwright() as p:
         # recettes et équipement du quartier)
         bases = page.evaluate(f"() => WORLDS.{WN}.days.map(x => x.base)")
         hards = page.evaluate(f"() => WORLDS.{WN}.days.map(x => x.hard || 0)")
+        tws = page.evaluate(f"() => WORLDS.{WN}.days.map(x => x.tw || '')")
         ids = list(range(1, len(bases) + 1))
         runs = [[(page.evaluate(BOT, [d, own_it(d), PERFECT, k, WN])[0], k) for k in range(SEEDS_TRIED)] for d in ids]
         med = [sorted(x for x, _ in r)[len(r) // 2] for r in runs]
@@ -202,8 +203,8 @@ with sync_playwright() as p:
             good = {k: page.evaluate(BOT, [d, own_it(d), GOOD, k, WN])[0] for _, k in r}
             goal = lambda x: round(min(x[0] / STAR3, good[x[1]] / PASS))
             e, k = min(r, key=lambda x: abs(goal(x) - t / STAR3) + .25 * abs(x[0] - t) / STAR3)
-            hd = hards[d - 1]
-            out.append(f"{{base:{bases[d - 1]}," + (f"hard:{hd}," if hd else "") + f"seed:{k},goal:{goal((e, k))}}}")
+            hd, tw = hards[d - 1], tws[d - 1]
+            out.append(f"{{base:{bases[d - 1]}," + (f"hard:{hd}," if hd else "") + (f'tw:"{tw}",' if tw else "") + f"seed:{k},goal:{goal((e, k))}}}")
             print(f"jour {d:>2} (rythme du jour {bases[d - 1]}) : médiane {med[d - 1]}, visé {t:.0f}, graine {k} -> parfait {e}, bon {good[k]}, objectif {goal((e, k))}", file=sys.stderr, flush=True)
         print(f"const {'KY' if KYOTO else 'PA' if PARIS else 'IT'}_DAYS=[" + ",".join(out) + "];")
         browser.close(); sys.exit()

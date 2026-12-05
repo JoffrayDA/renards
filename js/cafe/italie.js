@@ -22,10 +22,10 @@ const ITF_REG=ITF.filter(f=>f.rar==="commun");
 
 /* ---------- les journées ---------- */
 // rythme d'un jour de référence du premier monde (le jour 1 du quartier se joue déjà comme le jour 15), graine et objectif par --italie
-const IT_DAYS=[{base:15,seed:6,goal:143},{base:16,seed:12,goal:151},{base:17,seed:0,goal:167},{base:18,seed:8,goal:186},{base:19,seed:5,goal:197},{base:20,seed:7,goal:208},{base:21,seed:10,goal:216},{base:22,seed:9,goal:226},{base:23,seed:13,goal:237},{base:24,seed:7,goal:259},{base:25,seed:5,goal:274},{base:26,seed:15,goal:298},{base:27,seed:4,goal:302},{base:28,seed:12,goal:321},{base:29,seed:1,goal:329},{base:30,seed:11,goal:341},{base:31,seed:0,goal:365},{base:32,seed:14,goal:382},{base:33,seed:4,goal:423},{base:34,seed:9,goal:434},{base:35,seed:6,goal:457},{base:36,seed:1,goal:459},{base:37,seed:2,goal:458},{base:38,seed:5,goal:442},{base:39,seed:5,goal:462},{base:40,seed:14,goal:456},{base:40,hard:1.04,seed:14,goal:476},{base:40,hard:1.08,seed:4,goal:489},{base:40,hard:1.12,seed:4,goal:507},{base:40,hard:1.16,seed:4,goal:513}];
+const IT_DAYS=[{base:15,seed:6,goal:143},{base:16,seed:12,goal:151},{base:17,seed:0,goal:167},{base:18,seed:8,goal:186},{base:19,seed:5,goal:197},{base:20,seed:7,goal:208},{base:21,seed:10,goal:216},{base:22,seed:9,goal:226},{base:23,seed:13,goal:237},{base:24,seed:7,goal:259},{base:25,seed:5,goal:274},{base:26,seed:15,goal:298},{base:27,seed:4,goal:302},{base:28,seed:12,goal:321},{base:29,seed:1,goal:329},{base:30,seed:11,goal:341},{base:31,seed:0,goal:365},{base:32,seed:14,goal:382},{base:33,seed:4,goal:423},{base:34,seed:9,goal:434},{base:35,seed:6,goal:457},{base:36,seed:1,goal:459},{base:37,seed:2,goal:458},{base:38,tw:"focus:smoothie",seed:13,goal:494},{base:39,tw:"vagues",seed:4,goal:501},{base:40,tw:"gourmand",seed:9,goal:502},{base:40,hard:1.04,tw:"options",seed:8,goal:496},{base:40,hard:1.08,tw:"focus:gateau,cookie",seed:11,goal:521},{base:40,hard:1.12,tw:"foule",seed:13,goal:520},{base:40,hard:1.16,tw:"gourmand+vagues",seed:2,goal:534}];
 // ★★★ de chaque journée, en multiple de l'objectif (cuts dans data.js). Baissé le 04/11/2026 puis remis à 1,7 partout le même jour :
 // Joffray croyait avoir tout l'équipement, il lui manquait la déco. Le mécanisme reste pour régler une journée à part si besoin.
-const IT_S3=[2.06,2.27,2.52,2.44,2.34,2.4,2.15,2.28,2.37,2.08,2.3,2.3,2.05,1.97,1.85,1.85,1.84,1.85,1.85,1.94,1.88,1.89,1.93,1.75,1.75,1.82,1.81,1.76,1.76,1.76];
+const IT_S3=[2.06,2.27,2.52,2.44,2.34,2.4,2.15,2.28,2.37,2.08,2.3,2.3,2.05,1.97,1.85,1.85,1.84,1.85,1.85,1.94,1.88,1.89,1.93,1.98,1.82,1.81,1.75,1.71,1.79,1.77];
 const IT_LAST=IT_DAYS.length;
 // équipement prévu pour chaque journée du quartier (calibrage, et objectif relevé au-delà, comme KIT)
 const IT_KIT=[["plantes",1,1],["comptoir1",1,3],["double",1,3],["guirlande",1,4],["fourpro",1,4],["barista",1,5],["plateau",1,5],["comptoir1",2,8],["disque",1,8],["coussins",1,10],["machines",1,13],["plateau",2,14],["fauteuils",1,16],["four2",1,18],["lanternes",1,21]];
@@ -51,7 +51,24 @@ const itOpen=()=>S.day>LASTDAY||!!S.itOpen;
 const itStarSum=()=>Object.values(WD().sv().stars).reduce((a,b)=>a+b,0);
 const itLast=()=>WD().days.length;
 const itCur=()=>Math.min(WD().sv().day,itLast());
-function itCfg(d){const N=WD().days[d-1],c={...cfgOf(N.base),goal:Math.round(N.goal*(1+equipBonus(d)))};
+// les journées spéciales (05/12/2026, Joffray : les dernières journées des quartiers « se ressemblent beaaaaucoup ») : même rythme
+// de fond, mais chacune a sa règle (tw dans *_DAYS, plusieurs avec « + ») ; focus:clé = une recette en vedette
+const TW={
+  gourmand:{n:"Les gourmands",s:"Des commandes plus grosses que d'habitude.",big:1},
+  options:{n:"Avec tout ce qu'il faut",s:"Presque tout le monde veut une option.",opt:.75},
+  vagues:{n:"Par vagues",s:"Les clients arrivent par groupes de trois, puis un moment de calme.",wave:1},
+  presses:{n:"Clients pressés",s:"Un peu moins de monde, mais bien moins de patience.",pat:.78,c:.85},
+  foule:{n:"La foule",s:"Un seul article chacun, mais beaucoup plus de monde.",max:1,c:1.4,gap:.72}};
+function twOf(N){if(!N||!N.tw)return null;const o={n:[],s:[]};
+  for(const p of N.tw.split("+")){const [k,a]=p.split(":");
+    if(k==="focus"){const ks=a.split(",");o.focus=ks;const nm=VAR[WORLD]&&VAR[WORLD][ks[0]]?VAR[WORLD][ks[0]][0]:REC[ks[0]].name;o.n.push(`La ruée : ${nm}`);o.s.push("Presque tout le monde en veut.");o.icon=ks[0]}
+    else if(TW[k]){const t=TW[k];Object.assign(o,{...t,n:o.n,s:o.s});o.n.push(t.n);o.s.push(t.s)}}
+  o.name=o.n.join(" et ");o.desc=o.s.join(" ");return o}
+// la graine d'une journée ; une journée spéciale mélange aussi son numéro (sinon deux journées au même rythme et à la même graine
+// donnaient exactement les mêmes commandes) ; le bot (tools/balance-bot.py) l'appelle aussi
+function dayRng(d,N){return rng(N.base*7919+N.seed+1+(N.tw?d*104729:0))}
+function itCfg(d){const N=WD().days[d-1],c={...cfgOf(N.base),goal:Math.round(N.goal*(1+equipBonus(d)))},T=twOf(N);
+  if(T){if(T.c)c.c=Math.round(c.c*T.c);if(T.gap)c.gap*=T.gap;if(T.pat)c.pat*=T.pat;if(T.max)c.max=T.max}
   // au-delà du jour 40 (Kyoto, 09/11/2026) : hard = plus de clients, plus serrés, moins patients
   if(N.hard){c.c=Math.round(c.c*N.hard);c.gap/=N.hard;c.pat/=1+(N.hard-1)*.6}
   return c}
@@ -410,6 +427,7 @@ function itDaySheet(d){
   if(rk&&!V.own[rk])rw.push(itRow(icon(rk,WORLD),`${OPTS[rk]?"Option":"Recette"} à gagner : ${OPTS[rk]?(Q.optWords&&Q.optWords[rk]||Q.optWord):VAR[WORLD][rk][0]}`,`Réussis cette journée pour l'ajouter à la carte du ${Q.short}.`,"background:#e3f2d6"));
   if(Q.duel&&Q.duel[d])rw.push(Q.duelRow(d,g));
   if(Q.dayRow){const r=Q.dayRow(d);if(r)rw.push(r)}
+  {const T=twOf(Q.days[d-1]);if(T)rw.push(itRow(icon(T.icon||"cafe",WORLD),T.name,"Journée spéciale. "+T.desc,"background:#fff3d6"))}
   if(st)rw.push(itRow(icon("coeur"),"Journée déjà réussie","La rejouer rapporte 40 % des pièces."));
   if(d===N){const f=FOX[Q.guest],ok=V.guest;rw.push(itRow(foxSVG(f,{sil:!ok}),ok?`Invitée d'honneur : ${f.name}`:"Invitée d'honneur mystère",ok?Q.guestBio:`Obtiens ★★★ sur les ${N} journées du quartier pour l'inviter (${itStarSum()} / ${N*3} ★).`,"background:#fbf0cc"))}
   const menu=Object.keys(REC).filter(k=>onMenu(k,d)).map(k=>VAR[WORLD][k][0]);

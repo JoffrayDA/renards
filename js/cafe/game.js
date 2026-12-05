@@ -13,8 +13,9 @@ function newDay(d){
   for(const k in REC)if(REC[k].kind==="drink"&&onMenu(k,d)&&!(it&&k==="smoothie"))st[k]=Array.from({length:k==="cafe"?1+lv("double"):OWN().machines?2:1},()=>({t:0,busy:0,ready:0}));
   const vit={};for(const k in REC)if(REC[k].kind==="bake"&&onMenu(k,d))vit[k]=k==="croissant"?2:0;
   // commandes, VIP et arrivées tirées avec une graine propre au jour : une journée est la même à chaque essai
-  G={rng:it?rng(it.base*7919+it.seed+1):rng(d*7919+SEED[d-1]+1),it:it?1:0,run:1,paused:0,day:d,t:0,cfg,spawned:0,next:1,cust:[],tray:[],st,oven:{state:"idle"},vit,earned:0,served:0,lost:0,combo:0,bestCombo:0,newFox:[],helperT:2,vipServed:0,candy:0,cost:0,gain:0,replay:((it?WD().sv().stars:S.stars)[d]||0)>0,q0:Object.fromEntries(S.quests.map(q=>[q.t,q.p])),wq0:S.wq?S.wq.p:0,cone:"",cone2:""};
+  G={rng:it?dayRng(d,it):rng(d*7919+SEED[d-1]+1),tw:it?twOf(it):null,it:it?1:0,run:1,paused:0,day:d,t:0,cfg,spawned:0,next:1,cust:[],tray:[],st,oven:{state:"idle"},vit,earned:0,served:0,lost:0,combo:0,bestCombo:0,newFox:[],helperT:2,vipServed:0,candy:0,cost:0,gain:0,replay:((it?WD().sv().stars:S.stars)[d]||0)>0,q0:Object.fromEntries(S.quests.map(q=>[q.t,q.p])),wq0:S.wq?S.wq.p:0,cone:"",cone2:""};
   // les fours : un seul d'habitude, deux à Kyoto à partir du jour 8 (WD().ovens) ; G.oven reste le premier (leçon, conseils)
+  if(G.tw)setTimeout(()=>{if(G&&G.tw)toast(`Journée spéciale : ${G.tw.name}`)},900);
   G.ovens=Array.from({length:it&&WD().ovens?WD().ovens(d):1},()=>({state:"idle"}));G.oven=G.ovens[0];
   // pas de deuxième four sans un plat de sa rangée à la carte
   if(G.ovens.length>1&&!Object.keys(vit).some(k=>(WD().ovenOf||{})[k]===1))G.ovens.length=1;
@@ -60,13 +61,14 @@ const WALK=1.6,QMAX=3;
 const spotIds=()=>G&&G.sumo?(spotsN()>=4?[0,3]:[0]):[...Array(spotsN()).keys()];
 function freeSpot(){const used=new Set(G.cust.filter(c=>c.spot>=0&&c.state!=="walkout").map(c=>c.spot));for(const i of spotIds())if(!used.has(i))return i;return -1}
 function genOrder(){
-  const un=Object.keys(REC).filter(k=>onMenu(k)),m=G.cfg.max,r=G.rng();
-  const n=m===1?1:m===2?(r<.6?1:2):(r<.42?1:r<.78?2:3);
+  const un=Object.keys(REC).filter(k=>onMenu(k)),m=G.cfg.max,r=G.rng(),tw=G.tw||{};
+  // journée spéciale (italie.js, TW) : grosses commandes, une recette en vedette, des options partout
+  const n=m===1?1:m===2?(r<.6?1:2):tw.big?(r<.15?1:r<.55?2:3):(r<.42?1:r<.78?2:3),fo=tw.focus?un.filter(k=>tw.focus.includes(k)):[];
   // une fois sur trois environ, l'article demande une option gagnée (café crème, chantilly)
-  return Array.from({length:n},()=>{const r=un[Math.floor(G.rng()*un.length)],op=Object.keys(OPTS).find(o=>OPTS[o].for.includes(r)&&optOn(o)),roll=G.rng();
+  return Array.from({length:n},()=>{const r=fo.length&&G.rng()<.55?fo[Math.floor(G.rng()*fo.length)]:un[Math.floor(G.rng()*un.length)],op=Object.keys(OPTS).find(o=>OPTS[o].for.includes(r)&&optOn(o)),roll=G.rng();
     // un gelato de la Petite Italie (ou une boîte de macarons à Paris) : les trois parfums dans un ordre tiré au sort
     const T=r==="smoothie"&&gelOn()?gelT():r==="dango"?gel2T():null,g=T?Object.keys(T).map(x=>[G.rng(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(""):undefined;
-    return{r,g,o:op&&roll<.35?op:undefined,done:0}});
+    return{r,g,o:op&&roll<(tw.opt||.35)?op:undefined,done:0}});
 }
 const quake=()=>{const e=$("scene");if(!e)return;e.classList.remove("quake");void e.offsetWidth;e.classList.add("quake")};
 // une commande de sumo : toujours quatre plats (Joffray, 09/11/2026 : « 4 choses minimum s'ils sont là ») ; les jours de défi,
@@ -106,7 +108,7 @@ function update(dt){
   const sumoIn=G.sumo&&G.cust.some(c=>c.stay&&(c.state==="door"||c.state==="walkin"));if(sumoIn)G.next=Math.max(G.next,G.t+.6);
   // jour de défi : le temps qui reste, à la place du nombre de clients (render.js)
   if(G.sumo){if(!G.sumoDone&&G.t>=G.sumoT){G.sumoDone=1;dirty=true}const e=$("sumot"),v=sumoLeft();if(e&&e._v!==v){e.textContent=v;e._v=v}}
-  if(!G.sumo&&G.spawned<G.cfg.c&&G.t>=G.next&&!sumoIn){if(spawn())G.next=G.t+G.cfg.gap*(.7+G.rng()*.6);else G.next=G.t+.5}
+  if(!G.sumo&&G.spawned<G.cfg.c&&G.t>=G.next&&!sumoIn){if(spawn())G.next=G.t+G.cfg.gap*(.7+G.rng()*.6)*(G.tw&&G.tw.wave?(G.spawned%3?.4:2.6):1);else G.next=G.t+.5}
   for(const c of G.cust){
     // un sumo qui marche : boum à chaque pas, et la salle tremble
     if(c.slow&&(c.state==="walkin"||c.state==="walkout")){c.stepT=(c.stepT||0)-dt;if(c.stepT<=0){c.stepT=.62;bip("stomp");quake()}}
