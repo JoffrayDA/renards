@@ -25,8 +25,9 @@ service cloud.firestore {
 
     function rushOk(uid) {
       return request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'score', 'sec', 't', 'sk'])
+        && request.resource.data.keys().hasOnly(['name', 'score', 'sec', 't', 'sk', 'lk'])
         && request.resource.data.get('sk', '').size() <= 20
+        && request.resource.data.get('lk', '').size() <= 400
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 16
         && request.resource.data.sec >= 0
@@ -35,7 +36,7 @@ service cloud.firestore {
         && request.resource.data.score <= request.resource.data.sec * 30 + 300
         && (resource == null || request.resource.data.score > resource.data.score
             || (request.resource.data.score == resource.data.score
-                && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sk'])));
+                && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sk', 'lk'])));
     }
     match /rush_italie/{uid} {
       allow read: if true;
@@ -54,7 +55,7 @@ service cloud.firestore {
 ```
 
 - Chacun n'écrit que sa propre fiche, jamais celle d'un autre, et ne peut pas l'effacer.
-- Un score ne peut que monter. Seule exception : changer son skin (`sk`) sans toucher au reste (`rushSkSync`, à l'ouverture du classement, 05/12/2026).
+- Un score ne peut que monter. Seule exception : changer son skin (`sk`) ou son look (`lk`, les choix de « C'est toi » et les pièces portées, `rushLk`) sans toucher au reste (`rushSkSync`, à l'ouverture du classement, 05/12/2026).
 - Plafond : 30 points par seconde tenue (le bot parfait, plus rapide qu'un humain, fait environ 23 par seconde : `python tools/balance-bot.py --rush`).
 
 ## Tricheurs

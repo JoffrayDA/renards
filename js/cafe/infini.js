@@ -86,20 +86,38 @@ async function rushSubmit(w,score,sec){
   // le skin porté (js/skins.js) s'affiche à côté du nom ; si les règles en ligne ne connaissent pas encore « sk », on renvoie sans
   const send=g=>fetch(`${rushDocs()}/rush_${w}/${T.uid}?`+Object.keys(g).map(k=>"updateMask.fieldPaths="+k).join("&"),{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+T.it},body:JSON.stringify({fields:g})});
   const on=rushSk();
-  let r=await send({...f,sk:{stringValue:on}});if(!r.ok)r=await send(f);
+  let r=await send({...f,sk:{stringValue:on},lk:{stringValue:rushLk()}});if(!r.ok)r=await send({...f,sk:{stringValue:on}});if(!r.ok)r=await send(f);
   if(!r.ok)throw new Error("refusé");return true}
 // le skin porté en ce moment ("" sans skin)
 function rushSk(){const sk=typeof skinSt==="function"?skinSt():null;return sk&&sk.on&&sk.own[sk.on]?sk.on:""}
+// 05/12/2026, Joffray : « je veux juste qu'on voie le renard, skin ou pas skin » : le look de « C'est toi » (js/moi.js)
+// et les pièces portées partent avec le score, dans « lk » (des noms courts, pas de dessin)
+const RUSH_LK=["c","m","a","y","ys","n","q","k","v","p","ac","kc","pc","mc","sz","wd","er","tl"];
+function rushLk(){try{const m=meB(),L={};for(const k of RUSH_LK)if(m[k]!=null&&m[k]!=="")L[k]=m[k];
+  const s=skinSt(),pw=Object.keys(s.pw||{}).filter(id=>s.pw[id]&&s.pc[id]);if(pw.length)L.pw=pw;
+  const j=JSON.stringify(L);return j.length<=400?j:"{}"}catch(e){return ""}}
+// le renard d'une ligne du classement, redessiné ici ; tout ce qui vient d'ailleurs est vérifié avant d'aller dans le SVG
+function rushFox(r){const base=FOX.roussette||FOXES.find(x=>x.id==="roussette");
+  if(r.sk&&typeof skinOf==="function"&&skinOf(r.sk))return skinOf(r.sk).f();
+  let L={};try{L=JSON.parse(r.lk||"{}")||{}}catch(e){}
+  const id=v=>typeof v==="string"&&/^[a-z0-9_-]{1,24}$/i.test(v)?v:"",col=v=>typeof v==="string"&&/^#[0-9a-f]{3,8}$/i.test(v)?v:"",
+    num=v=>typeof v==="number"&&isFinite(v)?Math.min(2.5,Math.max(.5,v)):1;
+  const o={c:id(L.c)||"roux",a:L.a==null?null:id(L.a),ac:col(L.ac),kc:col(L.kc),pc:col(L.pc),mc:col(L.mc)};
+  for(const k of ["m","y","ys","n","q","k","v","p"])o[k]=id(L[k]);for(const k of ["sz","wd","er","tl"])o[k]=num(L[k]);
+  let f={...base};try{f={...f,...meLook(base,o)}}catch(e){}
+  const pc=[];for(const pid of Array.isArray(L.pw)?L.pw:[]){const pp=typeof pieceOf==="function"&&pieceOf(id(pid));if(pp)pc.push(pp.acc,...(pp.more||[]))}
+  if(pc.length)f={...f,more:[...(f.more||[]),...pc]};return f}
+const rushFoxSvg=(r,mine)=>`<em class="rksk">${mine?foxArt(FOX.roussette||FOXES.find(x=>x.id==="roussette"),{portrait:1,expr:"joy"}):foxArt(rushFox(r),{portrait:1,expr:"joy",plain:1})}</em>`;
 // 05/12/2026 : le skin ne partait qu'avec un nouveau record ; un record d'avant les skins n'en montrait jamais.
 // On met à jour le seul champ « sk » quand le skin porté a changé (règle rushOk : score inchangé, seul « sk » bouge)
-async function rushSkSync(w){const T=await pushToken(),on=rushSk();
-  return fetch(`${rushDocs()}/rush_${w}/${T.uid}?updateMask.fieldPaths=sk&currentDocument.exists=true`,{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+T.it},body:JSON.stringify({fields:{sk:{stringValue:on}}})})}
+async function rushSkSync(w){const T=await pushToken();
+  return fetch(`${rushDocs()}/rush_${w}/${T.uid}?updateMask.fieldPaths=sk&updateMask.fieldPaths=lk&currentDocument.exists=true`,{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+T.it},body:JSON.stringify({fields:{sk:{stringValue:rushSk()},lk:{stringValue:rushLk()}}})})}
 async function rushTop(w,n){
   const T=await pushToken();
   const r=await fetch(`${rushDocs()}:runQuery`,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+T.it},
     body:JSON.stringify({structuredQuery:{from:[{collectionId:"rush_"+w}],orderBy:[{field:{fieldPath:"score"},direction:"DESCENDING"}],limit:n}})});
   if(!r.ok)throw new Error("classement");
-  return {uid:T.uid,rows:(await r.json()).filter(x=>x.document).map(x=>({uid:x.document.name.split("/").pop(),name:x.document.fields.name.stringValue,score:+x.document.fields.score.integerValue,sec:+x.document.fields.sec.integerValue,sk:x.document.fields.sk?x.document.fields.sk.stringValue:""}))}}
+  return {uid:T.uid,rows:(await r.json()).filter(x=>x.document).map(x=>({uid:x.document.name.split("/").pop(),name:x.document.fields.name.stringValue,score:+x.document.fields.score.integerValue,sec:+x.document.fields.sec.integerValue,sk:x.document.fields.sk?x.document.fields.sk.stringValue:"",lk:x.document.fields.lk?x.document.fields.lk.stringValue:""}))}}
 // sa place : le nombre de joueurs qui ont fait mieux, plus un
 async function rushRank(w,score){
   const T=await pushToken();
@@ -112,10 +130,10 @@ async function rushBoard(box,best,n){
     if(!PUSH.key||navigator.onLine===false)throw new Error("hors ligne");
     const {uid,rows}=await rushTop(w,n),mine=rows.findIndex(r=>r.uid===uid);
     // ta ligne montre tout de suite le skin que tu portes, et la fiche en ligne suit
-    if(mine>=0&&rows[mine].sk!==rushSk()){rows[mine].sk=rushSk();rushSkSync(w).catch(()=>{})}
-    let me="";if(best&&mine<0){const k=await rushRank(w,best),ms=rushSk();if(ms)rushSkSync(w).catch(()=>{});me=`<div class="rk me sep"><i>${k}</i><span>${ms&&typeof skinOf==="function"&&skinOf(ms)?`<em class="rksk">${foxArt(skinOf(ms).f(),{portrait:1,expr:"joy"})}</em>`:""}${rushEsc(rushName())}</span><b>${best}</b></div>`}
+    if(mine>=0&&(rows[mine].sk!==rushSk()||rows[mine].lk!==rushLk()))rushSkSync(w).catch(()=>{});
+    let me="";if(best&&mine<0){const k=await rushRank(w,best);rushSkSync(w).catch(()=>{});me=`<div class="rk me sep"><i>${k}</i><span>${rushFoxSvg(null,1)}${rushEsc(rushName())}</span><b>${best}</b></div>`}
     if(!box.isConnected)return;
-    box.innerHTML=rows.length?rows.map((r,i)=>`<div class="rk${r.uid===uid?" me":""}${i<3?" p"+(i+1):""}"><i>${i+1}</i><span>${r.sk&&typeof skinOf==="function"&&skinOf(r.sk)?`<em class="rksk">${foxArt(skinOf(r.sk).f(),{portrait:1,expr:"joy"})}</em>`:""}${rushEsc(r.name)}</span><b>${r.score}</b><small>${rushTime(r.sec)}</small></div>`).join("")+me
+    box.innerHTML=rows.length?rows.map((r,i)=>`<div class="rk${r.uid===uid?" me":""}${i<3?" p"+(i+1):""}"><i>${i+1}</i><span>${rushFoxSvg(r,r.uid===uid)}${rushEsc(r.name)}</span><b>${r.score}</b><small>${rushTime(r.sec)}</small></div>`).join("")+me
       :`<p class="sub" style="text-align:center">Personne n'a encore de score ici. Sois le premier renard du classement !</p>`;
   }catch(e){if(box.isConnected)box.innerHTML=`<p class="sub" style="text-align:center">Classement indisponible pour l'instant (connexion ?). Ton record reste gardé sur ce téléphone.</p>`}
 }
