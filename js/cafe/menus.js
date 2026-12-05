@@ -25,15 +25,15 @@ function dailyBonus(){
   // après la 1re semaine, chaque jour donne le plus gros bonus et la barre recommence au jour 1
   const wk=Math.ceil(S.streak/7),p=(S.streak-1)%7+1;
   // pièces relevées (06/12/2026, Joffray : « 20 c'est ridiculement bas ») : de 50 à 300, une journée jouée rapporte 150 à 400
-  const DBX_C=[50,75,100,125,150,200,300];
-  const gainOf=j=>{const n=wk>1?7:j;return {c:wk>1&&j<7?200:DBX_C[j-1],b:j===7?10:Math.min(n,5)}};
-  // et des clochettes : une par jour d'affilée, cinq au plus, dix le 7e jour (grand coffre)
-  const g=gainOf(p);S.coins+=g.c;addBells(g.b);save();renderHud();
+  // jours 1 à 6 : des pièces seulement ; 7e jour (grand coffre) : 10 clochettes seulement (06/12/2026, Joffray)
+  const DBX_C=[50,75,100,125,150,200];
+  const gainOf=j=>j===7?{c:0,b:10}:{c:wk>1?200:DBX_C[j-1],b:0};
+  const g=gainOf(p);S.coins+=g.c;if(g.b)addBells(g.b);save();renderHud();
   const cells=[1,2,3,4,5,6,7].map(j=>`<div class="dbx-d${j<p?" dbx-past":j===p?" dbx-now":""}${j===7?" dbx-big":""}"><span class="dbx-j">Jour ${j}</span><span class="dbx-ch">${dbxChest(j<p?2:0,j===7)}</span><span class="dbx-r">${j===7?bellSVG+gainOf(7).b:coinSVG+gainOf(j).c}</span></div>`).join("");
   const done=p===7;
   openSheet(`<h2>Bonus du jour</h2><div class="dbx-top">Jour <b>${p}</b> / 7</div>
   <div class="dbx-track" style="--dbx:${(p-1)/6}">${cells}</div>
-  <div class="dbx-gain" id="dbx-gain" hidden><div class="egain"><span>${coinSVG}<b>+${g.c}</b></span><span>${bellSVG}<b>+${g.b}</b></span></div>
+  <div class="dbx-gain" id="dbx-gain" hidden><div class="egain">${g.c?`<span>${coinSVG}<b>+${g.c}</b></span>`:""}${g.b?`<span>${bellSVG}<b>+${g.b}</b></span>`:""}</div>
   <p class="sub">${done?"7 jours d'affilée, bravo ! Le grand coffre est à toi.":`Reviens demain pour le coffre du jour ${p+1}.`}</p></div>
   <p class="sub dbx-rule">Un coffre par jour. 7 jours d'affilée = grand coffre. Un jour manqué, et ça repart au jour 1.</p>
   <button class="btn big wide" id="dbx-open" type="button">Ouvrir le coffre</button>`,1);
