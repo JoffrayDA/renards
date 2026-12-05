@@ -30,7 +30,8 @@ const TG={pond:{x:96,y:418,name:"la mare"},porch:{x:200,y:226,name:"le porche"},
 // Copeau et Sésame (la maison) avancés juste après Biscuit le 29/10/2026 : Joffray trouvait l'intérieur trop long à débloquer
 // Copeau a déjà réparé le patin du traîneau à Noël (3e moment de l'histoire de Barbe-Neige, noel.js)
 const copeauNoel=()=>(R.beat.barbeneige||0)>=3;
-const ORDER=["petitpois","mitaine","luciole","gaston","galette","pantoufle","grignote","brindille","plouf","biscuit","copeau","sesame","cannelle","charbon","brume","moka","painepice","libellule","brioche","marquis","zaza","flocon","noisette","givre","comete","somnus","reglisse","aurore","maree","perle","yeti","gribouille"];
+// Gaston d'abord (05/12/2026) : on arrive au refuge avec lui, le dernier client du premier jour au Café
+const ORDER=["gaston","petitpois","mitaine","luciole","galette","pantoufle","grignote","brindille","plouf","biscuit","copeau","sesame","cannelle","charbon","brume","moka","painepice","libellule","brioche","marquis","zaza","flocon","noisette","givre","comete","somnus","reglisse","aurore","maree","perle","yeti","gribouille"];
 // game : petit jeu avant le dialogue (games.js) ; after : renards qui se déplacent une fois le moment fini ;
 // hide : le renard de l'histoire reste caché dans la maison pendant ce moment ; peu de texte, ça doit bouger
 const STORIES={
@@ -464,7 +465,9 @@ const incoNext=()=>INCO_ORDER.find(k=>R.beat[k]>0&&incoStory(k))||INCO_ORDER.fin
 // une histoire qui n'attend ni l'arrivée de son renard, ni l'heure (Noël, inconnus) : il arrive pendant l'histoire
 const freeStory=id=>isNoelStory(id)||!!INC[id];
 // Noël d'abord, même si une autre histoire est commencée : ses chapitres ont une date (Joffray, 03/11/2026 : le 19, pas de Balafre)
-const nextId=()=>noelNext()||ORDER.find(k=>R.beat[k]>0&&!storyDone(k))||incoNext()||ORDER.find(k=>!storyDone(k)&&(k!==LAST||lastReady())&&(!WILD[k]||R.met[k]||isRes(k)));
+// Gaston (ORDER[0]) passe avant tout, même Noël, tant qu'aucune autre histoire n'est en cours : on arrive au refuge avec lui
+const firstUp=()=>!storyDone(ORDER[0])&&![...ORDER,...NOEL_ORDER].some(k=>k!==ORDER[0]&&R.beat[k]>0&&!storyDone(k))?ORDER[0]:null;
+const nextId=()=>firstUp()||noelNext()||ORDER.find(k=>R.beat[k]>0&&!storyDone(k))||incoNext()||ORDER.find(k=>!storyDone(k)&&(k!==LAST||lastReady())&&(!WILD[k]||R.met[k]||isRes(k)));
 const wildLeft=()=>ORDER.filter(k=>WILD[k]&&!storyDone(k)&&!R.met[k]&&!isRes(k));
 // arrivé trop tôt (avant le 26/10/2026) : il repart, il reviendra en dernier
 if(isRes(LAST)&&!storyDone(LAST)&&!lastReady()){delete R.res[LAST];delete R.beat[LAST];delete R.who[LAST];save()}
@@ -533,9 +536,10 @@ function storyTap(at){const c=cur();if(!c||gameOn||!$("talk").hidden||!$("sheet"
     if(c.id==="gaston"&&storyDone("gaston")){drawBg();toast("La pêche est ouverte : touche la mare quand tu veux.")}
     if(storyDone(c.id)){bip("cheer");R.souv[c.id]=STORIES[c.id].souv;if(!freeStory(c.id))R.nextAt=VITE||ORDER.indexOf(c.id)<1?0:nextMorning();if(isNoelStory(c.id))drawBg();R.glands+=15;addBells(2);if(STORIES[c.id].end)STORIES[c.id].end();toast(`Souvenir reçu : ${STORIES[c.id].souv}. +18 glands, +2 clochettes`)}
     else toast("+3 glands");
-    if(storyDone(c.id)&&c.id!=="petitpois"&&!R.lure&&!metAny())setTimeout(firstLure,500);
+    // la première histoire enchaîne sur la deuxième (R.nextAt) : « reviens demain » seulement après la deuxième
+    if(storyDone(c.id)&&c.id!==ORDER[0]&&!R.lure&&!metAny())setTimeout(firstLure,500);
     else if(storyDone(c.id))setTimeout(wildNudge,600);
-    if(storyDone(c.id)&&c.id!=="petitpois")setTimeout(pushInvite,2500); // proposer les notifications, une fois
+    if(storyDone(c.id)&&c.id!==ORDER[0])setTimeout(pushInvite,2500); // proposer les notifications, une fois
     save();renderStory();renderHud();syncRain();
   });
   // une petite scène jouée avant les répliques (scenes.js) : les renards bougent, lancent, réagissent

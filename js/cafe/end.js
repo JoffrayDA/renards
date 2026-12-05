@@ -87,9 +87,12 @@ function endDay(){
   G=null;$("closed").hidden=false;$("hint").textContent="";renderDecor();dirty=true;
 }
 // l'invitation au refuge, après le premier jour réussi
+// Gaston, le dernier client du jour (game.js), demande à suivre : on arrive au refuge avec lui (05/12/2026, idée de Joffray)
 const CL_INV=()=>[["petitpois","joy",`Bravo ${ME()} ! Ton premier service est réussi !`],
-  ["petitpois","open","Le soir, quand le café ferme, je rentre au refuge, dans la clairière. Certains clients nous y suivent…"],
-  ["petitpois","joy","Et les pièces que tu gagnes ici servent aussi là-bas. Viens voir quand tu veux !"]];
+  ["gaston","shy","Euh… pardon. Moi, c'est Gaston. Je pêche. Enfin, j'essaie."],
+  ["gaston","open","Il paraît que vous avez une mare, chez vous, dans la clairière. Je pourrais venir avec vous ?"],
+  ["petitpois","joy","Bien sûr ! Le soir, on rentre au refuge. Le Café, c'est le travail ; là-bas, on souffle."],
+  ["petitpois","open","Et les pièces gagnées ici servent aussi là-bas. On y va ?"]];
 function goRefuge(){closeSheet();try{if(parent!==window&&parent.switchGame){parent.switchGame("clairiere.html");return}}catch(e){}location.href="clairiere.html"}
 function endNight(){
   const n=G.night,g=G.cfg.goal,e=G.earned,st=e>=g*1.7?3:e>=g*1.35?2:e>=g?1:0,prev=S.hwStars[n]||0;

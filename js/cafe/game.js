@@ -83,6 +83,9 @@ function spawn(){
   if(G.rng()<vipCh){vip=true;const pool=(G.noel?NOELF:HW&&(G.night||Math.random()<.7)?HWF:guests.length&&Math.random()<.6?guests:[...VIPS,...wildMet()]).filter(x=>!here.has(x.id));f=pool.length?pick(pool):null}
   // dans un quartier, les gens du quartier viennent souvent, mêlés aux habitués du premier café
   if(!f){vip=false;const pool=(G.it?[...WD().reg(),...REG]:REG.slice(0,Math.min(REG.length,4+2*(G.day-1)))).filter(x=>!here.has(x.id));f=pick(pool)}
+  // le dernier client du jour 1 est toujours Gaston : à la fin, il demande à venir au refuge (end.js, CL_INV) ; seul le renard change,
+  // pas sa commande, donc l'équilibrage reste le même (05/12/2026, idée de Joffray)
+  if(G.day===1&&!WORLD&&!G.it&&!G.noel&&!G.night&&!G.rush&&!G.tuto&&G.spawned===G.cfg.c-1&&!here.has("gaston")&&FOX.gaston){f=FOX.gaston;vip=false}
   // les VIP paient ×3 mais n'attendent que moitié moins longtemps
   const pat=G.cfg.pat*patMult()*(vip?.5:1);
   const costume=HW&&!G.noel&&!vip&&(G.night||Math.random()<.5)?pick(COSTUMES):""; // la nuit, tout le monde est déguisé

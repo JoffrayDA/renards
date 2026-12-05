@@ -32,7 +32,7 @@ const TU_STEPS=[
   {info:1,expr:"joy",say:()=>`Tu as tout compris, ${ME()} !`},
   {info:1,expr:"open",say:"Dans une vraie journée, il y a un objectif en pièces : la barre en haut de l'écran. Atteins-le pour gagner une étoile et ouvrir la journée suivante. Le top, c'est trois étoiles !"},
   {info:1,expr:"open",say:"Avec tes pièces, la boutique te donne des améliorations : un café plus rapide, des clients plus patients, de plus gros pourboires."},
-  {info:1,expr:"joy",say:"Et plus tard, je pourrai même t'aider à servir ! Allez, le jour 1 t'attend."}
+  {info:1,expr:"joy",say:"Et plus tard, je pourrai même t'aider à servir ! Allez, on ouvre pour de vrai : ta première journée commence !"}
 ];
 function startTuto(){
   closeSheet();newDay(1);G.tuto=1;G.cfg={...G.cfg,c:99};G.next=1e9;G.vit.croissant=0;S.tuto=1;save();
@@ -62,7 +62,10 @@ function tuTick(){if(!TU)return;const st=TU_STEPS[TU.i];if(!st)return;
   TU.fg.style.left=r.left+r.width/2+"px";TU.fg.style.top=r.top+Math.min(r.height/2,70)+"px"}
 // fin de la leçon (ou abandon depuis la pause) : rien n'est compté, on revient à la carte sur la fiche du jour 1
 function tuEnd(done){if(!TU)return;TU.el.remove();TU.fg.remove();TU.cat.remove();document.querySelectorAll(".tfocus").forEach(x=>x.classList.remove("tfocus"));TU=null;
-  if(!done)return;G=null;$("closed").hidden=false;$("hint").textContent="";dirty=true;save();openMap();daySheet(1)}
+  if(!done)return;G=null;$("closed").hidden=false;$("hint").textContent="";dirty=true;save();
+  // une partie neuve enchaîne directement sur le jour 1 (05/12/2026, Joffray : accompagner le joueur jusqu'au bout de son premier service)
+  if(!S.stars[1]){closeSheet();newDay(1);return}
+  openMap();daySheet(1)}
 // l'Apprenti serveur, juste acheté : le compagnon explique ce qu'il fait (Joffray, 07/11/2026)
 function serveurTalk(){const b=buddy();
   itTalk([[b,"joy",`Me voilà apprenti serveur ! Pendant le service, je m'assois à côté du comptoir.`],

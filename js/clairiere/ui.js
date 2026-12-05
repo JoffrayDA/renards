@@ -142,12 +142,14 @@ function ppTip(k,then,peek){const L=PP_TIPS[k];
   if(!L||R.tips[k]||!R.intro||(typeof gameOn!=="undefined"&&gameOn)||!$("talk").hidden){if(then)then();return}
   R.tips[k]=1;save();
   talk(L.map(([e,t],i)=>["petitpois",e,t,i===0?()=>{try{if(!houseEl)actNear("petitpois","me")}catch(x){}}:undefined]),then,peek)}
+// on arrive avec Gaston, le dernier client du premier jour au Café (05/12/2026, idée de Joffray) ; son histoire est la première (ORDER)
 const INTRO=[
-  ["petitpois","joy",`${ME()} ! Te voilà ! J'ai gardé la maison toute la journée.`],
-  ["petitpois","shy","Enfin… j'ai surtout dormi sous le porche."],
+  ["petitpois","joy",`Et voilà, ${ME()} : la clairière ! Notre refuge.`],
+  ["gaston","surprise","Oh… Une maison, des lanternes… Et la mare ! Elle est encore plus belle qu'on le disait."],
+  ["petitpois","joy","Bienvenue au refuge, Gaston ! Ici, tout le monde peut se poser."],
   ["petitpois","open","Tu sais, d'autres renards vont venir vivre ici. Chacun a son histoire, tu verras."],
   ["petitpois","surprise","Et dans la forêt, il y a des renards sauvages ! Ils sentent la nourriture de très loin. Essaie de remplir la gamelle."],
-  ["petitpois","joy","Les pièces que tu gagnes au Café servent ici aussi : objets, déco… Le Café, c'est le travail ; ici, on souffle."]
+  ["petitpois","joy","Le Café, c'est le travail ; ici, on souffle. Et les pièces gagnées là-bas servent ici aussi : objets, déco…"]
 ];
 const arrLines=id=>[[id,"joy",`Bonsoir ${ME()} ! Ton café m'a tellement plu que j'ai suivi ta trace jusqu'ici. Je peux rester ?`],
   ["petitpois","joy",`Bienvenue au refuge, ${nameOf(id)} ! Il y a de la place pour tout le monde.`]];

@@ -38,7 +38,9 @@ $("b-bowl").onclick=()=>ppTip("gamelle",bowlSheet);$("goal").onclick=()=>{if(!cu
 // au tout premier passage, Petit Pois accueille Roussette ; ensuite, les nouvelles depuis la dernière visite
 // longueur des histoires de Noël, lue par l'accueil pour savoir si un chapitre attend (noelWait dans index.html)
 {const L={};for(const k of NOEL_ORDER)if(STORIES[k])L[k]=beats(k).length;if(JSON.stringify(R.noelLen)!==JSON.stringify(L)){R.noelLen=L;save()}}
-if(!R.intro)talk(INTRO,()=>{R.intro=1;save();showNews()});else showNews();
+// Gaston arrive avec nous (il était le dernier client du jour 1) : il entre par la forêt pendant l'accueil
+if(!R.intro){try{if(!isRes("gaston")&&!storyDone("gaston"))comeIn("gaston",{id:"act-gaston",x:262,y:392,poses:["sit"]})}catch(e){}
+  talk(INTRO,()=>{R.intro=1;save();showNews()})}else showNews();
 renderStory();envieTick();drawBell();pushSync(pushPlan());
 if(togGot.length)toast(togGot.map(([id,n])=>`${FOX[id].name} a passé ${n} journée${n>1?"s":""} avec toi au Café : +${n} cœur${n>1?"s":""}.`).join(" "));
 
