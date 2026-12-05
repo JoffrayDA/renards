@@ -56,8 +56,9 @@ const ME_PAL=["#e2546e","#f4877a","#f2a35c","#f2c45a","#a9d68f","#5ea86c","#7fd0
 const ME_MCOL=["taches","liste","coeur","neige","pepites","oeil","masque"]; // les motifs dont on choisit la couleur
 // les rubriques à choix (le reste : curseurs et couleurs)
 // prix relevés le 05/12/2026 (Joffray : « les tenues sont vraiment pas chères, il faut pas qu'un joueur achète tout directement ») :
-// tout le look ×3, en pièces comme en clochettes ; ce qui est déjà acheté reste à soi
-for(const L of [ME_FUR,ME_MARK,ME_ACC,ME_NECK,ME_FACE,ME_HELD,ME_EYE,ME_EYES,ME_NOSE,ME_TAIL,ME_SHAPE])for(const it of L){if(it.p)it.p*=3;if(it.b)it.b*=3}
+// tout le look ×2, en pièces comme en clochettes (×3 d'abord : d'après --economie, un joueur qui finit tout le jeu a environ
+// 50 000 à 80 000 pièces libres, le look ×3 en coûtait 185 000 ; ×2 = environ 123 000, la moitié à la fin du jeu) ; ce qui est déjà acheté reste à soi
+for(const L of [ME_FUR,ME_MARK,ME_ACC,ME_NECK,ME_FACE,ME_HELD,ME_EYE,ME_EYES,ME_NOSE,ME_TAIL,ME_SHAPE])for(const it of L){if(it.p)it.p*=2;if(it.b)it.b*=2}
 const ME_LIST={c:ME_FUR,m:ME_MARK,y:ME_EYE,ys:ME_EYES,n:ME_NOSE,q:ME_TAIL,a:ME_ACC,k:ME_NECK,v:ME_FACE,p:ME_HELD};
 const ME_TABS=[["corps","Corps"],["visage","Visage"],["tenue","Tenue"],["objet","Objets"]];
 // l'ancien accessoire unique (a) pouvait être une écharpe, un nœud, des lunettes ou l'étoile : ils passent dans leur rubrique ;
