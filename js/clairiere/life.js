@@ -7,7 +7,8 @@ const foxes=[];
 // toujours là : ceux de l'histoire en cours, et Boule-de-Neige pendant son record (noel.js)
 const mustHere=()=>[...storyFoxes(),...(typeof gardenCleared==="function"&&gardenCleared()&&R.res.bouleneige?["bouleneige"]:[])];
 function presentIds(){
-  const ids=Object.keys(R.res).filter(id=>!noelAway(id)); if(ids.length<=MAXHERE)return ids; // les invités de Noël repartent après le 6 janvier
+  // Mamie Brindille tient son stand pendant Noël (atelier.js) : elle ne vient que pour une histoire
+  const ids=Object.keys(R.res).filter(id=>!noelAway(id)&&!(id==="brindille"&&typeof standBusy==="function"&&standBusy()&&!mustHere().includes(id))); if(ids.length<=MAXHERE)return ids; // les invités de Noël repartent après le 6 janvier
   const block=R.bowl&&R.bowl.type==="croquettes"&&R.here?R.here.block:Math.floor(Date.now()/(4*36e5));
   // ceux de l'histoire en cours et les nouveaux venus du jour sont toujours là, même arrivés en cours de route (Joffray devait recharger)
   const fresh=ids.filter(id=>Date.now()-R.res[id].at<864e5||(R.env&&R.env.cur&&R.env.cur.id===id)); // et celui qui a une petite envie

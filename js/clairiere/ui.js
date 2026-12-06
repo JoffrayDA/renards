@@ -143,12 +143,12 @@ R.tips=R.tips||{};
 // la première fois : Petit Pois vient et explique, puis then() ; sinon then() tout de suite
 // Noël (05/12/2026, Joffray : « je savais même pas qu'il était là », « un petit dialogue rapide avec Mamie Brindille ») :
 // la première fois qu'on ouvre l'onglet Noël de la boutique, Mamie explique en quatre répliques
-function noelHello(){talk([
+function noelHello(then){talk([
   ["brindille","joy",`Te voilà, ${ME()} ! C'est Noël : j'ai sorti mes aiguilles.`],
   ["brindille","open",`Chaque renard peut avoir son bonnet et son écharpe. Je les tricote contre ${PEL_COST} pelotes la pièce.`],
   ["me","surprise","Et les pelotes, je les trouve où ?"],
   ["brindille","open","La quête de Noël du jour en donne. Sinon, elles s'achètent ici, en sucres d'orge."],
-  ["brindille","joy","Les sucres d'orge, c'est au Café : le calendrier de l'Avent et les Nuits de Noël."]],()=>shopSheet("noel"),false)}
+  ["brindille","joy","Les sucres d'orge, c'est au Café : le calendrier de l'Avent et les Nuits de Noël."]],then||(()=>shopSheet("noel")),false)}
 function ppTip(k,then,peek){const L=PP_TIPS[k];
   if(!L||R.tips[k]||!R.intro||(typeof gameOn!=="undefined"&&gameOn)||!$("talk").hidden){if(then)then();return}
   R.tips[k]=1;save();
@@ -178,7 +178,7 @@ $("sheet").onclick=e=>{if(e.target.id==="sheet"||e.target.closest("[data-close]"
   else if(b.dataset.crop){const [i,k]=b.dataset.crop.split("|");plantCrop(+i,k)}
   else if(b.dataset.buyp)buyBowlPot(b.dataset.buyp);
   else if(b.dataset.dbuy)buyDeco(b.dataset.dbuy,b.dataset.dgl!==undefined);
-  else if(b.dataset.dtab==="noel"&&!R.tips.noel){R.tips.noel=1;save();closeSheet();noelHello()}
+  else if(b.dataset.dtab==="noel"&&!R.tips.noel){R.tips.noel=1;save();shopDot();closeSheet();noelHello()}
   else if(b.dataset.dtab)shopSheet(b.dataset.dtab);
   else if(b.dataset.dput)decoStart(b.dataset.dput);
   else if(b.dataset.deco)decoStart(null,b.dataset.deco);

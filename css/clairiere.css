@@ -410,6 +410,11 @@ h1 .la{font-style:normal}
 .obj.bad svg{opacity:.45;filter:drop-shadow(0 0 4px #e0505a)}
 .dchip svg{max-height:100%}
 /* l'atelier de Noël (atelier.js) */
+.stand{position:absolute;transform:translate(-51.3%,-91%);border:0;padding:0;background:none;cursor:pointer;pointer-events:auto}.stand svg{display:block;width:100%;overflow:visible}
+.stand .knit{animation:stknit .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}.stand .k2{animation-delay:-.25s}
+@keyframes stknit{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.stmark{position:absolute;width:0;height:0}.stmark .mark{pointer-events:auto;cursor:pointer;filter:drop-shadow(0 0 5px rgba(255,250,225,.95))}.stmark .mark::after{content:"";position:absolute;inset:-14px}
+.decoing .stand,.decoing .stmark{pointer-events:none}.decoing .stmark .mark{display:none}
 .tengrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .tencard{background:var(--card-2);border-radius:16px;padding:8px;text-align:center}
 .tencard .pic{background:#e6f0f8;border-radius:12px;aspect-ratio:1}.tencard .pic svg{display:block;width:100%}
@@ -562,6 +567,9 @@ h1 .la{font-style:normal}
 .cpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .cptile{position:relative;background:var(--card-2);border-radius:16px;padding:6px 6px 8px;text-align:center;border:2px solid transparent}
 .cptile.on{border-color:var(--good,#4f9a3e);background:#eef7e6}
+.cptile.fresh{border-color:#e0564f;box-shadow:0 0 0 3px #fde0dc}
+/* pastille rouge sur un bouton du bas (coin préféré pas encore vu, atelier de Noël) */
+.actions .btn.hasdot{position:relative}.actions .btn.hasdot::after{content:"";position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:50%;background:#e0564f;border:2px solid #fffaf2}
 .cptile.off .cpo{opacity:.35;filter:grayscale(1)}
 .cpo{height:58px;display:flex;align-items:flex-end;justify-content:center}.cpo svg{max-height:58px;max-width:90%}
 .cpf{position:absolute;right:4px;top:4px;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--ink);overflow:hidden}.cpf svg{width:100%;height:100%;display:block}

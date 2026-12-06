@@ -260,8 +260,10 @@ function shopSheet(tab){if(tab)shopTab=tab;
     :shopTab==="mes"?(own.length?sec(false,"Clairière")+sec(true,"Maison"):`<p class="sub">Aucun objet pour l'instant. Va voir le catalogue !</p>`)+cpHTML()
     :shopTab==="noel"?noelTab():objList();
   openSheet(`<h2>Boutique</h2><div class="wallet"><span>${coinIcon()} ${cafeCoins()}</span><span>${bellSVG} ${bellsN()}</span><span>${acornSVG()} ${R.glands}</span>${atelierOn()?`<span>${sucreSVG} ${sucresN()}</span><span>${pelSVG} ${pelN()}</span>`:""}</div>
-    <div class="tabs">${[["jour","Catalogue"],["mes","Mes objets"],["refuge","Refuge"],...(atelierOn()?[["noel","Noël"]]:[])].map(([k,n])=>`<button class="tab${shopTab===k?" on":""}" data-dtab="${k}" type="button">${n}${k==="noel"&&!R.tips.noel?`<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#e0564f;margin-left:5px;vertical-align:middle"></i>`:""}</button>`).join("")}</div>${body}
-`)}
+    <div class="tabs">${[["jour","Catalogue"],["mes","Mes objets"],["refuge","Refuge"],...(atelierOn()?[["noel","Noël"]]:[])].map(([k,n])=>`<button class="tab${shopTab===k?" on":""}" data-dtab="${k}" type="button">${n}${(k==="noel"&&!R.tips.noel)||(k==="mes"&&cpUnseen()&&shopTab!=="mes")?`<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#e0564f;margin-left:5px;vertical-align:middle"></i>`:""}</button>`).join("")}</div>${body}
+`);
+  // un coin préféré tout neuf : on descend jusqu'à lui, puis la pastille s'en va
+  if(shopTab==="mes"&&cpUnseen()){const t=$("sheet-in").querySelector(".cptile.fresh");if(t)setTimeout(()=>t.scrollIntoView({block:"center",behavior:"smooth"}),250);R.cpNew=[];save();shopDot()}}
 const dTile=(cls,pic,name,desc,small,btn)=>`<div class="dtile${cls}"><button class="dpic" data-dinfo type="button">${pic}</button><b>${name}</b>${small?`<small>${small}</small>`:""}<p class="ddesc">${desc}</p>${btn}</div>`;
 
 /* ---------- dans la scène et dans la maison ---------- */
@@ -413,9 +415,15 @@ const cpKeys=()=>Object.keys(DECO).filter(k=>DECO[k].fav&&DECO[k].seat&&(!DECO[k
 const cpN=()=>Object.keys(R.cp||{}).filter(k=>DECO[k]).length;
 function cpFind(k,id){R.cp=R.cp||{};if(R.cp[k]||!DECO[k]||DECO[k].fav!==id||!R.res[id])return;
   R.cp[k]=Date.now();R.glands+=20;addBells(3);const n=cpN(),g=CP_GOALS.find(([m])=>m===n);
-  let msg=`${nameOf(id)} a trouvé son coin préféré : ${DECO[k].name.toLowerCase()} ! +20 glands, +3 clochettes.`;
-  if(g){const m=meB(),fur=ME_FUR.find(x=>x.id===g[1]);m.own["c:"+g[1]]=1;mePut(m);msg+=` ${n} coins préférés : le pelage « ${fur.name} » est à toi (C'est toi, dans le carnet) !`}
-  save();renderHud();bip("cheer");toast(msg)}
+  if(g){const m=meB();m.own["c:"+g[1]]=1;mePut(m)}
+  // plus de grande bulle (06/12/2026, Joffray : « beaucoup trop gros ») : des cœurs sur le renard, et une pastille rouge
+  // sur Boutique et Mes objets jusqu'à ce qu'on regarde les coins préférés (R.cpNew)
+  R.cpNew=[...(R.cpNew||[]),k];save();renderHud();shopDot();try{actEmote(id,"coeur")}catch(e){}}
+// la pastille rouge du bouton Boutique : un coin préféré pas encore vu, ou l'atelier de Noël jamais ouvert
+const cpUnseen=()=>!!(R.cpNew&&R.cpNew.length);
+// (sans place pour le stand de Mamie Brindille, petit écran large : l'onglet Noël jamais ouvert garde aussi la pastille)
+function shopDot(){$("b-obj").classList.toggle("hasdot",cpUnseen()||(typeof standOn==="function"&&atelierOn()&&!R.tips.noel&&!standOn()))}
+shopDot();
 // juste après avoir posé des objets : chaque fan présent dehors, libre, accourt vers le sien
 function cpCall(){if(decoMode)return;for(const d of R.deco.out){const o=DECO[d.k];if(!o.fav||(R.cp||{})[d.k])continue;
   const f=foxes.find(x=>x.id===o.fav&&!x.inside&&!x.walk&&!x.wild),sp=SPOT["dc"+d.u];if(!f||!sp||taken(sp)||isTarget(f.id)||!$("talk").hidden)continue;
@@ -423,4 +431,4 @@ function cpCall(){if(decoMode)return;for(const d of R.deco.out){const o=DECO[d.k
 function cpHTML(){const ks=cpKeys(),n=cpN(),next=CP_GOALS.find(([m])=>m>n),tot=ks.length;
   return `<div class="dsec"><h3 class="sec">Coins préférés · ${n} / ${tot}</h3></div><p class="sub">Chaque objet a son renard fan : pose-le, il accourt.${next?` Encore ${next[0]-n} pour un pelage rare.`:""}</p>
     <div class="cpgrid">${ks.map(k=>{const id=DECO[k].fav,on=!!(R.cp||{})[k],mine=R.deco.inv[k]||allDeco().some(d=>d.k===k);
-      return `<div class="cptile${on?" on":""}${mine?"":" off"}"><div class="cpo">${dSvg(k,"all")}</div><div class="cpf">${foxArt(FOX[id],{portrait:1,expr:"joy",sil:!on})}</div><b>${on?nameOf(id):"???"}</b><small>${DECO[k].name}</small></div>`}).join("")}</div>`}
+      return `<div class="cptile${on?" on":""}${mine?"":" off"}${(R.cpNew||[]).includes(k)?" fresh":""}"><div class="cpo">${dSvg(k,"all")}</div><div class="cpf">${foxArt(FOX[id],{portrait:1,expr:"joy",sil:!on})}</div><b>${on?nameOf(id):"???"}</b><small>${DECO[k].name}</small></div>`}).join("")}</div>`}

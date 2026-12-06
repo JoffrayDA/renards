@@ -29,7 +29,8 @@ const sapinStar=()=>storyDone("barbeneige")||!!R.noelStar||(goldStar()&&sapinSta
 // les lanternes de gauche laissent la place au sapin dès qu'il a grandi (scene.js)
 function noelLampsL(){const s=sapinStage();return s&&s!=="0"?[[90,206]]:null}
 // pas d'objet de déco sur le sapin (deco.js)
-function noelNo(){const s=sapinStage();return s?[[60,272,s==="0"?24:44]]:[]}
+// ni sur le stand de Mamie Brindille (atelier.js)
+function noelNo(){const s=sapinStage(),L=s?[[60,272,s==="0"?24:44]]:[];if(typeof standBusy==="function"&&standBusy())L.push([standAt.x+8,standAt.y-40,66]);return L}
 
 /* ---------- les histoires ---------- */
 Object.assign(STORIES,{

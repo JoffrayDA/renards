@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stand de l'atelier de Mamie Brindille</title>
+<style>
+body{margin:0;padding:16px;background:#f6ece4;color:#5b4250;font:14px system-ui,sans-serif}
+h1{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+figure{margin:0}
+figure svg{display:block;width:100%;border:3px solid #5b4250;border-radius:18px}
+figcaption{font-size:13px;text-align:center;margin-top:6px}
+figcaption b{display:block;font-size:15px}
+.bar{margin:0 0 12px}
+.bar button{font:700 13px system-ui;border:2px solid #5b4250;border-radius:12px;background:#fffaf2;color:#5b4250;padding:6px 12px;cursor:pointer}
+.bar button.on{background:#f59a8b;color:#fff}
+.smoke{animation:smoke 4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes smoke{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:.85}100%{transform:translate(10px,-34px) scale(1.6);opacity:0}}
+.knit{animation:knit .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes knit{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.bob{animation:bob 1.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.swing{animation:swing 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+</svg>
+<h1>Le stand de Mamie Brindille</h1>
+<p>Posé dans la clairière pendant Noël (en bas à droite, sous le banc). Mamie tricote devant, un « ! » quand il y a quelque chose à faire. Le toucher ouvre l'atelier.</p>
+<div class="bar"><button id="jour" class="on" type="button">Jour</button> <button id="nuit" type="button">Nuit</button></div>
+<div class="grid" id="out"></div>
+<script src="../js/cafe/foxes.js"></script>
+<script src="../js/foxart.js"></script>
+<script>
+/* Planche : trois stands pour l'atelier de Noël de Mamie Brindille, à l'échelle de la clairière (un renard ≈ 34 unités). */
+let NIGHT=false;
+const L=(w=2.6)=>`stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const sh=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#sh)"/>`;
+function defs(){const g=(id,a,b,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  return `<defs>${g("snow",NIGHT?"#aab4d8":"#eef3f9",NIGHT?"#c4cbe6":"#f8fbfd")}${g("log","#f2c78f","#d9a26a")}${g("logD","#d9a26a","#b9834f")}
+  ${g("roofP","#f3a7b4","#d97a8e")}${g("roofL","#c9b2e6","#9d84c8")}${g("snowRoof","#ffffff","#dfe9f4")}
+  ${g("glass",NIGHT?"#fff1b8":"#cfe6f3",NIGHT?"#ffbe62":"#9fc7de",1,1)}${g("cloth","#fffaf2","#f2e2d0")}${g("wood","#c48a58","#9a6a48",1,0)}
+  <radialGradient id="sh"><stop offset="0" stop-color="#7a8fbf" stop-opacity=".45"/><stop offset="1" stop-color="#9fb0d6" stop-opacity="0"/></radialGradient>
+  <radialGradient id="warm"><stop offset="0" stop-color="#ffd98a" stop-opacity=".8"/><stop offset=".5" stop-color="#ffc56a" stop-opacity=".3"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>
+  <pattern id="vichy" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fffaf2"/><rect width="4" height="8" fill="#f6b8c4" opacity=".6"/><rect width="8" height="4" fill="#f6b8c4" opacity=".6"/></pattern>
+  </defs>`}
+// petits morceaux
+const pel=(x,y,r,c,d)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${L(1.8)}/><path d="M${x-r*.7} ${y-r*.3} q${r*.7} ${r*.5} ${r*1.4} ${-r*.2} M${x-r*.8} ${y+r*.2} q${r*.8} ${r*.5} ${r*1.6} ${-r*.2} M${x-r*.4} ${y+r*.7} q${r*.5} 0 ${r} ${-r*.6}" fill="none" stroke="${d}" stroke-width="1.2" stroke-linecap="round"/>`;
+const sock=(x,y,c,s="#fffaf2")=>`<path d="M${x-3} ${y} v9 q0 4 4 4 h5 v-4 h-4 v-9Z" fill="${c}" ${L(1.5)}/><path d="M${x-3} ${y+3} h5" stroke="${s}" stroke-width="1.6"/>`;
+const hat=(x,y,c,p="#fffaf2")=>`<path d="M${x-6} ${y+9} q0 -10 6 -10 q6 0 6 10Z" fill="${c}" ${L(1.5)}/><rect x="${x-7}" y="${y+7}" width="14" height="4" rx="2" fill="${p}" ${L(1.4)}/><circle cx="${x}" cy="${y-2}" r="2.6" fill="${p}" ${L(1.3)}/>`;
+const scarf=(x,y,c,p="#fffaf2")=>`<path d="M${x-3} ${y} h6 v16 h-6Z" fill="${c}" ${L(1.5)}/><path d="M${x-3} ${y+5} h6 M${x-3} ${y+10} h6" stroke="${p}" stroke-width="1.6"/><path d="M${x-2} ${y+16} v3 M${x} ${y+16} v3 M${x+2} ${y+16} v3" stroke="${INK}" stroke-width="1.2"/>`;
+const lamp=(x,y)=>`${NIGHT?`<circle cx="${x}" cy="${y+6}" r="22" fill="url(#warm)"/>`:""}<g class="swing"><path d="M${x} ${y-4} v4" stroke="${INK}" stroke-width="1.4"/><rect x="${x-4}" y="${y}" width="8" height="10" rx="2" fill="${NIGHT?"#ffe08a":"#fff3c8"}" ${L(1.6)}/><path d="M${x-5} ${y} h10" stroke="${INK}" stroke-width="2" stroke-linecap="round"/></g>`;
+// Mamie Brindille qui tricote (foxArt + aiguilles et pelote devant elle)
+function mamie(x,y,w=40){const f=FOX.brindille;let s=foxArt(f,{pose:"sit",expr:"joy"});const h=w*116/120;
+  s=s.replace("<svg ",`<svg x="${x-w/2}" y="${y-h*.93}" width="${w}" height="${h}" `);
+  return sh(x,y,w*.5,4)+s+`<g transform="translate(${x} ${y-w*.28})"><g class="knit"><path d="M-7 -6 L-1 4" stroke="#b9a4d6" stroke-width="1.6" stroke-linecap="round"/></g><g class="knit" style="animation-delay:-.25s"><path d="M7 -6 L1 4" stroke="#b9a4d6" stroke-width="1.6" stroke-linecap="round"/></g>
+    <path d="M-4 3 q4 5 8 0 l-1 4 q-3 2 -6 0Z" fill="#f6a5b4" ${L(1.3)}/></g>`+pel(x+w*.42,y-4,4.5,"#9ec3ef","#6f9bd0")+`<path d="M${x+w*.42-4} ${y-6} Q${x+8} ${y-18} ${x+2} ${y-w*.28+6}" fill="none" stroke="#9ec3ef" stroke-width="1.3"/>`}
+const bang=(x,y)=>`<g class="bob"><circle cx="${x}" cy="${y}" r="9" fill="#ffd44a" ${L(2)}/><path d="M${x} ${y-5} v6" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><circle cx="${x}" cy="${y+4.2}" r="1.5" fill="${INK}"/></g>`;
+const ground=()=>`<rect width="200" height="170" fill="url(#snow)"/>${NIGHT?`<rect width="200" height="170" fill="#2f3672" opacity=".18"/>`:""}<path d="M0 60 Q50 54 100 60 T200 58" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>`;
+
+// A : chalet de marché de Noël (rondins, toit enneigé, comptoir, guirlande de chaussettes, enseigne pelote)
+function A(){let s=sh(100,146,70,9);
+  s+=`<rect x="44" y="70" width="112" height="70" fill="url(#log)" ${L()}/>${[84,98,112,126].map(y=>`<path d="M46 ${y} H154" stroke="#c48a58" stroke-width="2"/>`).join("")}
+  <rect x="56" y="78" width="88" height="34" rx="3" fill="${NIGHT?"#7a4d3a":"#8a5a3a"}" ${L(2.2)}/>${NIGHT?`<rect x="58" y="80" width="84" height="30" fill="url(#warm)"/>`:""}
+  ${pel(70,104,6,"#f6a5b4","#d9788c")}${pel(84,106,5,"#9ec3ef","#6f9bd0")}${pel(128,104,6,"#b9a4d6","#8a74b0")}${hat(114,94,"#a8d8a0")}
+  <rect x="50" y="110" width="100" height="9" rx="3" fill="url(#logD)" ${L(2.2)}/>
+  <path d="M56 119 h88 v14 q-11 6 -22 0 q-11 6 -22 0 q-11 6 -22 0 q-11 6 -22 0Z" fill="url(#vichy)" ${L(1.8)}/>
+  <path d="M30 74 L100 34 L170 74Z" fill="url(#roofP)" ${L()}/><path d="M30 74 L100 32 L170 74 Q160 80 150 74 Q140 81 128 74 Q116 81 104 74 Q92 81 80 74 Q68 81 56 74 Q44 80 30 74Z" fill="url(#snowRoof)" ${L(2.2)}/>
+  <path d="M50 76 Q100 92 150 76" fill="none" stroke="${INK}" stroke-width="1.2"/>
+  ${[[60,"#f6a5b4"],[78,"#9ec3ef"],[96,"#ffd44a"],[114,"#a8d8a0"],[132,"#b9a4d6"]].map(([x,c],i)=>`<g class="swing" style="animation-delay:${-i*.4}s">${sock(x,79+Math.sin((x-50)/100*Math.PI)*8-2,c)}</g>`).join("")}
+  <g class="swing"><path d="M100 36 v6" stroke="${INK}" stroke-width="1.6"/><circle cx="100" cy="50" r="9" fill="#fffaf2" ${L(2)}/>${pel(100,50,6,"#f6a5b4","#d9788c")}<path d="M93 43 L104 56 M107 43 L96 56" stroke="#b9a4d6" stroke-width="1.6" stroke-linecap="round"/></g>
+  ${lamp(36,78)}${lamp(164,78)}`;
+  return s+mamie(168,152,48)+bang(168,96)}
+
+// B : en plein air, fauteuil à bascule sous un auvent rayé, corde à linge de bonnets et d'écharpes
+function B(){let s=sh(100,148,78,9);
+  s+=`<path d="M30 140 V54 M170 140 V54" stroke="url(#wood)" stroke-width="5" stroke-linecap="round"/><path d="M30 140 V54 M170 140 V54" stroke="${INK}" stroke-width="7" stroke-linecap="round" opacity=".0"/>
+  <rect x="27" y="52" width="6" height="90" rx="2" fill="url(#wood)" ${L(2)}/><rect x="167" y="52" width="6" height="90" rx="2" fill="url(#wood)" ${L(2)}/>
+  <path d="M20 58 L100 34 L180 58 Z" fill="#fffaf2" ${L()}/>${[0,1,2,3].map(i=>`<path d="M${20+i*40+0} ${58-i*0} L100 34 L${40+i*40} ${58}Z" fill="#e0564f" opacity=".85"/>`).join("")}<path d="M20 58 L100 34 L180 58Z" fill="none" ${L()}/>
+  <path d="M20 58 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0" fill="#fffaf2" ${L(2)}/>
+  <path d="M22 56 Q100 22 178 56" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M33 80 Q100 96 167 80" fill="none" stroke="${INK}" stroke-width="1.3"/>
+  ${[[46,hat,"#f6a5b4"],[64,scarf,"#9ec3ef"],[84,sock,"#ffd44a"],[118,hat,"#a8d8a0"],[136,scarf,"#b9a4d6"],[154,sock,"#f6a5b4"]].map(([x,fn,c],i)=>`<g class="swing" style="animation-delay:${-i*.3}s">${fn(x,83+Math.sin((x-33)/134*Math.PI)*8-(fn===hat?1:0),c)}</g>`).join("")}
+  <path d="M64 142 Q90 150 120 142" fill="none" stroke="#9a6a48" stroke-width="4" stroke-linecap="round"/><path d="M64 142 Q90 150 120 142" fill="none" ${L(1.4)}/>
+  <rect x="74" y="98" width="38" height="8" rx="3" fill="url(#wood)" ${L(2)}/><path d="M76 106 L72 142 M110 106 L114 142 M74 98 V84 Q74 78 80 78 H106 Q112 78 112 84 V98" fill="none" stroke="#9a6a48" stroke-width="4" stroke-linecap="round"/><path d="M74 98 V84 Q74 78 80 78 H106 Q112 78 112 84 V98" fill="none" ${L(1.4)}/>
+  <rect x="76" y="92" width="34" height="9" rx="4" fill="url(#vichy)" ${L(1.6)}/>
+  <path d="M128 140 L132 118 H156 L160 140Z" fill="#c99a6a" ${L(2)}/><path d="M131 125 H157 M130 132 H158" stroke="#9a6a48" stroke-width="1.4"/>${pel(138,116,5,"#f6a5b4","#d9788c")}${pel(149,114,5.5,"#b9a4d6","#8a74b0")}${pel(144,108,4.5,"#9ec3ef","#6f9bd0")}
+  ${lamp(30,62)}${lamp(170,62)}`;
+  return s+mamie(93,100,46)+bang(93,40)}
+
+// C : roulotte lilas (toit rond, cheminée qui fume, fenêtre ronde, marchepied plein de pelotes)
+function C(){let s=sh(96,148,74,9);
+  s+=`<rect x="40" y="62" width="108" height="64" rx="8" fill="#fffaf2" ${L()}/>${[52,64,76,88,100,112,124,136].map(x=>`<path d="M${x} 66 V122" stroke="#f2dccd" stroke-width="3"/>`).join("")}
+  <path d="M32 66 Q94 22 156 66 Q150 72 144 66 Q94 34 44 66 Q38 72 32 66Z" fill="url(#roofL)" ${L()}/><path d="M36 64 Q94 24 152 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M36 64 Q94 24 152 64" fill="none" stroke="#dfe9f4" stroke-width="1.4"/>
+  <rect x="120" y="22" width="9" height="20" fill="#8a8078" ${L(2)}/><rect x="117" y="19" width="15" height="5" rx="2" fill="#6f665e" ${L(1.8)}/>
+  <circle class="smoke" cx="124" cy="14" r="5" fill="#fff" opacity=".8"/><circle class="smoke" style="animation-delay:-2s" cx="126" cy="8" r="4" fill="#fff" opacity=".7"/>
+  <circle cx="70" cy="90" r="14" fill="url(#glass)" ${L(2.4)}/><path d="M70 76 V104 M56 90 H84" stroke="#9a6a48" stroke-width="2"/><path d="M54 104 q16 -6 32 0" fill="url(#vichy)" ${L(1.6)}/>
+  <rect x="96" y="76" width="26" height="46" rx="11" fill="url(#roofL)" ${L(2.2)}/><circle cx="116" cy="100" r="1.8" fill="${INK}"/>${hat(109,64,"#f6a5b4")}
+  <circle cx="58" cy="132" r="13" fill="#f6a5b4" ${L(2.4)}/><circle cx="58" cy="132" r="3" fill="#fffaf2" ${L(1.6)}/>${[0,60,120].map(a=>`<path d="M${58+13*Math.cos(a*Math.PI/180)} ${132+13*Math.sin(a*Math.PI/180)} L${58-13*Math.cos(a*Math.PI/180)} ${132-13*Math.sin(a*Math.PI/180)}" stroke="${INK}" stroke-width="1.6"/>`).join("")}
+  <circle cx="130" cy="132" r="13" fill="#f6a5b4" ${L(2.4)}/><circle cx="130" cy="132" r="3" fill="#fffaf2" ${L(1.6)}/>${[0,60,120].map(a=>`<path d="M${130+13*Math.cos(a*Math.PI/180)} ${132+13*Math.sin(a*Math.PI/180)} L${130-13*Math.cos(a*Math.PI/180)} ${132-13*Math.sin(a*Math.PI/180)}" stroke="${INK}" stroke-width="1.6"/>`).join("")}
+  <rect x="98" y="124" width="22" height="5" rx="2" fill="url(#wood)" ${L(1.6)}/><rect x="100" y="134" width="18" height="5" rx="2" fill="url(#wood)" ${L(1.6)}/>${pel(104,120,4.5,"#9ec3ef","#6f9bd0")}${pel(114,121,4,"#ffd44a","#d9a62a")}
+  <path d="M44 66 Q94 80 144 66" fill="none" stroke="${INK}" stroke-width="1.2"/>${[[56,"#9ec3ef"],[80,"#ffd44a"],[132,"#a8d8a0"]].map(([x,c],i)=>`<g class="swing" style="animation-delay:${-i*.5}s">${sock(x,68+Math.sin((x-44)/100*Math.PI)*5,c)}</g>`).join("")}
+  ${lamp(150,74)}`;
+  return s+mamie(172,152,48)+bang(172,96)}
+
+const V=[["A","Le chalet du marché",A,"Chalet en rondins, toit rose sous la neige, comptoir avec pelotes et bonnet, guirlande de chaussettes, enseigne pelote et aiguilles. Mamie tricote à côté."],
+  ["B","Le fauteuil sous l'auvent",B,"En plein air : Mamie dans son fauteuil à bascule, sous un auvent rayé rouge, corde à linge de bonnets et d'écharpes, panier de pelotes."],
+  ["C","La roulotte",C,"Roulotte lilas à roues roses, cheminée qui fume, fenêtre ronde, marchepied plein de pelotes. Mamie tricote devant."]];
+function render(){document.getElementById("out").innerHTML=V.map(([k,t,fn,d])=>`<figure><svg viewBox="0 0 200 170">${defs()}${ground()}<g filter="url(#wobble)">${fn()}</g></svg><figcaption><b>${k} · ${t}</b>${d}</figcaption></figure>`).join("")}
+for(const id of ["jour","nuit"])document.getElementById(id).onclick=()=>{NIGHT=id==="nuit";document.querySelectorAll(".bar button").forEach(b=>b.classList.toggle("on",b.id===id));render()};
+render();
+</script>
+</body>
+</html>
