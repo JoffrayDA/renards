@@ -5,35 +5,45 @@
    ce qui est tricoté se porte toute l'année. */
 const pelSVG=`<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="${INK}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M16 17 q4 2 6 -1" fill="none"/><circle cx="11" cy="12" r="8" fill="#f6a5b4"/><path d="M5 9 q6 3 12 -2 M4 13 q7 4 14 -2 M7 18 q5 0 10 -5" fill="none" stroke="#d9788c" stroke-width="1.4"/></g></svg>`;
 // la boutique de Noël, en sucres d'orge : des pelotes, et les objets de Noël du calendrier pour ceux qui les ont ratés
-const NSHOP=[{k:"pel",name:"Pelote de laine",price:3,desc:"Une pelote toute douce. Il en faut 2 pour un bonnet ou une écharpe."},
+const NSHOP=[{k:"pel",name:"Pelote de laine",price:3,desc:"Une pelote toute douce.",hide:1},
   {k:"guirlpin",price:18},{k:"bonhomme",price:25},{k:"luge",price:28},{k:"traineau",price:60}];
 const ownTen=id=>tenOwn(id,"h")||tenOwn(id,"s");
 const atelierOn=()=>xmasDay()>0||pelN()>0||Object.keys(TEN).some(ownTen);
 // qui peut avoir une tenue : Roussette et les renards du refuge (pas les invités de Noël, qui ont déjà la leur)
 const tenIds=()=>["roussette",...Object.keys(R.res).filter(id=>TEN[id]&&id!=="roussette")];
+// tricoter sans passer par la boutique (06/12/2026, Joffray : « pas évident d'échanger les sucres d'orge et les pelotes ») :
+// s'il manque des pelotes, Mamie prend des sucres d'orge à la place (PEL_SUC chacune) ; le bouton dit ce que ça coûte
+const PEL_SUC=3;
+function knitCost(){const miss=Math.max(0,PEL_COST-pelN()),suc=miss*PEL_SUC;return sucresN()>=suc?{miss,suc}:null}
+function knitLabel(){const c=knitCost(),miss=Math.max(0,PEL_COST-pelN());
+  return !miss?`${pelSVG}${PEL_COST}`:pelN()?`${pelSVG}${pelN()} + ${sucreSVG}${miss*PEL_SUC}`:`${sucreSVG}${miss*PEL_SUC}`}
+function knitPay(){const c=knitCost();if(!c)return false;if(c.miss){const b=bourse();b.sucres-=c.suc;b.pel=(b.pel||0)+c.miss;putBourse(b)}return true}
 // les deux pièces d'un renard : tricoter (pendant Noël) ou porter / enlever
 function tenRow(id){const piece=(k,n)=>{const own=tenOwn(id,k),on=tenOn(id,k);
     return own?`<button class="btn${on?"":" ghost"}" data-wear="${id}|${k}" type="button">${n} ${on?"porté":"rangé"}</button>`
-      :xmasDay()?`<button class="btn" data-knit="${id}|${k}" type="button" ${pelN()<PEL_COST?"disabled":""}>${n} · ${pelSVG}${PEL_COST}</button>`:`<button class="btn ghost" type="button" disabled>${n}</button>`};
+      :xmasDay()?`<button class="btn" data-knit="${id}|${k}" type="button" ${knitCost()?"":"disabled"}>${n} · ${knitLabel()}</button>`:`<button class="btn ghost" type="button" disabled>${n}</button>`};
   return `<div class="tenrow">${piece("h","Bonnet")}${piece("s","Écharpe")}</div>`}
 // dans la fiche d'un renard
 function tenueHTML(id){if(!TEN[id]||(!xmasDay()&&!ownTen(id)))return "";const [,,mo]=TEN[id];
-  return `<i data-fox-sheet="${id}" hidden></i><h3 class="sec">Tenue d'hiver</h3><p class="sub">${id==="roussette"?"Les tiens":"Ses couleurs à lui"} : bonnet et écharpe ${TEN_MOTIF[mo]}.${xmasDay()&&!(tenOwn(id,"h")&&tenOwn(id,"s"))?` Mamie Brindille les tricote contre ${PEL_COST} pelotes chacun. Tu en as ${pelN()}.`:""}</p>${tenRow(id)}`}
+  return `<i data-fox-sheet="${id}" hidden></i><h3 class="sec">Tenue d'hiver</h3><p class="sub">${id==="roussette"?"Les tiens":"Ses couleurs à lui"} : bonnet et écharpe ${TEN_MOTIF[mo]}.${xmasDay()&&!(tenOwn(id,"h")&&tenOwn(id,"s"))?` Mamie Brindille les tricote contre ${PEL_COST} pelotes chacun (ou des sucres d'orge s'il en manque). Tu as ${pelN()} pelote${pelN()>1?"s":""} et ${sucresN()} sucre${sucresN()>1?"s":""} d'orge.`:""}</p>${tenRow(id)}`}
 function noelTab(){const q=nqDef(),s=nqState(),d=xmasDay();
   const quest=q?`<div class="opt nq${s.paid?" done":""}"><span class="thumb">${pelSVG}</span><div class="txt"><strong>Quête de Noël du jour</strong><span>${q.t}.</span><span class="dcount">${s.paid?"Réussie ! Reviens demain pour la suivante.":`${s.p} / ${q.n} · récompense : ${NQ_GIFT.pel} pelotes et ${NQ_GIFT.sucres} sucres d'orge`}</span></div></div>`:"";
   const ids=tenIds();
-  const atelier=`<h3 class="sec">L'atelier de Mamie Brindille</h3><p class="sub">${d?`Chaque renard a son bonnet et son écharpe, à ses couleurs. Mamie les tricote contre ${PEL_COST} pelotes chacun ; ensuite, touche une pièce pour la mettre ou l'enlever.`:"L'atelier est fermé jusqu'à Noël prochain. Les tenues tricotées se portent toute l'année."}</p>
+  const atelier=`<h3 class="sec">L'atelier de Mamie Brindille</h3><p class="sub">${d?`Mamie tricote chaque pièce contre ${PEL_COST} pelotes. S'il en manque, elle prend ${PEL_SUC} sucres d'orge par pelote. Touche une pièce tricotée pour la mettre ou l'enlever.`:"L'atelier est fermé jusqu'à Noël prochain. Les tenues tricotées se portent toute l'année."}</p>
     <div class="tengrid">${ids.map(id=>`<div class="tencard"><div class="pic">${foxArt(FOX[id],{portrait:1,expr:"joy"})}</div><b>${id==="roussette"?ME():nameOf(id)}</b>${tenRow(id)}</div>`).join("")}</div>`;
-  const shop=d?`<h3 class="sec">La boutique de Noël</h3><p class="sub">En sucres d'orge : ils se gagnent avec le calendrier de l'Avent, la quête du jour et les Nuits de Noël du Café.</p>${NSHOP.map(o=>{const D=DECO[o.k],nm=o.name||D.name,can=sucresN()>=o.price;
+  const shop=d?`<h3 class="sec">La boutique de Noël</h3><p class="sub">En sucres d'orge : ils se gagnent avec le calendrier de l'Avent, la quête du jour et les Nuits de Noël du Café.</p>${NSHOP.filter(o=>!o.hide).map(o=>{const D=DECO[o.k],nm=o.name||D.name,can=sucresN()>=o.price;
       return `<div class="opt"><span class="thumb${D?" dthumb":""}">${D?dSvg(o.k,"all"):pelSVG}</span><div class="txt"><strong>${nm}</strong><span>${o.desc||D.desc}</span></div><button class="btn" data-nbuy="${o.k}" type="button" ${can?"":"disabled"}>${sucreSVG} ${o.price}</button></div>`}).join("")}`:"";
-  return quest+atelier+shop}
+  // ce qu'on a, et l'échange sucres d'orge → pelote, juste au-dessus des tricots
+  const purse=d?`<div class="nqpurse"><span>${pelSVG}<b>${pelN()}</b> pelote${pelN()>1?"s":""}</span><span>${sucreSVG}<b>${sucresN()}</b> sucre${sucresN()>1?"s":""} d'orge</span><button class="btn" data-nbuy="pel" type="button" ${sucresN()<PEL_SUC?"disabled":""}>${sucreSVG}${PEL_SUC} → ${pelSVG}1</button></div>`:"";
+  return quest+purse+atelier+shop}
 function nBuy(k){const o=NSHOP.find(x=>x.k===k);if(!o||!xmasDay()||sucresN()<o.price)return;const b=bourse();b.sucres-=o.price;putBourse(b);
-  if(k==="pel"){addPel(1);toast("Une pelote de plus pour Mamie Brindille.");if($("sheet-in").querySelector("[data-atelier]"))atelierSheet();else shopSheet("noel");return}
+  if(k==="pel"){addPel(1);toast("Une pelote de plus.");const top=$("sheet-in").scrollTop;if($("sheet-in").querySelector("[data-atelier]"))atelierSheet();else shopSheet("noel");$("sheet-in").scrollTop=top;return}
   R.deco.inv[k]=(R.deco.inv[k]||0)+1;save();decoStart(k);toast(`${DECO[k].name} : fais-le glisser où tu veux, puis touche Terminé.`)}
 $("sheet").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  const back=()=>{const h=$("sheet-in").querySelector("[data-fox-sheet]");if(h)(h.dataset.foxSheet==="roussette"?moiSheet():foxSheet(h.dataset.foxSheet));else if($("sheet-in").querySelector("[data-atelier]"))atelierSheet();else shopSheet("noel")};
+  const back=()=>{const top=$("sheet-in").scrollTop;reopen();$("sheet-in").scrollTop=top};
+  const reopen=()=>{const h=$("sheet-in").querySelector("[data-fox-sheet]");if(h)(h.dataset.foxSheet==="roussette"?moiSheet():foxSheet(h.dataset.foxSheet));else if($("sheet-in").querySelector("[data-atelier]"))atelierSheet();else shopSheet("noel")};
   if(b.dataset.knit){const [id,k]=b.dataset.knit.split("|");if(!xmasDay())return;
-    if(tenKnit(id,k)){toast(`Mamie Brindille a tricoté ${k==="h"?"le bonnet":"l'écharpe"} de ${id==="roussette"?ME():nameOf(id)} !`);syncWear();back()}}
+    if(knitPay()&&tenKnit(id,k)){toast(`Mamie Brindille a tricoté ${k==="h"?"le bonnet":"l'écharpe"} de ${id==="roussette"?ME():nameOf(id)} !`);syncWear();back()}}
   else if(b.dataset.wear){const [id,k]=b.dataset.wear.split("|");tenSet(id,k,!tenOn(id,k));syncWear();back()}
   else if(b.dataset.nbuy)nBuy(b.dataset.nbuy)});
 // redessine les renards de la scène avec leur nouvelle tenue
@@ -112,7 +122,7 @@ function standSync(){const on=standOn()&&!(typeof gardenStored==="function"&&gar
   standEl.innerHTML=standArt(night,mamie);standMk.innerHTML=mark?`<i class="mark">!</i>`:""}
 function standTap(){if(!R.tips.noel){R.tips.noel=1;save();noelHello(atelierSheet)}else atelierSheet();standSync()}
 // l'atelier tout seul (le même contenu que l'onglet Noël de la boutique)
-function atelierSheet(){openSheet(`<h2>L'atelier de Mamie Brindille</h2><div class="wallet"><span>${pelSVG} ${pelN()}</span><span>${sucreSVG} ${sucresN()}</span></div><i data-atelier hidden></i>${noelTab().replace(`<h3 class="sec">L'atelier de Mamie Brindille</h3>`,"")}`)}
+function atelierSheet(){openSheet(`<h2>L'atelier de Mamie Brindille</h2><i data-atelier hidden></i>${noelTab().replace(`<h3 class="sec">L'atelier de Mamie Brindille</h3>`,"")}`)}
 if(xmasDay())standPlace();
 shopDot();
 setTimeout(standSync,0);setInterval(standSync,1500);

@@ -421,6 +421,7 @@ h1 .la{font-style:normal}
 .tencard b{display:block;margin:4px 0}
 .tenrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .tenrow .btn{font-size:12.5px;padding:6px 9px;display:inline-flex;align-items:center;gap:3px}.tenrow .btn svg{width:16px;height:16px}
+.nqpurse{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card-2);border-radius:16px;padding:8px 10px;margin:8px 0}.nqpurse span{display:inline-flex;align-items:center;gap:4px;font-size:13px}.nqpurse span svg,.nqpurse .btn svg{width:18px;height:18px}.nqpurse b{font-size:16px}.nqpurse .btn{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:13px;padding:6px 10px}
 .opt.nq{background:#fde8ea}.opt.nq.done{background:#e3f2d6}
 .wallet span svg{vertical-align:middle}
 /* « C'est toi » (ui.js, js/moi.js) */
