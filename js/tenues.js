@@ -68,6 +68,8 @@ function xmasDay(){if(XMAS_Q!=null){const n=+XMAS_Q||0;return n>0&&n<=37?n:0}con
 const NQ=[{k:"hug",n:5,t:"Fais 5 câlins aux renards du refuge"},{k:"serve",n:20,t:"Sers 20 clients au Café"},{k:"photo",n:2,t:"Prends 2 photos à la Clairière"},
   {k:"star",n:1,t:"Gagne une étoile au Café ou pendant une Nuit de Noël"},{k:"envie",n:1,t:"Exauce une petite envie à la Clairière"},{k:"serve",n:30,t:"Sers 30 clients au Café"},{k:"hug",n:8,t:"Fais 8 câlins aux renards du refuge"}];
 const NQ_GIFT={pel:2,sucres:3};
+// la même quête en deux mots, pour la pastille de la Clairière et la ligne des quêtes du Café (06/12/2026, Joffray : « pas très visible »)
+const NQ_SHORT={hug:"Câlins",serve:"Clients au Café",photo:"Photos",star:"Étoile au Café",envie:"Petite envie"};
 const nqDef=()=>{const d=xmasDay();return d?NQ[(d*5)%NQ.length]:null};
 function nqState(){const d=xmasDay(),b=bourse();if(!d)return null;if(!b.nq||b.nq.d!==d){b.nq={d,p:0,paid:0};putBourse(b)}return b.nq}
 // un geste qui compte pour la quête du jour ; renvoie le message à afficher quand elle est réussie

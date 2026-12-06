@@ -421,7 +421,12 @@ h1 .la{font-style:normal}
 .tencard b{display:block;margin:4px 0}
 .tenrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .tenrow .btn{font-size:12.5px;padding:6px 9px;display:inline-flex;align-items:center;gap:3px}.tenrow .btn svg{width:16px;height:16px}
-.nqpurse{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card-2);border-radius:16px;padding:8px 10px;margin:8px 0}.nqpurse span{display:inline-flex;align-items:center;gap:4px;font-size:13px}.nqpurse span svg,.nqpurse .btn svg{width:18px;height:18px}.nqpurse b{font-size:16px}.nqpurse .btn{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:13px;padding:6px 10px}
+.nqpill{position:absolute;top:38px;left:10px;z-index:5;display:flex;align-items:center;gap:6px;background:#fffaf2;border:2px solid var(--ink);border-radius:14px;padding:4px 10px 5px 6px;box-shadow:0 2px 0 var(--ink);font:inherit;color:var(--ink);cursor:pointer;text-align:left;transform-origin:left center}
+.nqpill[hidden]{display:none}.nqpill>svg{width:24px;height:24px;flex:none}.nqpill small{display:block;font-size:10px;font-weight:700;color:#c0485a;line-height:1.1}.nqpill b{display:block;font-size:12.5px;line-height:1.2}
+.nqpill i{display:block;height:4px;border-radius:2px;background:#f3dfe2;margin-top:2px;overflow:hidden}.nqpill u{display:block;height:100%;background:#e0564f}
+.decoing .nqpill,.cleared .nqpill{display:none}
+.nqpurse{background:var(--card-2);border-radius:16px;padding:8px 10px;margin:8px 0}.nqhave{display:flex;gap:14px;flex-wrap:wrap}.nqpurse span{display:inline-flex;align-items:center;gap:4px;font-size:13px}.nqpurse svg{width:18px;height:18px}.nqpurse b{font-size:16px}
+.nqpurse p{margin:6px 0 4px;font-size:12.5px;color:var(--ink-soft)}.nqex{display:flex;gap:6px;flex-wrap:wrap}.nqex .btn{display:inline-flex;align-items:center;gap:3px;font-size:13px;padding:6px 10px}.nqex .btn small{display:inline-flex;align-items:center;gap:1px;font-size:11px;opacity:.85;margin-left:3px}.nqex .btn small svg{width:14px;height:14px}.nqex>small{font-size:12.5px;color:var(--ink-soft)}
 .opt.nq{background:#fde8ea}.opt.nq.done{background:#e3f2d6}
 .wallet span svg{vertical-align:middle}
 /* « C'est toi » (ui.js, js/moi.js) */

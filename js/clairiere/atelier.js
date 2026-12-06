@@ -34,10 +34,12 @@ function noelTab(){const q=nqDef(),s=nqState(),d=xmasDay();
   const shop=d?`<h3 class="sec">La boutique de Noël</h3><p class="sub">En sucres d'orge : ils se gagnent avec le calendrier de l'Avent, la quête du jour et les Nuits de Noël du Café.</p>${NSHOP.filter(o=>!o.hide).map(o=>{const D=DECO[o.k],nm=o.name||D.name,can=sucresN()>=o.price;
       return `<div class="opt"><span class="thumb${D?" dthumb":""}">${D?dSvg(o.k,"all"):pelSVG}</span><div class="txt"><strong>${nm}</strong><span>${o.desc||D.desc}</span></div><button class="btn" data-nbuy="${o.k}" type="button" ${can?"":"disabled"}>${sucreSVG} ${o.price}</button></div>`}).join("")}`:"";
   // ce qu'on a, et l'échange sucres d'orge → pelote, juste au-dessus des tricots
-  const purse=d?`<div class="nqpurse"><span>${pelSVG}<b>${pelN()}</b> pelote${pelN()>1?"s":""}</span><span>${sucreSVG}<b>${sucresN()}</b> sucre${sucresN()>1?"s":""} d'orge</span><button class="btn" data-nbuy="pel" type="button" ${sucresN()<PEL_SUC?"disabled":""}>${sucreSVG}${PEL_SUC} → ${pelSVG}1</button></div>`:"";
+  const sn=sucresN(),max=Math.floor(sn/PEL_SUC),ex=n=>`<button class="btn" data-nbuy="pel" data-n="${n}" type="button">+${n} ${pelSVG}<small>${sucreSVG}${n*PEL_SUC}</small></button>`;
+  const purse=d?`<div class="nqpurse"><div class="nqhave"><span>${pelSVG}<b>${pelN()}</b> pelote${pelN()>1?"s":""}</span><span>${sucreSVG}<b>${sn}</b> sucre${sn>1?"s":""} d'orge</span></div>
+    <p>Échanger : ${PEL_SUC} sucres d'orge = 1 pelote</p><div class="nqex">${max?[1,5,10].filter(n=>n<=max).map(ex).join("")+(max>1&&![1,5,10].includes(max)?`<button class="btn" data-nbuy="pel" data-n="${max}" type="button">Tout · +${max} ${pelSVG}</button>`:""):`<small>Pas assez de sucres d'orge.</small>`}</div></div>`:"";
   return quest+purse+atelier+shop}
-function nBuy(k){const o=NSHOP.find(x=>x.k===k);if(!o||!xmasDay()||sucresN()<o.price)return;const b=bourse();b.sucres-=o.price;putBourse(b);
-  if(k==="pel"){addPel(1);toast("Une pelote de plus.");const top=$("sheet-in").scrollTop;if($("sheet-in").querySelector("[data-atelier]"))atelierSheet();else shopSheet("noel");$("sheet-in").scrollTop=top;return}
+function nBuy(k,n=1){const o=NSHOP.find(x=>x.k===k);if(!o||!xmasDay()||n<1||sucresN()<o.price*n)return;const b=bourse();b.sucres-=o.price*n;putBourse(b);
+  if(k==="pel"){addPel(n);toast(n>1?`${n} pelotes de plus.`:"Une pelote de plus.");const top=$("sheet-in").scrollTop;if($("sheet-in").querySelector("[data-atelier]"))atelierSheet();else shopSheet("noel");$("sheet-in").scrollTop=top;return}
   R.deco.inv[k]=(R.deco.inv[k]||0)+1;save();decoStart(k);toast(`${DECO[k].name} : fais-le glisser où tu veux, puis touche Terminé.`)}
 $("sheet").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   const back=()=>{const top=$("sheet-in").scrollTop;reopen();$("sheet-in").scrollTop=top};
@@ -45,7 +47,7 @@ $("sheet").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(b.dataset.knit){const [id,k]=b.dataset.knit.split("|");if(!xmasDay())return;
     if(knitPay()&&tenKnit(id,k)){toast(`Mamie Brindille a tricoté ${k==="h"?"le bonnet":"l'écharpe"} de ${id==="roussette"?ME():nameOf(id)} !`);syncWear();back()}}
   else if(b.dataset.wear){const [id,k]=b.dataset.wear.split("|");tenSet(id,k,!tenOn(id,k));syncWear();back()}
-  else if(b.dataset.nbuy)nBuy(b.dataset.nbuy)});
+  else if(b.dataset.nbuy)nBuy(b.dataset.nbuy,+b.dataset.n||1)});
 // redessine les renards de la scène avec leur nouvelle tenue
 function syncWear(){for(const f of foxes)if(!f.wild)draw(f);if(!meF.walk)draw(meF)}
 
@@ -123,6 +125,16 @@ function standSync(){const on=standOn()&&!(typeof gardenStored==="function"&&gar
 function standTap(){if(!R.tips.noel){R.tips.noel=1;save();noelHello(atelierSheet)}else atelierSheet();standSync()}
 // l'atelier tout seul (le même contenu que l'onglet Noël de la boutique)
 function atelierSheet(){openSheet(`<h2>L'atelier de Mamie Brindille</h2><i data-atelier hidden></i>${noelTab().replace(`<h3 class="sec">L'atelier de Mamie Brindille</h3>`,"")}`)}
+// la quête de Noël du jour, toujours visible en haut à gauche de la scène (06/12/2026, Joffray : « pas très visible ») ;
+// la toucher ouvre l'atelier ; elle sautille quand elle avance, puis s'en va une fois réussie
+const nqPill=document.createElement("button");nqPill.className="nqpill";nqPill.type="button";nqPill.hidden=true;$("scene").appendChild(nqPill);
+nqPill.onpointerdown=e=>{e.stopPropagation();if(gameOn||!$("talk").hidden)return;bip("pop");if(!R.tips.noel)standTap();else atelierSheet()};
+let nqKey="";
+function nqSync(){const q=nqDef(),s=q&&nqState(),show=!!q&&!s.paid&&!(typeof gardenStored==="function"&&gardenStored());
+  const k=show?s.p+"/"+q.n+q.k:"";if(k===nqKey)return;const grew=nqKey&&show&&nqKey.split("/")[0]!==String(s.p);nqKey=k;nqPill.hidden=!show;if(!show)return;
+  nqPill.innerHTML=`${pelSVG}<span><small>Quête de Noël</small><b>${(typeof NQ_SHORT!=="undefined"&&NQ_SHORT[q.k])||"Câlins, photos…"} ${s.p}/${q.n}</b><i><u style="width:${s.p/q.n*100}%"></u></i></span>`;
+  if(grew)nqPill.animate([{transform:"scale(1)"},{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:450,easing:"ease-out"})}
+setTimeout(nqSync,0);setInterval(nqSync,1500);
 if(xmasDay())standPlace();
 shopDot();
 setTimeout(standSync,0);setInterval(standSync,1500);
