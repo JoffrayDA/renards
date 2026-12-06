@@ -47,17 +47,25 @@ const STAND_K=.8;
 let standAt=null,standEl=null,standMk=null,standKey="";
 // le cadre du stand dans la scène, autour de son pied (x, y) : du toit aux lanternes, Mamie comprise
 const standBox=(x,y)=>({x0:x-64,x1:x+61,y0:y-98,y1:y+8});
+// la place : jamais sur la mare, le chemin ou le banc ; le moins possible sur les objets, la déco et les endroits des renards
+// (07/12/2026 : chez Joffray, tout le bas était occupé et le stand ne venait pas) ; les endroits d'herbe recouverts sont retirés
 function standPlace(){if(standAt!==null)return standAt;standAt=false;
-  const busy=[...SPOTS.filter(s=>!s.deco&&!s.obj&&s.y>380).map(s=>[s.x,s.y,10]),
-    ...Object.keys(R.obj).filter(k=>objOn(k)&&OBJS[k].spot.y>200).map(k=>[OBJS[k].spot.x,OBJS[k].spot.y,(OBJS[k].r||26)*(OBJS[k].k||1)]),
-    ...R.deco.out.map(d=>[d.x,d.y,DECO[d.k].w*.45])];
-  const free=(x,y)=>{const b=standBox(x,y);if(b.x0<2||b.x1>398||b.y1>H-2)return false;
-    if(b.x1>255&&b.x0<345&&b.y0<426&&b.y1>395)return false; // le banc
-    if(b.x1>178&&b.x0<216)return false; // le chemin de pierres
-    for(let px=b.x0;px<=b.x1;px+=8)for(let py=b.y0+20;py<=b.y1;py+=8)if(((px-95)/80)**2+((py-420)/40)**2<1)return false; // la mare
-    return !busy.some(([a,c,r])=>a>b.x0-r&&a<b.x1+r&&c>b.y0-r&&c<b.y1+r)};
+  const spots=SPOTS.filter(s=>!s.deco&&!s.obj&&s.y>380),
+    objs=Object.keys(R.obj).filter(k=>objOn(k)&&OBJS[k].spot.y>200).map(k=>[OBJS[k].spot.x,OBJS[k].spot.y,(OBJS[k].r||26)*(OBJS[k].k||1)]),
+    decos=R.deco.out.map(d=>[d.x,d.y,DECO[d.k].w*.45]);
+  const ok=(x,y)=>{const b=standBox(x,y);if(b.x0<2||b.x1>398||b.y1>H-2)return false;
+    if(b.x1>255&&b.x0<345&&b.y0<426&&b.y1>395)return false;
+    if(b.x1>178&&b.x0<216)return false;
+    for(let px=b.x0;px<=b.x1;px+=8)for(let py=b.y0+20;py<=b.y1;py+=8)if(((px-95)/80)**2+((py-420)/40)**2<1)return false;
+    return true};
+  const hits=(b,L)=>L.filter(([a,c,r])=>a>b.x0-r&&a<b.x1+r&&c>b.y0-r&&c<b.y1+r).length;
   let best=null,bd=1e9;
-  for(let y=H-8;y>=440;y-=6)for(let x=50;x<=344;x+=6)if(free(x,y)){const d=Math.hypot(x-300,y-Math.min(H-24,530));if(d<bd){bd=d;best={x,y}}}
+  // au-dessus de la ligne d'objectif (les 80 du bas), comme les endroits de l'herbe en plus
+  const yMax=H-80>=460?H-80:H-8;
+  for(let y=yMax;y>=440;y-=6)for(let x=50;x<=344;x+=6)if(ok(x,y)){const b=standBox(x,y);
+    const d=Math.hypot(x-300,y-Math.min(H-24,530))+1000*hits(b,objs)+400*hits(b,decos)+60*hits(b,spots.map(s=>[s.x,s.y,10]));
+    if(d<bd){bd=d;best={x,y}}}
+  if(best){const b=standBox(best.x,best.y);for(const sp of spots)if(/^g\d/.test(sp.id)&&sp.x>b.x0&&sp.x<b.x1&&sp.y>b.y0&&sp.y<b.y1){SPOTS.splice(SPOTS.indexOf(sp),1);delete SPOT[sp.id]}}
   return standAt=best||false}
 const standOn=()=>!!xmasDay()&&!!standPlace();
 // Mamie reste à son stand : elle ne se promène pas, sauf pour une histoire (life.js, presentIds)
