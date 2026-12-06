@@ -34,7 +34,7 @@ const SKINS=[
   {id:"yuzu",rar:"commun",f:()=>({id:"yuzu",name:"Yuzu",acc:"kimono",c:{b:"#f4c060",ch:"#fffaf0",e:"#a87a2a",s:"#946a24",t:"#fffaf0"}})},
   // les skins déguisés du 06/12/2026 (Joffray : « 10 skins mignons/marrants, un boxeur et un savant fou ») : dessins dans js/skinart.js
   {id:"rocco",rar:"legend",f:()=>({id:"rocco",name:"Rocco",acc:"boxe",c:{b:"#e8955a",ch:"#fff4e6",e:"#8a4a2a",s:"#7a4028",t:"#fff4e6"}})},
-  {id:"zinzin",rar:"legend",f:()=>({id:"zinzin",name:"Professeur Zinzin",acc:"savant",eyes:"malice",c:{b:"#d8cfc4",ch:"#ffffff",e:"#9a8a7c",s:"#8a7a6c",t:"#ffffff"}})},
+  {id:"zinzin",rar:"legend",f:()=>({id:"zinzin",name:"Professeur Zinzin",acc:"savant",c:{b:"#d8cfc4",ch:"#ffffff",e:"#9a8a7c",s:"#8a7a6c",t:"#ffffff"}})},
   {id:"cosmo",rar:"rare",f:()=>({id:"cosmo",name:"Cosmo",acc:"cosmo",c:{b:"#f2a65a",ch:"#fff6ea",e:"#9a5a2a",s:"#8a4e24",t:"#fff6ea"}})},
   {id:"bigorneau",rar:"rare",f:()=>({id:"bigorneau",name:"Capitaine Bigorneau",acc:"pirate",c:{b:"#d9784a",ch:"#fff0e0",e:"#7a3a22",s:"#6a321e",t:"#fff0e0"}})},
   {id:"dinou",rar:"rare",f:()=>({id:"dinou",name:"Dinou",acc:"dino",c:{b:"#8fd07a",ch:"#fffbe8",e:"#5a9a4a",s:"#4e8a40",t:"#f7c84a"}})},
@@ -42,7 +42,9 @@ const SKINS=[
   {id:"riff",rar:"commun",f:()=>({id:"riff",name:"Riff",acc:"crete",c:{b:"#b8a4d8",ch:"#fbf6ff",e:"#6a5a8a",s:"#5a4a7a",t:"#fbf6ff"}})},
   // Inspecteur Flair (acc "detective") : gardé pour un futur événement d'enquête (Joffray, 06/12/2026), pas encore en vente
   {id:"pepite",rar:"commun",f:()=>({id:"pepite",name:"Shérif Pépite",acc:"cowboy",c:{b:"#e8a85a",ch:"#fff6e6",e:"#9a6a2a",s:"#8a5a24",t:"#fff6e6"}})},
-  {id:"tuba",rar:"commun",f:()=>({id:"tuba",name:"Tuba",acc:"plongee",c:{b:"#f2a65a",ch:"#fff6ea",e:"#9a5a2a",s:"#8a4e24",t:"#fff6ea"}})}];
+  {id:"tuba",rar:"commun",f:()=>({id:"tuba",name:"Tuba",acc:"plongee",c:{b:"#f2a65a",ch:"#fff6ea",e:"#9a5a2a",s:"#8a4e24",t:"#fff6ea"}})},
+  {id:"bouee",rar:"commun",f:()=>({id:"bouee",name:"Bouée",acc:"plongeeb",c:{b:"#e8955a",ch:"#fff4e6",e:"#8a4a2a",s:"#7a4028",t:"#fff4e6"}})},
+  {id:"palmito",rar:"commun",f:()=>({id:"palmito",name:"Palmito",acc:"plongeec",c:{b:"#f4c060",ch:"#fffaf0",e:"#a87a2a",s:"#946a24",t:"#fffaf0"}})}];
 // ev : se gagne pendant cet événement (pas en vente)
 const PIECES=[
   // casque viking (acc "viking", à gagner pendant l'événement de Ragnar) : retiré pour l'instant
