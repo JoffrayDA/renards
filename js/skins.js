@@ -31,7 +31,18 @@ const SKINS=[
   {id:"chanko",rar:"commun",f:()=>({id:"chanko",name:"Chanko",acc:"sumo",wide:1.22,c:{b:"#d99a6a",ch:"#fff2e4",e:"#8a5a3a",s:"#7a4a2e",t:"#fff2e4"}})},
   {id:"lorenzo",rar:"commun",f:()=>({id:"lorenzo",name:"Lorenzo",acc:"coppola",c:{b:"#e8955a",ch:"#fff4e6",e:"#8a4a2a",s:"#7a4028",t:"#fff4e6"}})},
   {id:"anatole",rar:"commun",f:()=>({id:"anatole",name:"Anatole",acc:"garconb",c:{b:"#e8955a",ch:"#fff4e6",e:"#8a4a2a",s:"#7a4028",t:"#fff4e6"}})},
-  {id:"yuzu",rar:"commun",f:()=>({id:"yuzu",name:"Yuzu",acc:"kimono",c:{b:"#f4c060",ch:"#fffaf0",e:"#a87a2a",s:"#946a24",t:"#fffaf0"}})}];
+  {id:"yuzu",rar:"commun",f:()=>({id:"yuzu",name:"Yuzu",acc:"kimono",c:{b:"#f4c060",ch:"#fffaf0",e:"#a87a2a",s:"#946a24",t:"#fffaf0"}})},
+  // les skins déguisés du 06/12/2026 (Joffray : « 10 skins mignons/marrants, un boxeur et un savant fou ») : dessins dans js/skinart.js
+  {id:"rocco",rar:"legend",f:()=>({id:"rocco",name:"Rocco",acc:"boxe",c:{b:"#e8955a",ch:"#fff4e6",e:"#8a4a2a",s:"#7a4028",t:"#fff4e6"}})},
+  {id:"zinzin",rar:"legend",f:()=>({id:"zinzin",name:"Professeur Zinzin",acc:"savant",eyes:"malice",c:{b:"#d8cfc4",ch:"#ffffff",e:"#9a8a7c",s:"#8a7a6c",t:"#ffffff"}})},
+  {id:"cosmo",rar:"rare",f:()=>({id:"cosmo",name:"Cosmo",acc:"cosmo",c:{b:"#f2a65a",ch:"#fff6ea",e:"#9a5a2a",s:"#8a4e24",t:"#fff6ea"}})},
+  {id:"bigorneau",rar:"rare",f:()=>({id:"bigorneau",name:"Capitaine Bigorneau",acc:"pirate",c:{b:"#d9784a",ch:"#fff0e0",e:"#7a3a22",s:"#6a321e",t:"#fff0e0"}})},
+  {id:"dinou",rar:"rare",f:()=>({id:"dinou",name:"Dinou",acc:"dino",c:{b:"#8fd07a",ch:"#fffbe8",e:"#5a9a4a",s:"#4e8a40",t:"#f7c84a"}})},
+  {id:"supertruffe",rar:"rare",f:()=>({id:"supertruffe",name:"Super Truffe",acc:"hero",c:{b:"#e8955a",ch:"#fff4e6",e:"#8a4a2a",s:"#7a4028",t:"#fff4e6"}})},
+  {id:"riff",rar:"commun",f:()=>({id:"riff",name:"Riff",acc:"crete",c:{b:"#b8a4d8",ch:"#fbf6ff",e:"#6a5a8a",s:"#5a4a7a",t:"#fbf6ff"}})},
+  {id:"flair",rar:"commun",f:()=>({id:"flair",name:"Inspecteur Flair",acc:"detective",more:["loupe"],c:{b:"#c98a5a",ch:"#fff2e2",e:"#7a4a2a",s:"#6a4026",t:"#fff2e2"}})},
+  {id:"pepite",rar:"commun",f:()=>({id:"pepite",name:"Shérif Pépite",acc:"cowboy",c:{b:"#e8a85a",ch:"#fff6e6",e:"#9a6a2a",s:"#8a5a24",t:"#fff6e6"}})},
+  {id:"tuba",rar:"commun",f:()=>({id:"tuba",name:"Tuba",acc:"plongee",c:{b:"#f2a65a",ch:"#fff6ea",e:"#9a5a2a",s:"#8a4e24",t:"#fff6ea"}})}];
 // ev : se gagne pendant cet événement (pas en vente)
 const PIECES=[
   // casque viking (acc "viking", à gagner pendant l'événement de Ragnar) : retiré pour l'instant

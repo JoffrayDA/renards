@@ -327,7 +327,7 @@ function foxArt(f,o={}){
         +`<ellipse cx="60" cy="${top-1}" rx="5.6" ry="3.6" fill="#2a2430"/><path d="M60 ${top-3} Q65 ${top-13} 72 ${top-11} Q66 ${top-8} 62 ${top-2}" fill="#2a2430"/>`+sword})(),
     // Boule-de-Neige : renard de neige, nez carotte, écharpe rayée, bras en brindilles
     neige:`<path d="M${60-w} ${neck-5} Q60 ${neck+5} ${60+w} ${neck-5} L${60+w} ${neck+2} Q60 ${neck+12} ${60-w} ${neck+2}Z" fill="#e2546e"/><path d="M${60-w*.5} ${neck+1} v7 M${60} ${neck+3} v7 M${60+w*.5} ${neck+1} v7" stroke="#fff" stroke-width="3" opacity=".9"/><path d="M${60+w*.4} ${neck+4} L${62+w*.4} ${neck+17} L${69+w*.4} ${neck+15} L${67+w*.4} ${neck+3}Z" fill="#e2546e"/><path d="M${62.6+w*.4} ${neck+9} l6 -1 M${63.4+w*.4} ${neck+13} l6 -1" stroke="#fff" stroke-width="2"/><path d="M58 ${Y+1.6} L75 ${Y+4.2} L58 ${Y+5.8}Z" fill="#f59a3b" stroke-width="1.8"/><path d="M63 ${Y+2.4} l1 3 M68 ${Y+3.2} l.6 2" stroke="#c96a1e" stroke-width="1.1"/><path d="M28 ${neck+2} l-12 -10 M21 ${neck-2} l-3 -7 M92 ${neck+2} l12 -10 M99 ${neck-2} l3 -7" fill="none" stroke="#8a6a4a" stroke-width="2.6"/>`
-  })[{sumob:"sumo",samouraib:"samourai"}[f.acc]||f.acc]||""; // les versions B des essais de Kyoto se dessinent avec leur version A
+  })[{sumob:"sumo",samouraib:"samourai"}[f.acc]||f.acc]||(typeof skinAcc==="function"&&f.acc?skinAcc(f.acc,{top,Y,neck,w,geo,uid:++GVN}):""); // les versions B des essais de Kyoto se dessinent avec leur version A ; les skins du 06/12/2026 dans js/skinart.js
     if(!sil&&f.accCol&&f.accCol[f.acc]&&ACCOL[f.acc])h=fxRecolor(h,ACCOL[f.acc],f.accCol[f.acc]);
     return sil?h.replace(/fill="(?!none)[^"]*"/g,'fill="#3a2c34"').replace(/stroke="(?!none)[^"]*"/g,'stroke="#2a1f26"'):h};
   // motifs dessinés par-dessus le visage
