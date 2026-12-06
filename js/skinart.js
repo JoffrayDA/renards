@@ -6,6 +6,61 @@ function skinAcc(id,{top,Y,neck,w,geo,uid}){
 // la brioche, pour découper un vêtement à la forme du corps
 function skBun(g){const L=60-g.hw,R=60+g.hw,t=g.top,b=g.bot;
   return `M${L} ${b} C${L-6} ${t+25} 30 ${t} 60 ${t} C90 ${t} ${R+6} ${t+25} ${R} ${b} Q60 ${b+7} ${L} ${b}Z`}
+// une spirale de savant fou (toupie dans les yeux)
+const skSpiral=(x,y,s,col)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0 m.6 0 a.6 .6 0 1 0 -1.2 0 a1.6 1.6 0 1 0 3.2 0 a2.6 2.6 0 1 0 -5.2 0 a3.4 3.4 0 1 0 6.6 .4" fill="none" stroke="${col}" stroke-width="${(1.2/s).toFixed(2)}"/>`;
+function skSavant({top,Y,neck,w,geo,uid},v){const id="sk"+uid,b=geo.bot,y0=neck-2,WH="#fbfbff";
+  let h=`<clipPath id="${id}"><path d="${skBun(geo)}"/></clipPath><g clip-path="url(#${id})">`
+    +`<path d="M0 ${y0} H52 L58 ${b+10} H0Z M120 ${y0} H68 L62 ${b+10} H120Z" fill="${WH}" stroke-width="2.2"/>`
+    +`<rect x="${60-w*.82}" y="${neck+12}" width="11" height="9" rx="1.5" fill="#eef0f6" stroke-width="1.6"/><path d="M${60-w*.82+3} ${neck+13} v-5 M${60-w*.82+7} ${neck+13} v-4" stroke-linecap="round" stroke-width="2.4"/><path d="M${60-w*.82+3} ${neck+13} v-5" stroke="#e2546e" stroke-width="1.2" stroke-linecap="round"/><path d="M${60-w*.82+7} ${neck+13} v-4" stroke="#7ab8e8" stroke-width="1.2" stroke-linecap="round"/>`
+    +`</g><path d="M52 ${y0} L44 ${y0+12} L56 ${y0+8}Z M68 ${y0} L76 ${y0+12} L64 ${y0+8}Z" fill="${WH}" stroke-width="1.8"/>`;
+  // les cheveux
+  if(v==="c"){const cx=60,cy=top+22;
+    h+=Array.from({length:13},(_,i)=>{const a=Math.PI*(1.02+i*.96/12),c1=Math.cos(a),s1=Math.sin(a),da=.13,L=i%2?40:46,
+      p=(ang,rx,ry)=>`${(cx+rx*Math.cos(ang)).toFixed(1)} ${(cy+ry*Math.sin(ang)).toFixed(1)}`;
+      return `<path d="M${p(a-da,30,19)} L${p(a,L,L-12)} L${p(a+da,30,19)}Z" fill="${WH}" stroke-linejoin="round" stroke-width="2"/>`}).join("")
+      +`<path d="M${cx-30} ${cy-1} Q${cx} ${cy-34} ${cx+30} ${cy-1} Q${cx} ${cy-14} ${cx-30} ${cy-1}Z" fill="${WH}" stroke="none"/>`
+      +`<path d="M14 ${top-2} l5 4 -3 1 5 5 M104 ${top-6} l-4 4 3 1 -5 5" fill="none" stroke="#f2c45a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`}
+  else{const side=k=>`<path transform="translate(${60+k*25} ${top+8}) scale(${k} 1)" d="M0 -3 L12 -12 L9 -4 L19 -8 L13 0 L22 2 L13 5 L19 11 L10 9 L12 17 L4 11 L2 16 Q-2 8 0 -3Z" fill="${WH}" stroke-linejoin="round" stroke-width="2"/>`;
+    h+=side(-1)+side(1)+`<path d="M47 ${top+4} Q44 ${top-9} 51 ${top-12} Q51 ${top-5} 55 ${top-3} Q55 ${top-15} 63 ${top-16} Q60 ${top-8} 64 ${top-4} Q68 ${top-12} 74 ${top-10} Q70 ${top-4} 73 ${top+4} Q60 ${top-1} 47 ${top+4}Z" fill="${WH}" stroke-linejoin="round" stroke-width="2"/>`}
+  // sourcils broussailleux et moustache blanche
+  h+=`<path d="M42 ${Y-9} q6 -5 12 -1 M66 ${Y-10} q6 -4 12 1" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M42 ${Y-9} q6 -5 12 -1 M66 ${Y-10} q6 -4 12 1" fill="none" stroke="${WH}" stroke-width="2.6" stroke-linecap="round"/>`
+    +`<path d="M60 ${Y+5.4} C55 ${Y+3.4} 49 ${Y+4.4} 46 ${Y+9.4} C51 ${Y+11.4} 56 ${Y+9.4} 60 ${Y+7.8} C64 ${Y+9.4} 69 ${Y+11.4} 74 ${Y+9.4} C71 ${Y+4.4} 65 ${Y+3.4} 60 ${Y+5.4}Z" fill="${WH}" stroke-width="1.8"/>`;
+  // les lunettes
+  if(v==="c")h+=`<path d="M24 ${Y-1} H37 M83 ${Y-1} H96" stroke="#5a4a40" stroke-width="3.6"/>`+[48,72].map(x=>`<circle cx="${x}" cy="${Y}" r="9" fill="#a8743a" stroke-width="2"/><circle cx="${x}" cy="${Y}" r="6.4" fill="#c8f0b0" stroke-width="1.4"/>`+skSpiral(x,Y,1.5,"#4a9a3a")).join("")+`<path d="M57 ${Y} H63" stroke-width="3"/>`;
+  else h+=[48,72].map(x=>`<circle cx="${x}" cy="${Y}" r="7.6" fill="${v==="b"?"#fff":"#fff"}" fill-opacity="${v==="b"?1:.3}" stroke-width="2.4"/>`+(v==="b"?skSpiral(x,Y,1.5,"#8a6ac0"):"")).join("")
+    +`<path d="M55.6 ${Y-1} Q60 ${Y-4} 64.4 ${Y-1} M40.4 ${Y-1} L30 ${Y-4} M79.6 ${Y-1} L90 ${Y-4}" fill="none" stroke-width="2"/>`;
+  // la fiole qui bouillonne
+  return h+`<g transform="translate(${60+w} ${neck+16}) scale(1.2)"><path d="M-3 -16 V-8 L-10 6 Q-11 9 -8 9 H8 Q11 9 10 6 L3 -8 V-16Z" fill="#eaf6fb" fill-opacity=".9" stroke-width="2"/><path d="M-7.6 1 L7.6 1 L9.6 6 Q10.4 8 8 8 H-8 Q-10.4 8 -9.6 6Z" fill="#7be05a" stroke="none"/><rect x="-4.4" y="-19" width="8.8" height="4" rx="1.4" fill="#c08a5a" stroke-width="1.6"/>`
+    +`<circle cx="-2" cy="4" r="1.3" fill="#d6ffc8" stroke="none"/><circle cx="3" cy="5.6" r="1" fill="#d6ffc8" stroke="none"/><circle cx="2" cy="-25" r="2.6" fill="#b8f0a0" stroke-width="1.2"/><circle cx="-3" cy="-31" r="1.8" fill="#b8f0a0" stroke-width="1.1"/><circle cx="4" cy="-36" r="1.3" fill="#b8f0a0" stroke-width="1"/></g>`}
+function skPirate({top,Y,neck,w},n){
+  let h=`<path d="M${60-w*.7} ${neck-3} Q60 ${neck+6} ${60+w*.7} ${neck-3} L${60+w*.4} ${neck+5} L60 ${neck+15} L${60-w*.4} ${neck+5}Z" fill="#e2463c"/><g fill="#fff" stroke="none"><circle cx="54" cy="${neck+4}" r="1.3"/><circle cx="64" cy="${neck+5}" r="1.3"/><circle cx="60" cy="${neck+10}" r="1.2"/></g>`;
+  // barbe noire en broussaille
+  if(n>1)h+=`<path d="M43 ${Y+6} Q44 ${Y+17} 52 ${Y+20} L55 ${Y+25} L58 ${Y+21} L60 ${Y+26} L62 ${Y+21} L65 ${Y+25} L68 ${Y+20} Q76 ${Y+17} 77 ${Y+6} Q72 ${Y+13} 60 ${Y+13} Q48 ${Y+13} 43 ${Y+6}Z" fill="#3a2c30" stroke-linejoin="round"/>`;
+  h+=`<path d="M44 ${Y-3} L28 ${Y-14} M52 ${Y-4} L90 ${Y-18}" stroke-width="2.4"/><ellipse cx="48" cy="${Y}" rx="5.8" ry="5.2" fill="#2e2832" stroke-width="1.8"/>`
+    +`<circle cx="25.5" cy="${Y+7}" r="3.4" fill="none" stroke-width="3.6"/><circle cx="25.5" cy="${Y+7}" r="3.4" fill="none" stroke="#f2c45a" stroke-width="1.8"/>`
+    +`<path d="M28 ${top+8} Q30 ${top-8} 44 ${top-3} Q50 ${top-19} 60 ${top-19} Q70 ${top-19} 76 ${top-3} Q90 ${top-8} 92 ${top+8} Q60 ${top+1} 28 ${top+8}Z" fill="#3a3040"/><path d="M29 ${top+7} Q60 ${top} 91 ${top+7}" fill="none" stroke="#f2c45a" stroke-width="2.2"/>`
+    +`<g transform="translate(60 ${top-7})"><path d="M-6 3 L6 -3 M-6 -3 L6 3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle r="4" fill="#fff" stroke="none"/><circle cx="-1.5" cy="-.4" r="1" fill="#2e2832" stroke="none"/><circle cx="1.5" cy="-.4" r="1" fill="#2e2832" stroke="none"/></g>`
+  // le crochet, à la place d'une patte
+    +`<g transform="translate(${60+w*.62} ${neck+9})"><rect x="-6" y="-2" width="12" height="9" rx="3" fill="#8a5a3a" stroke-width="2"/><path d="M-6 1.5 H6" stroke="#6a4026" stroke-width="1.2"/><path d="M0 7 V13 Q0 21 -7 21 Q-12 21 -12 16" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M0 7 V13 Q0 21 -7 21 Q-12 21 -12 16" fill="none" stroke="#d8dee8" stroke-width="2.6" stroke-linecap="round"/></g>`;
+  // le perroquet sur l'épaule
+  if(n)h+=`<g transform="translate(${60-w-2} ${neck-12})"><path d="M-3 10 Q-6 18 -9 22 L-4 21 L-1 13Z" fill="#3a8ad8" stroke-width="1.6"/><ellipse cx="0" cy="4" rx="6.6" ry="9" fill="#e2463c"/><path d="M-5 1 Q-9 8 -4 13 Q1 9 -1 2Z" fill="#5ab85a" stroke-width="1.6"/><circle cx="1" cy="-5" r="5.6" fill="#e2463c"/><path d="M5.6 -6 Q11 -5 9 0 Q7 -2 5 -2Z" fill="#f7c84a" stroke-width="1.6"/><circle cx="2.4" cy="-6" r="1.3" fill="#2e2028" stroke="none"/><circle cx="2.8" cy="-6.4" r=".4" fill="#fff" stroke="none"/><path d="M-1 12 v3 M2 12 v3" stroke-width="1.6"/></g>`;
+  return h}
+// Tuba, le plongeur : v 0 (A, grand masque), 1 (B, nageur : bonnet de bain et lunettes), 2 (C, masque à deux hublots, tuba et palmes)
+function skPlongee({top,Y,neck,w,geo},v){const rx=w+9,cy=neck+15;
+  let h=`<path d="M${60-rx} ${cy} A${rx} 8 0 0 0 ${60+rx} ${cy} A${rx} 7 0 0 0 ${60-rx} ${cy}Z" fill="#ffd34d"/><path d="M${60-rx*.55} ${cy+5.6} l2 -8 M${60} ${cy+7.8} v-8 M${60+rx*.55} ${cy+5.6} l-2 -8" stroke="#e2463c" stroke-width="4"/>`
+    +`<g transform="translate(${60+rx-1} ${cy-6})"><circle r="6.4" fill="#ffd34d" stroke-width="2"/><path d="M5 0 L11 1.6 L5 3.4Z" fill="#f29a3a" stroke-width="1.4"/><circle cx="2" cy="-1.6" r="1.2" fill="#2e2028" stroke="none"/></g>`;
+  const snork=`<path d="M84 ${Y+2} Q93 ${Y+3} 93 ${Y-6} V${top-14}" fill="none" stroke-width="7" stroke-linecap="round"/><path d="M84 ${Y+2} Q93 ${Y+3} 93 ${Y-6} V${top-14}" fill="none" stroke="#ffd34d" stroke-width="3.6" stroke-linecap="round"/><rect x="89.6" y="${top-19}" width="7" height="6" rx="2" fill="#f29a3a" stroke-width="1.8"/>`;
+  if(v===1)h+=`<path d="M33 ${top+13} Q32 ${top-11} 60 ${top-13} Q88 ${top-11} 87 ${top+13} Q60 ${top+6} 33 ${top+13}Z" fill="#f6a5c8"/>`
+    +[[44,top-2],[60,top-7],[76,top-2],[52,top+5],[69,top+5]].map(([x,y])=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<circle cx="${(2.4*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(2.4*Math.sin(a*Math.PI/180)).toFixed(1)}" r="1.8" fill="#fff" stroke="none"/>`).join("")}<circle r="1.3" fill="#f7c84a" stroke="none"/></g>`).join("")
+    +`<path d="M24 ${Y-1} H40 M80 ${Y-1} H96 M54.6 ${Y-1} Q60 ${Y-4} 65.4 ${Y-1}" fill="none" stroke="#3aa8c8" stroke-width="2.8"/>`
+    +[48,72].map(x=>`<ellipse cx="${x}" cy="${Y}" rx="7" ry="6.4" fill="#3aa8c8" stroke-width="2"/><ellipse cx="${x}" cy="${Y}" rx="4.8" ry="4.2" fill="#d8f2fb" fill-opacity=".5" stroke-width="1.4"/><path d="M${x-3} ${Y-1.6} l2 -1.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`).join("");
+  else if(v===2)h+=`<path d="M24 ${Y-2} H38 M82 ${Y-2} H96" stroke="#2e2832" stroke-width="3.4"/>`
+    +`<path d="M37 ${Y} Q37 ${Y-11} 48 ${Y-11} Q56 ${Y-11} 60 ${Y-6} Q64 ${Y-11} 72 ${Y-11} Q83 ${Y-11} 83 ${Y} Q83 ${Y+10} 72 ${Y+10} Q64 ${Y+10} 60 ${Y+4} Q56 ${Y+10} 48 ${Y+10} Q37 ${Y+10} 37 ${Y}Z" fill="#f29a3a" stroke-width="2.2"/>`
+    +[48,72].map(x=>`<circle cx="${x}" cy="${Y-.5}" r="7" fill="#d8f2fb" fill-opacity=".5" stroke-width="1.6"/><path d="M${x-4} ${Y-3} l3 -2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`).join("")+snork
+    +[[47,-1],[73,1]].map(([x,k])=>`<path d="M${x-4} ${geo.bot-2} L${x+4} ${geo.bot-2} L${x+8+k*3} ${geo.bot+8} Q${x+k*2} ${geo.bot+11} ${x-8+k*3} ${geo.bot+8}Z" fill="#f29a3a" stroke-linejoin="round"/><path d="M${x+k*1.5} ${geo.bot+1} V${geo.bot+8} M${x-4+k*2} ${geo.bot+2} L${x-5+k*3} ${geo.bot+8} M${x+4+k*2} ${geo.bot+2} L${x+5+k*3} ${geo.bot+8}" stroke="#c9742a" stroke-width="1.2"/>`).join("");
+  else h+=`<path d="M24 ${Y-2} H37 M83 ${Y-2} H96" stroke="#2e2832" stroke-width="3.4"/>`
+    +`<rect x="36" y="${Y-10}" width="48" height="19" rx="8.5" fill="#3aa8c8" stroke-width="2.2"/><rect x="40" y="${Y-7}" width="40" height="13" rx="6" fill="#d8f2fb" fill-opacity=".45" stroke-width="1.6"/><path d="M43 ${Y-3} l4 -2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`+snork;
+  return h}
 const SKIN_ART={
   // Rocco, le boxeur : bonnet noir, serviette sur les épaules, pansement, gants rouges en garde
   boxe:({top,Y,neck,w})=>{
@@ -16,30 +71,19 @@ const SKIN_ART={
       +`<rect x="38" y="${top+4}" width="44" height="9" rx="4.5" fill="#2e2832"/>`
       +`<g transform="rotate(-28 80 ${Y-5})"><rect x="73" y="${Y-8}" width="14" height="6" rx="2.4" fill="#f2cfa4" stroke-width="1.6"/><path d="M78 ${Y-6.6} v3.2 M82 ${Y-6.6} v3.2" stroke="#c99a6a" stroke-width="1"/></g>`
       +glove(43,1)+glove(77,-1)},
-  // Professeur Zinzin, le savant fou : cheveux blancs en pétard, lunettes de soudeur sur le front, blouse, fiole qui bouillonne
-  savant:({top,Y,neck,w,geo,uid})=>{const id="sk"+uid,b=geo.bot,y0=neck-2;
-    const puff=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8 4 Q-13 0 -9 -5 Q-10 -11 -3 -11 Q0 -16 6 -12 Q12 -13 11 -6 Q15 -2 10 3 Q8 8 2 6 Q-3 9 -8 4Z" fill="#fbfbff"/><path d="M-3 -4 q3 -3 6 0" fill="none" stroke="#c9cdd8" stroke-width="1.2"/></g>`;
-    return `<clipPath id="${id}"><path d="${skBun(geo)}"/></clipPath><g clip-path="url(#${id})">`
-      +`<path d="M0 ${y0} H52 L58 ${b+10} H0Z M120 ${y0} H68 L62 ${b+10} H120Z" fill="#fbfbff" stroke-width="2.2"/>`
-      +`<rect x="${60-w*.82}" y="${neck+12}" width="11" height="9" rx="1.5" fill="#eef0f6" stroke-width="1.6"/><path d="M${60-w*.82+3} ${neck+13} v-5 M${60-w*.82+7} ${neck+13} v-4" stroke-linecap="round" stroke-width="2.4"/><path d="M${60-w*.82+3} ${neck+13} v-5" stroke="#e2546e" stroke-width="1.2" stroke-linecap="round"/><path d="M${60-w*.82+7} ${neck+13} v-4" stroke="#7ab8e8" stroke-width="1.2" stroke-linecap="round"/>`
-      +`</g><path d="M52 ${y0} L44 ${y0+12} L56 ${y0+8}Z M68 ${y0} L76 ${y0+12} L64 ${y0+8}Z" fill="#fbfbff" stroke-width="1.8"/>`
-      +puff(28,top+12,1)+puff(92,top+12,1)+puff(23,top+24,.8)+puff(97,top+24,.8)+puff(60,top-3,.75)
-      +`<path d="M34 ${top+9} Q60 ${top+1} 86 ${top+9}" fill="none" stroke="#5a4a40" stroke-width="3.4"/>`
-      +[50,70].map(x=>`<circle cx="${x}" cy="${top+5}" r="6.6" fill="#a8743a" stroke-width="2"/><circle cx="${x}" cy="${top+5}" r="4.2" fill="#9fe08a" stroke-width="1.4"/><circle cx="${x-1.4}" cy="${top+3.4}" r="1.3" fill="#fff" stroke="none"/>`).join("")
-      +`<g transform="translate(${60+w} ${neck+16}) scale(1.2)"><path d="M-3 -16 V-8 L-10 6 Q-11 9 -8 9 H8 Q11 9 10 6 L3 -8 V-16Z" fill="#eaf6fb" fill-opacity=".9" stroke-width="2"/><path d="M-7.6 1 L7.6 1 L9.6 6 Q10.4 8 8 8 H-8 Q-10.4 8 -9.6 6Z" fill="#7be05a" stroke="none"/><rect x="-4.4" y="-19" width="8.8" height="4" rx="1.4" fill="#c08a5a" stroke-width="1.6"/>`
-      +`<circle cx="-2" cy="4" r="1.3" fill="#d6ffc8" stroke="none"/><circle cx="3" cy="5.6" r="1" fill="#d6ffc8" stroke="none"/><circle cx="2" cy="-25" r="2.6" fill="#b8f0a0" stroke-width="1.2"/><circle cx="-3" cy="-31" r="1.8" fill="#b8f0a0" stroke-width="1.1"/><circle cx="4" cy="-36" r="1.3" fill="#b8f0a0" stroke-width="1"/></g>`},
-  // Cosmo, l'astronaute : combinaison blanche, panneau de boutons, bulle de casque avec antenne
-  cosmo:({top,Y,neck,w,geo,uid})=>{const id="sk"+uid,cy=Y-6,r=37;
+  // Professeur Zinzin, le savant fou : cheveux blancs en pétard, moustache, lunettes sur les yeux, blouse, fiole qui bouillonne
+  // essais du 06/12/2026 (tools/skins-retouches.html) : savant (A, lunettes rondes), savantb (B, spirales dans les lunettes), savantc (C, électrocuté, lunettes de soudeur)
+  savant:a=>skSavant(a,"a"),savantb:a=>skSavant(a,"b"),savantc:a=>skSavant(a,"c"),
+  // Cosmo, l'astronaute : combinaison blanche, panneau de boutons, bulle de casque qui garde toute la tête et les oreilles, antenne
+  cosmo:({Y,neck,w,geo,uid})=>{const id="sk"+uid,hf=w+4,c=neck-31,r=Math.hypot(hf,31);
     return `<clipPath id="${id}"><path d="${skBun(geo)}"/></clipPath><g clip-path="url(#${id})"><path d="M0 ${neck} H120 V130 H0Z" fill="#f2f4f8" stroke-width="2.2"/><path d="M0 ${geo.bot-6} H120" stroke="#9ec3ef" stroke-width="5"/></g>`
       +`<rect x="51" y="${neck+7}" width="18" height="11" rx="2.4" fill="#cfd6e2" stroke-width="1.8"/><circle cx="56" cy="${neck+12.5}" r="2" fill="#e2546e" stroke="none"/><circle cx="62" cy="${neck+11}" r="1.5" fill="#7be05a" stroke="none"/><circle cx="65" cy="${neck+14}" r="1.5" fill="#f2c45a" stroke="none"/>`
-      +`<path d="M58 ${cy-r} V${cy-r-9}" stroke-width="2"/><circle cx="58" cy="${cy-r-11}" r="3.2" fill="#e2546e" stroke-width="1.6"/>`
-      +`<circle cx="60" cy="${cy}" r="${r}" fill="#cfeaff" fill-opacity=".22" stroke-width="2.6"/><path d="M${60-r*.72} ${cy-r*.36} Q${60-r*.62} ${cy-r*.78} ${60-r*.2} ${cy-r*.9}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/><circle cx="${60+r*.62}" cy="${cy-r*.5}" r="2.2" fill="#fff" stroke="none" opacity=".85"/>`
-      +`<path d="M${60-w-4} ${neck-2} Q60 ${neck+8} ${60+w+4} ${neck-2} L${60+w+4} ${neck+4} Q60 ${neck+14} ${60-w-4} ${neck+4}Z" fill="#b8c2d2"/>`},
-  // Capitaine Bigorneau, le pirate : tricorne à tête de mort, bandeau sur l'œil, foulard rouge
-  pirate:({top,Y,neck,w})=>`<path d="M${60-w*.7} ${neck-3} Q60 ${neck+6} ${60+w*.7} ${neck-3} L${60+w*.4} ${neck+5} L60 ${neck+15} L${60-w*.4} ${neck+5}Z" fill="#e2463c"/><g fill="#fff" stroke="none"><circle cx="54" cy="${neck+4}" r="1.3"/><circle cx="64" cy="${neck+5}" r="1.3"/><circle cx="60" cy="${neck+10}" r="1.2"/></g>`
-    +`<path d="M44 ${Y-3} L28 ${Y-14} M52 ${Y-4} L90 ${Y-18}" stroke-width="2.4"/><ellipse cx="48" cy="${Y}" rx="5.8" ry="5.2" fill="#2e2832" stroke-width="1.8"/>`
-    +`<path d="M28 ${top+8} Q30 ${top-8} 44 ${top-3} Q50 ${top-19} 60 ${top-19} Q70 ${top-19} 76 ${top-3} Q90 ${top-8} 92 ${top+8} Q60 ${top+1} 28 ${top+8}Z" fill="#3a3040"/><path d="M29 ${top+7} Q60 ${top} 91 ${top+7}" fill="none" stroke="#f2c45a" stroke-width="2.2"/>`
-    +`<g transform="translate(60 ${top-7})"><path d="M-6 3 L6 -3 M-6 -3 L6 3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle r="4" fill="#fff" stroke="none"/><circle cx="-1.5" cy="-.4" r="1" fill="#2e2832" stroke="none"/><circle cx="1.5" cy="-.4" r="1" fill="#2e2832" stroke="none"/></g>`,
+      +(()=>{const ax=60+r*.6,ay=c-r*.8,bx=ax+5,by=ay-7;return `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)} L${bx.toFixed(1)} ${by.toFixed(1)}" stroke-width="2"/><circle cx="${(bx+1).toFixed(1)}" cy="${(by-2).toFixed(1)}" r="3.2" fill="#e2546e" stroke-width="1.6"/>`})()
+      +`<path d="M${60-hf} ${neck} A${r.toFixed(1)} ${r.toFixed(1)} 0 1 1 ${60+hf} ${neck}Z" fill="#cfeaff" fill-opacity=".22" stroke-width="2.6"/><path d="M${(60-r*.74).toFixed(1)} ${(c-r*.3).toFixed(1)} Q${(60-r*.64).toFixed(1)} ${(c-r*.74).toFixed(1)} ${(60-r*.22).toFixed(1)} ${(c-r*.88).toFixed(1)}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/><circle cx="${(60+r*.6).toFixed(1)}" cy="${(c-r*.52).toFixed(1)}" r="2.2" fill="#fff" stroke="none" opacity=".85"/>`
+      +`<path d="M${60-w-5} ${neck-3} Q60 ${neck+7} ${60+w+5} ${neck-3} L${60+w+5} ${neck+4} Q60 ${neck+14} ${60-w-5} ${neck+4}Z" fill="#b8c2d2"/>`},
+  // Capitaine Bigorneau, le pirate : tricorne à tête de mort, bandeau sur l'œil, foulard rouge, crochet, anneau d'or
+  // essais du 06/12/2026 : pirate (A), pirateb (B, + perroquet), piratec (C, + perroquet et barbe noire)
+  pirate:a=>skPirate(a,0),pirateb:a=>skPirate(a,1),piratec:a=>skPirate(a,2),
   // Dinou : en grenouillère de dinosaure, capuche verte à pics, petits yeux et dents en feutrine
   dino:({top,Y})=>{const sp=[[36,top+8],[44,top-2],[53,top-7],[63,top-8],[73,top-4],[82,top+4]];
     return sp.map(([x,y],i)=>`<path d="M${x-5} ${y+3} L${x+(i<3?-2:2)} ${y-9} L${x+5} ${y+3}Z" fill="#f7c84a" stroke-width="2"/>`).join("")
@@ -65,10 +109,5 @@ const SKIN_ART={
     +`<g transform="translate(${60+w*.52} ${neck+8})"><path d="M0 -6.4 L1.9 -2.6 L6.1 -2 L3 1 L3.8 5.2 L0 3.2 L-3.8 5.2 L-3 1 L-6.1 -2 L-1.9 -2.6Z" fill="#f2c45a" stroke-width="1.5" stroke-linejoin="round"/><circle r="1.4" fill="#fff3b0" stroke="none"/></g>`
     +`<path d="M42 ${top+7} Q39 ${top-14} 50 ${top-16} Q60 ${top-9} 70 ${top-16} Q81 ${top-14} 78 ${top+7}Z" fill="#b07a4a"/><path d="M42.4 ${top+1} Q60 ${top+4} 77.6 ${top+1} L78 ${top+6} Q60 ${top+9} 42 ${top+6}Z" fill="#5b3a2a" stroke-width="1.6"/>`
     +`<path d="M22 ${top+2} Q28 ${top+14} 60 ${top+12} Q92 ${top+14} 98 ${top+2} Q92 ${top+4} 86 ${top+7} Q60 ${top+11} 34 ${top+7} Q28 ${top+4} 22 ${top+2}Z" fill="#c48a56"/>`,
-  // Tuba, le plongeur : masque, tuba jaune, bouée canard
-  plongee:({top,Y,neck,w})=>{const rx=w+9,cy=neck+15;
-    return `<path d="M${60-rx} ${cy} A${rx} 8 0 0 0 ${60+rx} ${cy} A${rx} 7 0 0 0 ${60-rx} ${cy}Z" fill="#ffd34d"/><path d="M${60-rx*.55} ${cy+5.6} l2 -8 M${60} ${cy+7.8} v-8 M${60+rx*.55} ${cy+5.6} l-2 -8" stroke="#e2463c" stroke-width="4"/>`
-      +`<g transform="translate(${60+rx-1} ${cy-6})"><circle r="6.4" fill="#ffd34d" stroke-width="2"/><path d="M5 0 L11 1.6 L5 3.4Z" fill="#f29a3a" stroke-width="1.4"/><circle cx="2" cy="-1.6" r="1.2" fill="#2e2028" stroke="none"/></g>`
-      +`<path d="M24 ${Y-2} H37 M83 ${Y-2} H96" stroke="#2e2832" stroke-width="3.4"/>`
-      +`<rect x="36" y="${Y-10}" width="48" height="19" rx="8.5" fill="#3aa8c8" stroke-width="2.2"/><rect x="40" y="${Y-7}" width="40" height="13" rx="6" fill="#d8f2fb" fill-opacity=".45" stroke-width="1.6"/><path d="M43 ${Y-3} l4 -2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`
-      +`<path d="M84 ${Y+2} Q93 ${Y+3} 93 ${Y-6} V${top-14}" fill="none" stroke-width="7" stroke-linecap="round"/><path d="M84 ${Y+2} Q93 ${Y+3} 93 ${Y-6} V${top-14}" fill="none" stroke="#ffd34d" stroke-width="3.6" stroke-linecap="round"/><rect x="89.6" y="${top-19}" width="7" height="6" rx="2" fill="#f29a3a" stroke-width="1.8"/>`}};
+  // Tuba, le plongeur : essais du 06/12/2026, plongee (A), plongeeb (B), plongeec (C)
+  plongee:a=>skPlongee(a,0),plongeeb:a=>skPlongee(a,1),plongeec:a=>skPlongee(a,2)};

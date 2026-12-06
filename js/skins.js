@@ -40,7 +40,7 @@ const SKINS=[
   {id:"dinou",rar:"rare",f:()=>({id:"dinou",name:"Dinou",acc:"dino",c:{b:"#8fd07a",ch:"#fffbe8",e:"#5a9a4a",s:"#4e8a40",t:"#f7c84a"}})},
   {id:"supertruffe",rar:"rare",f:()=>({id:"supertruffe",name:"Super Truffe",acc:"hero",c:{b:"#e8955a",ch:"#fff4e6",e:"#8a4a2a",s:"#7a4028",t:"#fff4e6"}})},
   {id:"riff",rar:"commun",f:()=>({id:"riff",name:"Riff",acc:"crete",c:{b:"#b8a4d8",ch:"#fbf6ff",e:"#6a5a8a",s:"#5a4a7a",t:"#fbf6ff"}})},
-  {id:"flair",rar:"commun",f:()=>({id:"flair",name:"Inspecteur Flair",acc:"detective",more:["loupe"],c:{b:"#c98a5a",ch:"#fff2e2",e:"#7a4a2a",s:"#6a4026",t:"#fff2e2"}})},
+  // Inspecteur Flair (acc "detective") : gardé pour un futur événement d'enquête (Joffray, 06/12/2026), pas encore en vente
   {id:"pepite",rar:"commun",f:()=>({id:"pepite",name:"Shérif Pépite",acc:"cowboy",c:{b:"#e8a85a",ch:"#fff6e6",e:"#9a6a2a",s:"#8a5a24",t:"#fff6e6"}})},
   {id:"tuba",rar:"commun",f:()=>({id:"tuba",name:"Tuba",acc:"plongee",c:{b:"#f2a65a",ch:"#fff6ea",e:"#9a5a2a",s:"#8a4e24",t:"#fff6ea"}})}];
 // ev : se gagne pendant cet événement (pas en vente)
