@@ -44,15 +44,37 @@ function dailyBonus(){
 }
 // coffre du bonus du jour : st 0 fermé, 1 ouvert et plein (celui du jour), 2 déjà ouvert ; big = le grand coffre doré du 7e jour
 function dbxChest(st,big){
-  const K=`stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
-  const w1=big?"#f6cc4e":"#e0a868",w2=big?"#e0a52e":"#c8946a",bd=big?"#f48aa6":"#9b6f58",lk=big?"#fff6cf":"#f2c75c";
-  const body=`<path d="M6 25 H42 V40 Q42 43 39 43 H9 Q6 43 6 40Z" fill="${w2}" ${K}/><path d="M14 25 V43 M34 25 V43" fill="none" stroke="${bd}" stroke-width="3.4"/><path d="M6 25 H42 V40 Q42 43 39 43 H9 Q6 43 6 40Z" fill="none" ${K}/>`;
-  if(st===0)return `<svg viewBox="0 0 48 48" aria-hidden="true">${body}<path d="M6 26 V20 Q6 9 24 9 Q42 9 42 20 V26Z" fill="${w1}" ${K}/><path d="M14 10.6 V26 M34 10.6 V26" fill="none" stroke="${bd}" stroke-width="3.4"/><path d="M6 26 V20 Q6 9 24 9 Q42 9 42 20 V26Z" fill="none" ${K}/><path d="M11 16 Q13 12.4 18 11.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/><rect x="20" y="21" width="8" height="10" rx="2.4" fill="${lk}" ${K}/>${big?`<path d="M24 28.4 l-2.2 -2.2 a1.3 1.3 0 0 1 2.2 -1.5 a1.3 1.3 0 0 1 2.2 1.5Z" fill="#f48aa6"/>`:`<circle cx="24" cy="25.4" r="1.3" fill="${INK}"/>`}</svg>`;
-  const lid=`<path d="M7 25 L9.6 8 Q24 4.4 38.4 8 L41 25Z" fill="${w2}" ${K}/><path d="M10 25 L12 11 Q24 8.4 36 11 L38 25Z" fill="#7a5446" opacity=".55"/>`;
-  const fill=st===1?`<circle cx="17" cy="24" r="4.4" fill="#f7d77a" ${K} stroke-width="1.6"/><circle cx="31" cy="24" r="4.4" fill="#f7d77a" ${K} stroke-width="1.6"/><circle cx="24" cy="21.6" r="4.8" fill="#f7d77a" ${K} stroke-width="1.6"/>${big?`<path d="M24 19 l-2 -2 a1.2 1.2 0 0 1 2 -1.4 a1.2 1.2 0 0 1 2 1.4Z" fill="#f48aa6"/>`:""}`:"";
-  const spark=st===1?`<g fill="#fff6cf" ${K} stroke-width="1.4"><path d="M6 8 l1.4 3 3 1.4 -3 1.4 -1.4 3 -1.4 -3 -3 -1.4 3 -1.4Z"/><path d="M42 4 l1.1 2.4 2.4 1.1 -2.4 1.1 -1.1 2.4 -1.1 -2.4 -2.4 -1.1 2.4 -1.1Z"/></g>`:"";
-  const chk=st===2?`<circle cx="38" cy="38" r="7" fill="#8fd17a" ${K}/><path d="M34.6 38.2 l2.4 2.4 4.4 -4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`:"";
-  return `<svg viewBox="0 0 48 48" aria-hidden="true">${lid}<path d="M6 25 H42 V29 H6Z" fill="#5b3f36"/>${fill}${body}<rect x="20" y="27" width="8" height="6" rx="2" fill="${lk}" ${K}/>${spark}${chk}</svg>`;
+  const sk=(w=2)=>`stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`,K=sk(2.2);
+  // bois clair (couvercle), bois foncé (caisse), ferrures, serrure ; le grand coffre est doré à ferrures roses
+  const w1=big?"#f8d566":"#eab27a",w2=big?"#efbb3c":"#d39762",pl=big?"#d99a26":"#b8784a",bd=big?"#f48aa6":"#f2cf72",lk=big?"#fff6cf":"#f6cc4e";
+  const rv=(x,y)=>`<circle cx="${x}" cy="${y}" r="1.1" fill="${INK}" opacity=".55"/>`;
+  const shadow=`<ellipse cx="24" cy="44.6" rx="17" ry="2.4" fill="${INK}" opacity=".16"/>`;
+  // la caisse : deux planches, deux ferrures rivetées, coins arrondis
+  const body=`<path d="M5 26 H43 V39.6 Q43 43 39.6 43 H8.4 Q5 43 5 39.6Z" fill="${w2}"/><path d="M5.6 34.6 H42.4" stroke="${pl}" stroke-width="1.5"/>
+    <path d="M7.4 30.4 H9.6 M37 38.8 H40" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>
+    <rect x="10.6" y="26" width="4.6" height="17" fill="${bd}" ${sk(1.6)}/><rect x="32.8" y="26" width="4.6" height="17" fill="${bd}" ${sk(1.6)}/>${rv(12.9,29.4)}${rv(12.9,39.6)}${rv(35.1,29.4)}${rv(35.1,39.6)}
+    <path d="M5 26 H43 V39.6 Q43 43 39.6 43 H8.4 Q5 43 5 39.6Z" fill="none" ${K}/>`;
+  const heart=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 2.6 L-2.5 0.1 A1.45 1.45 0 0 1 0 -1.8 A1.45 1.45 0 0 1 2.5 0.1Z" fill="#f48aa6" ${sk(.9)}/>`;
+  const lockPlate=(y)=>`<rect x="19.4" y="${y}" width="9.2" height="10" rx="3" fill="${lk}" ${sk(2)}/>`+(big?heart(24,y+5.2,1.15):`<circle cx="24" cy="${y+4}" r="1.5" fill="${INK}"/><path d="M24 ${y+4.6} V${y+7.2}" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`);
+  if(st===0){
+    const lidP="M5 27 V20.5 Q5 9 24 9 Q43 9 43 20.5 V27Z";
+    return `<svg viewBox="0 0 48 48" aria-hidden="true">${shadow}${body}<path d="${lidP}" fill="${w1}"/>
+    <path d="M5.6 19.6 Q24 15 42.4 19.6" fill="none" stroke="${pl}" stroke-width="1.5" opacity=".8"/>
+    <path d="M10.6 27 V13.2 Q12.8 11.8 15.2 11.1 V27Z M32.8 27 V11.1 Q35.2 11.8 37.4 13.2 V27Z" fill="${bd}" ${sk(1.6)}/>${rv(12.9,23.6)}${rv(35.1,23.6)}
+    <path d="${lidP}" fill="none" ${K}/><path d="M5 27 H43" stroke="${INK}" stroke-width="2.2"/>
+    <path d="M8.6 17.2 Q10.4 13.2 16 11.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+    ${lockPlate(22)}${big?`<path d="M24 9.6 Q19 4.2 17.4 7.6 Q16.6 10.6 24 9.6 Q31.4 10.6 30.6 7.6 Q29 4.2 24 9.6Z" fill="#f48aa6" ${sk(1.6)}/><circle cx="24" cy="9.4" r="1.9" fill="#f9b3c6" ${sk(1.4)}/>`:""}</svg>`}
+  // ouvert : le couvercle bascule en arrière, on voit son dessous en bois ; plein de pièces (aujourd'hui) ou vide (déjà pris)
+  const lid=`<path d="M6.4 26 Q5.4 14 9 8.6 Q24 3.4 39 8.6 Q42.6 14 41.6 26Z" fill="${w1}" ${K}/><path d="M10 26 Q9.4 16 12 11.6 Q24 7.8 36 11.6 Q38.6 16 38 26Z" fill="${big?"#a77894":pl}"/><path d="M9.8 18.4 Q24 14.6 38.2 18.4" fill="none" stroke="${INK}" stroke-width="1.2" opacity=".3"/><path d="M11 26 V12.6 Q12.8 11.6 15.2 11 V26Z M32.8 26 V11 Q35.2 11.6 37 12.6 V26Z" fill="${bd}" ${sk(1.4)}/>`;
+  const hole=`<path d="M6.4 26 Q24 21.6 41.6 26 V29 H6.4Z" fill="#6b4a40" ${sk(1.8)}/>`;
+  const rays=st===1?`<g fill="#ffe680" opacity=".7"><path d="M24 22 L13 0 H20Z"/><path d="M24 22 L28 0 H35Z"/><path d="M24 22 L46 5 L47 12Z"/><path d="M24 22 L1 12 L2 5Z"/></g>`:"";
+  const coin=(x,y,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f7d77a" ${sk(1.6)}/><circle cx="${x}" cy="${y}" r="${r*.6}" fill="none" stroke="#e8b84a" stroke-width="1"/><circle cx="${x}" cy="${y+.5}" r="${r*.26}" fill="#c98a1e"/>`;
+  const bel=(x,y,w)=>bellSVG.replace('<svg ',`<svg x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" `);
+  // le grand coffre du 7e jour donne des clochettes : il en est rempli
+  const fill=st===1?(big?bel(13.6,22.4,10)+bel(34.4,22.4,10)+bel(19,18.6,11)+bel(29,18.6,11)+bel(24,14.6,12.5):coin(13.4,23.6,4.2)+coin(34.6,23.6,4.2)+coin(18.8,20.4,4.5)+coin(29.2,20.4,4.5)+coin(24,16.8,5)):"";
+  const spark=st===1?`<g fill="#fff" ${sk(1.3)}><path d="M5 6 l1.3 2.8 2.8 1.3 -2.8 1.3 -1.3 2.8 -1.3 -2.8 -2.8 -1.3 2.8 -1.3Z"/><path d="M42.4 2.4 l1 2.2 2.2 1 -2.2 1 -1 2.2 -1 -2.2 -2.2 -1 2.2 -1Z"/></g>`:"";
+  const chk=st===2?`<circle cx="39" cy="38.6" r="6.6" fill="#8fd17a" ${sk(2)}/><path d="M35.9 38.8 l2.2 2.2 4 -4.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`:"";
+  return `<svg viewBox="0 0 48 48" aria-hidden="true">${shadow}${rays}${lid}${hole}${fill}${body}${lockPlate(28.4)}${spark}${chk}</svg>`;
 }
 function daySheet(d){
   if(!dayOpen(d)){toast(d>S.day?"Réussis la journée précédente pour ouvrir celle-ci.":"La porte de la saison est encore fermée.");return}
