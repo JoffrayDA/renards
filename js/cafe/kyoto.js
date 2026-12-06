@@ -180,7 +180,21 @@ const kyBamboo=(x,y,k=1)=>shadow(x,y,22*k)+[[-12,96,0],[-4,118,1],[5,104,2],[13,
   for(let j=1;j<5;j++)g+=`<path d="M${X-3*k} ${y-H*j/5} h${6*k}" stroke="#5f8a46" stroke-width="1.4"/>`;
   return g+`<path d="M${X} ${y-H*.7} q${(i%2?10:-10)*k} ${-6*k} ${(i%2?18:-18)*k} ${-2*k} q${(i%2?-8:8)*k} ${4*k} ${(i%2?-18:18)*k} ${2*k}Z M${X} ${y-H*.9} q${(i%2?-9:9)*k} ${-8*k} ${(i%2?-16:16)*k} ${-5*k} q${(i%2?7:-7)*k} ${5*k} ${(i%2?16:-16)*k} ${5*k}Z" fill="#9ccf72" ${K2}/>`}).join("");
 const kyPine=(x,y,k=1)=>shadow(x,y,24*k)+`<path d="M${x} ${y} Q${x-4*k} ${y-20*k} ${x+6*k} ${y-34*k}" fill="none" stroke="#8a6a4a" stroke-width="${5*k}" stroke-linecap="round"/>`+[[-14,-30,20],[10,-40,22],[-2,-52,16]].map(([a,b,r])=>`<ellipse cx="${x+a*k}" cy="${y+b*k}" rx="${r*k}" ry="${r*.45*k}" fill="url(#ky-leaf)" ${K2}/>`).join("");
-const kyFoxStatue=(x,y,f=1)=>shadow(x,y,13)+`<g transform="translate(${x} ${y}) scale(${f} 1)"><rect x="-11" y="-8" width="22" height="8" rx="2" fill="#bdb4a4" ${K2}/><path d="M-7 -8 Q-9 -26 -2 -30 L-5 -40 L1 -33 L5 -40 L5 -29 Q9 -24 7 -8Z" fill="#e6dfd0" ${K2}/><path d="M7 -12 Q16 -18 12 -30 Q8 -22 5 -18Z" fill="#e6dfd0" ${K2}/><path d="M-6 -22 Q0 -16 6 -22 L4 -16 Q0 -13 -4 -16Z" fill="#e0503c" ${K2}/></g>`;
+// renards d'Inari en pierre (06/12/2026, Joffray : « rends-les plus belles ») : socle à deux étages moussu, renard assis,
+// queue en panache, bavoir rouge noué, un joyau ou une clé dans la gueule selon le côté
+const kyFoxStatue=(x,y,f=1)=>{const L=`stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"`,key=f<0;
+  return shadow(x,y,15)+`<g transform="translate(${x} ${y}) scale(${f} 1)">`
+  +`<rect x="-14" y="-7" width="28" height="7" rx="2" fill="url(#ky-stone)" ${L}/><rect x="-11" y="-15" width="22" height="9" rx="1.5" fill="#d8d0c2" ${L}/><path d="M-8 -12.6 H8" stroke="#b8afa0" stroke-width="1"/>`
+  +`<path d="M-13 -7 q3 -2.4 6 0 q2 -1.6 4 0Z M7 -7 q3 -2 6 0Z" fill="#9cc47c"/><ellipse cx="-9" cy="-15" rx="3" ry="1.2" fill="#9cc47c"/>`
+  +`<path d="M5 -17 C16 -16 21 -30 15 -44 C13 -38 11 -35 9 -36 C11 -30 9 -26 5 -25Z" fill="#ece6da" ${L}/><path d="M15 -44 C13 -38 11 -35 9 -36 C11 -40 12 -44 15 -44Z" fill="#fffaf2"/><path d="M8 -20 C13 -22 16 -28 16 -35" fill="none" stroke="#cfc6b6" stroke-width="1.4" stroke-linecap="round"/>`
+  +`<path d="M-8 -15 C-9 -24 -7 -30 -4 -34 L4 -34 C8 -29 9 -22 9 -15Z" fill="#ece6da" ${L}/><ellipse cx="5" cy="-19" rx="5" ry="4.6" fill="#e2dbcd" ${L}/><path d="M-5 -15 v-5 M-1 -15 v-5" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>`
+  +`<path d="M-5 -42 L-6.5 -53 L-0.5 -46Z M2 -46 L5.5 -53 L6 -41Z" fill="#ece6da" ${L}/><path d="M-4.6 -44 L-5.4 -50 L-2 -46Z M3 -45 L5 -50 L5 -43Z" fill="#e8b8b0"/>`
+  +`<path d="M-6 -36 C-7 -42 -3 -46 1 -46 C6 -46 8 -42 7 -37 C6 -33 2 -32 -1 -32.6 L-9 -34.6 C-10 -35 -10 -36.4 -9 -36.6Z" fill="#ece6da" ${L}/><circle cx="-9.4" cy="-35.6" r="1.3" fill="${INK}"/>`
+  +`<path d="M-3.6 -39.6 q1.6 1.6 3.2 0" fill="none" stroke="${INK}" stroke-width="1.3" stroke-linecap="round"/><path d="M-1.4 -42.4 l2.4 -1 M3.4 -43.2 l1.6 0.6" stroke="#e0503c" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="2.6" cy="-37.4" rx="1.8" ry="1.1" fill="#f2b0a8" opacity=".8"/>`
+  +(key?`<path d="M-8.4 -33.4 h-6 M-14.4 -33.4 v2.4 M-12.2 -33.4 v1.8" stroke="#c98e2a" stroke-width="1.8" stroke-linecap="round"/><circle cx="-6.6" cy="-33.4" r="2" fill="url(#ky-gold2)" stroke="${INK}" stroke-width="1"/>`
+     :`<path d="M-10.4 -31 c-2.6 0 -3.4 -3.6 -1 -4.6 c0.6 -1.6 2.6 -1 2.4 0.6 c1.4 1.4 0.4 4 -1.4 4Z" fill="url(#ky-gold2)" stroke="${INK}" stroke-width="1"/>`)
+  +`<path d="M-6.4 -33 Q0 -29 6.4 -33 L5 -25.6 Q0 -22 -5 -25.6Z" fill="#e0503c" ${L}/><path d="M-4.6 -30.4 Q0 -27.4 4.6 -30.4" fill="none" stroke="#fff" stroke-width="1" opacity=".75"/><circle cx="6.4" cy="-33" r="1.2" fill="#e0503c" stroke="${INK}" stroke-width=".8"/>`
+  +`</g>`};
 const kyShrine=(x,y)=>shadow(x,y,46)+`<rect x="${x-40}" y="${y-8}" width="80" height="8" fill="#cfc6b6" ${BO}/><rect x="${x-32}" y="${y-40}" width="64" height="32" fill="#f6efe2" ${BO}/><rect x="${x-26}" y="${y-36}" width="10" height="28" fill="#e0503c" ${K2}/><rect x="${x+16}" y="${y-36}" width="10" height="28" fill="#e0503c" ${K2}/><path d="M${x-48} ${y-40} Q${x} ${y-50} ${x+48} ${y-40} L${x+30} ${y-64} H${x-30}Z" fill="#7a5a44" ${BO}/><path d="M${x-12} ${y-36} H${x+12}" stroke="#e0503c" stroke-width="3"/><circle cx="${x}" cy="${y-28}" r="5" fill="#f7d77a" ${K2}/>`;
 const kyYatai=(x,y,c)=>shadow(x,y,30)+`<rect x="${x-26}" y="${y-22}" width="52" height="22" fill="#c99a6a" ${BO}/><path d="M${x-26} ${y-22} V${y-48} M${x+26} ${y-22} V${y-48}" stroke="${INK}" stroke-width="3"/><path d="M${x-32} ${y-46} H${x+32} L${x+28} ${y-36} H${x-28}Z" fill="${c}" ${BO}/>`+[0,1,2,3,4].map(i=>`<path d="M${x-28+i*14} ${y-36} q7 6 14 0" fill="${c}" ${K2}/>`).join("")+`<rect x="${x-18}" y="${y-18}" width="36" height="8" rx="2" fill="#fff6e4" ${K2}/>`;
 const kyStones=(x,y)=>[[-46,-4],[-22,6],[0,-4],[22,6],[46,-4]].map(([a,b],i)=>`<ellipse cx="${x+a}" cy="${y+b}" rx="${i%2?12:10}" ry="7" fill="#d8d0c0" ${BO2}/><ellipse cx="${x+a-3}" cy="${y+b-2}" rx="4" ry="1.6" fill="#fff" opacity=".7"/>`).join("");
@@ -203,14 +217,14 @@ const kyTaiko=(x,y)=>shadow(x,y,24)+`<path d="M${x-18} ${y} L${x-10} ${y-20} M${
 function kyCafeSVG(x,y){
   let s=shadow(x,y+4,110);
   // l'étage : treillis clair, petit toit
-  s+=`<rect x="${x-84}" y="${y-160}" width="168" height="36" fill="url(#ky-wood)" ${BO}/><rect x="${x-70}" y="${y-154}" width="140" height="24" rx="2" fill="#f4e8cf" ${K2}/>`+Array.from({length:13},(_,i)=>`<path d="M${x-70+i*11.6} ${y-154} V${y-130}" stroke="#8a6a4a" stroke-width="1.4"/>`).join("");
+  s+=`<rect x="${x-84}" y="${y-172}" width="168" height="48" fill="url(#ky-wood)" ${BO}/><rect x="${x-70}" y="${y-154}" width="140" height="24" rx="2" fill="#f4e8cf" ${K2}/>`+Array.from({length:13},(_,i)=>`<path d="M${x-70+i*11.6} ${y-154} V${y-130}" stroke="#8a6a4a" stroke-width="1.4"/>`).join("");
   s+=`<path d="M${x-100} ${y-158} Q${x} ${y-172} ${x+100} ${y-158} L${x+86} ${y-180} H${x-86}Z" fill="url(#ky-roof)" ${BO}/>`;
   // le rez-de-chaussée : bois sombre, treillis, grand toit aux bouts relevés
-  s+=`<rect x="${x-104}" y="${y-100}" width="208" height="100" fill="url(#ky-wood)" ${BO}/>`;
+  s+=`<rect x="${x-104}" y="${y-112}" width="208" height="112" fill="url(#ky-wood)" ${BO}/>`;
   for(let i=0;i<10;i++){s+=`<path d="M${x-96+i*6} ${y-74} V${y-6}" stroke="#5a3624" stroke-width="2"/><path d="M${x+42+i*6} ${y-74} V${y-6}" stroke="#5a3624" stroke-width="2"/>`}
   s+=`<path d="M${x-126} ${y-96} Q${x-112} ${y-102} ${x-102} ${y-108} H${x+102} Q${x+112} ${y-102} ${x+126} ${y-96} L${x+112} ${y-128} H${x-112}Z" fill="url(#ky-roof)" ${BO}/>`+Array.from({length:22},(_,i)=>`<path d="M${x-104+i*10} ${y-125} V${y-108}" stroke="#3e4a5e" stroke-width="1.3"/>`).join("");
   // l'enseigne, la porte et son noren indigo au renard blanc
-  s+=`<rect x="${x-72}" y="${y-92}" width="144" height="20" rx="3" fill="#f4e8cf" ${BO}/><text x="${x}" y="${y-77}" text-anchor="middle" font-family="Mochiy Pop One,sans-serif" font-size="12" fill="${INK}">Kitsune Shokudō</text>`;
+  s+=`<rect x="${x-72}" y="${y-92}" width="144" height="20" rx="3" fill="#f4e8cf" ${BO}/><text x="${x}" y="${y-77}" text-anchor="middle" font-family="Mochiy Pop One,sans-serif" font-size="12" fill="${INK}">Kitsune Shokudo</text><path d="M${x+49.9} ${y-87} h5.4" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>`;
   s+=`<rect x="${x-24}" y="${y-64}" width="48" height="64" fill="#3a2a24" ${BO}/>`+[0,1,2].map(i=>`<rect x="${x-28+i*19}" y="${y-66}" width="18" height="28" fill="#3d4e7a" ${K2}/>`).join("")+`<circle cx="${x}" cy="${y-52}" r="7" fill="#fffaf2" ${K2}/><path d="M${x-5} ${y-56} l1 -5 l3 3 M${x+5} ${y-56} l-1 -5 l-3 3" fill="#fffaf2" ${K2}/>`;
   s+=kyLantern(x-74,y-64,1.1)+kyLantern(x+74,y-64,1.1);
   // la terrasse (refaite le 20/11/2026, Joffray : « une belle terrasse, applique-toi ») : stores de bambou aux fenêtres,
